@@ -167,6 +167,13 @@ canvas#confetti{position:fixed; inset:0; pointer-events:none; z-index:90}
 .stage-led .led-team{font-size:11px; letter-spacing:.4em; text-indent:.4em; color:var(--gold2); font-weight:900}
 .stage-led .led-title{font-size:32px; font-weight:900; letter-spacing:.24em; text-indent:.24em; line-height:1.15; font-family:"Noto Serif TC","Songti TC",serif}
 .stage-led .led-sub{font-size:11.5px; color:#d9cfb0; font-weight:700; letter-spacing:.14em}
+.icon-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:18px 10px; padding:6px 2px}
+.app-icon{display:flex; flex-direction:column; align-items:center; gap:6px; text-decoration:none; color:inherit; cursor:pointer; background:none; border:none; padding:0}
+.app-icon .tile{width:62px; height:62px; border-radius:16px; display:flex; align-items:center; justify-content:center;
+  font-size:31px; background:linear-gradient(160deg,#2b2410,#171204); border:1px solid rgba(245,214,123,.45);
+  box-shadow:0 6px 16px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,240,200,.25)}
+.app-icon:active .tile{transform:scale(.93)}
+.app-icon .lbl{font-size:11.5px; font-weight:700; color:#efe6cc; text-align:center; line-height:1.25; max-width:76px}
 .period-tabs{display:flex; gap:6px; justify-content:center; margin-top:8px; position:relative; z-index:6}
 .period-tabs button{background:rgba(20,16,4,.72); color:#d9cfb0; border:1px solid rgba(245,214,123,.4);
   border-radius:999px; padding:4px 13px; font-size:12px; font-weight:800; letter-spacing:.08em; cursor:pointer}
@@ -353,8 +360,8 @@ canvas#confetti{position:fixed; inset:0; pointer-events:none; z-index:90}
     </section>
     <section id="view-library" style="display:none">
       <h2 class="sec serif">📚 團隊資源庫 <span class="sub">產品更新・話術・方法</span></h2>
-      <input class="search" id="artSearch" type="text" placeholder="搜尋文章…">
-      <div class="cats" id="artCats"></div>
+      <input class="search" id="artSearch" type="text" placeholder="搜尋工具…">
+      <div class="cats" id="artCats" style="display:none"></div>
       <div id="artList" style="margin-top:13px"><div class="loading">載入緊…</div></div>
       <button class="btn ghost" id="addArtBtn" style="display:none">＋ 新增文章（管理員）</button>
     </section>
@@ -942,21 +949,15 @@ function renderArticles(){
   let list = articles.filter(a => (curCat==='全部' || a.category===curCat) &&
     (!q || (a.title+' '+a.body).toLowerCase().includes(q)));
   list.sort((a,b)=> (b.pinned?1:0)-(a.pinned?1:0) || (b.updatedAt||0)-(a.updatedAt||0));
-  $('artList').innerHTML = list.length ? list.map(a=>{
-    const inner = `<div class="t">${a.pinned?'<span class="pin">📌 </span>':''}${esc(a.title)}${a.link?' <span style="color:var(--gold2)">↗</span>':''}</div>
-      <div class="m"><span class="plaque">${esc(a.category)}</span><span>${ago(a.updatedAt)}更新</span></div>`;
-    return a.link ? `<a class="card art" href="${a.link}" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit">${inner}</a>`
-                  : `<div class="card art" onclick="openArt('${a.id}')">${inner}</div>`;
-  }).join('')
-    : '<div class="card empty">搵唔到文章，換個關鍵字試下</div>';
-}
-window.openArt = id => {
-  curArt = articles.find(a=>a.id===id); if(!curArt) return;
-  $('artTitle').textContent = curArt.title;
-  $('artMeta').textContent = curArt.category + ' · ' + ago(curArt.updatedAt) + '更新';
-  $('artBody').innerHTML = esc(curArt.body).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener" style="color:var(--gold2);word-break:break-all">$1</a>').replace(/\n/g,'<br>');
-  $('artAdminBtns').style.display = document.body.classList.contains('admin') ? 'block' : 'none';
-  $('artModal').classList.add('show');
+  const ICONS = [[/計算機|試算/,'🧮'],[/MOVE|步/,'🚶'],[/約客|檢視/,'📅'],[/央積金/,'🏦'],[/保費/,'💌'],[/歡迎|戰報台/,'🏆'],[/招募/,'🤝'],[/話術/,'💬'],[/產品/,'📦']];
+  const iconOf = a => (ICONS.find(([re])=>re.test(a.title))||[])[1] || (a.link?'🔗':'📄');
+  const shortOf = a => a.title.replace(/（.*?）/g,'').replace(/，.*$/,'').slice(0,8);
+  $('artList').innerHTML = list.length ? '<div class="icon-grid">' + list.map(a=>{
+    const inner = `<span class="tile">${iconOf(a)}</span><span class="lbl">${esc(shortOf(a))}</span>`;
+    return a.link ? `<a class="app-icon" href="${a.link}" target="_blank" rel="noopener">${inner}</a>`
+                  : `<button class="app-icon" onclick="openArt('${a.id}')">${inner}</button>`;
+  }).join('') + '</div>'
+    : '<div class="card empty">搵唔到，換個關鍵字試下</div>';
 };
 
 $('adminLogin').onclick = async () => {
