@@ -202,10 +202,10 @@ canvas#confetti{position:fixed; inset:0; pointer-events:none; z-index:90}
   background:radial-gradient(50% 100% at 50% 100%, rgba(245,214,123,.38), rgba(212,175,55,.10) 55%, transparent 75%)}
 /* 轉盤：中間前面最大，兩邊後面細啲暗啲，撥嗰陣順滑咁轉 */
 .stage-figs{position:relative; height:calc(100dvh - 118px); min-height:520px}
-.fig{position:absolute; left:50%; bottom:38px; width:250px; margin-left:-125px; text-align:center;
+.fig{position:absolute; left:50%; bottom:74px; width:250px; margin-left:-125px; text-align:center;
   cursor:pointer; -webkit-tap-highlight-color:transparent;
   transition:transform .65s cubic-bezier(.3,1.25,.35,1), opacity .65s, filter .65s}
-.fig img{height:min(500px,52dvh); width:auto; max-width:none; object-fit:contain; display:block; margin:0 auto;
+.fig img{height:min(470px,49dvh); width:auto; max-width:none; object-fit:contain; display:block; margin:0 auto;
   filter:drop-shadow(0 14px 22px rgba(0,0,0,.65))}
 .fig.pos-center{transform:translateY(-18px) scale(1.07); z-index:3; opacity:1; filter:brightness(1.06)}
 .fig.pos-left{transform:translateX(-122px) translateY(24px) scale(.78); z-index:1; opacity:.92; filter:brightness(.8)}
@@ -221,7 +221,7 @@ canvas#confetti{position:fixed; inset:0; pointer-events:none; z-index:90}
 .fig .ped.p1{height:44px; background:linear-gradient(180deg,var(--gold2),var(--gold) 60%,#8a6d1f)}
 .fig .ped.p2{height:36px; background:linear-gradient(180deg,#e6eaf2,var(--silver) 60%,#7d8496)}
 .fig .ped.p3{height:28px; background:linear-gradient(180deg,#e8a96b,var(--bronze) 60%,#7c4a1a)}
-.fig .medal{position:absolute; top:-4px; left:50%; transform:translateX(-50%); z-index:4;
+.fig .medal{position:absolute; top:-6px; left:14%; z-index:4;
   font-size:27px; display:block; height:30px; filter:drop-shadow(0 4px 10px rgba(212,175,55,.8))}
 @keyframes figpop{0%{transform:translateY(46px) scale(.82); opacity:0}100%{transform:translateY(0) scale(1); opacity:1}}
 .fig .fname{display:inline-block; margin-top:7px; background:linear-gradient(180deg,#3a2f10,#241c06);
