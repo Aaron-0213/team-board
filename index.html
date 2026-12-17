@@ -213,7 +213,7 @@ canvas#confetti{position:fixed; inset:0; pointer-events:none; z-index:90}
 .fig .ftype{transition:opacity .3s}
 .figwrap{position:relative}
 .figwrap img{-webkit-user-drag:none}
-.figwrap .jealous{position:absolute; left:50%; top:0; transform:translateX(-50%); opacity:0}
+.figwrap .jealous{position:absolute; left:50%; top:0; transform:translateX(-50%); opacity:0; transition:opacity .22s}
 .stage-figs.n1 .fig{width:320px; margin-left:-160px}
 .stage-figs.n1 .fig img{height:min(580px,58dvh); max-width:98vw}
 .stage-figs.n1 .fig .fname{font-size:15px; padding:5px 18px}
@@ -663,7 +663,7 @@ function renderStage(){
         const ft = el.querySelector('.ftype');
         if(ft) ft.style.opacity = depth > .82 ? 1 : 0;
         const jl = el.querySelector('.jealous');
-        if(jl) jl.style.opacity = Math.max(0, Math.min(1, (.8-depth)/.32));
+        if(jl) jl.style.opacity = depth < .6 ? 1 : 0;
       });
     };
     if(top.length === 1){ stageTheta = 0; }
