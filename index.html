@@ -157,15 +157,11 @@ canvas#confetti{position:fixed; inset:0; pointer-events:none; z-index:90}
 .foot button{background:none; border:none; color:#5d5948; font-size:12px; cursor:pointer; text-decoration:underline; font-family:inherit}
 
 /* 今日舞台：演唱會小巨蛋 */
-.stage{position:relative; border-radius:22px; overflow:hidden; border:1px solid rgba(245,214,123,.45);
-  margin-top:16px; background:radial-gradient(120% 90% at 50% 0%, #232744 0%, #12141f 55%, #0a0c13 100%);
-  box-shadow:0 18px 44px rgba(0,0,0,.55), inset 0 0 60px rgba(212,175,55,.08)}
-.stage-led{position:absolute; top:12px; left:12px; right:12px; height:104px; border-radius:14px;
-  border:1px solid rgba(245,214,123,.5); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
-  background:
-    repeating-linear-gradient(0deg, rgba(255,255,255,.045) 0 2px, transparent 2px 5px),
-    radial-gradient(90% 130% at 50% 0%, rgba(212,175,55,.42), rgba(20,23,38,.25) 70%),
-    linear-gradient(180deg,#1d2138,#10121d)}
+.stage{position:relative; overflow:hidden; margin:6px -12px 0; padding:0 12px;
+  background:radial-gradient(95% 72% at 50% 6%, rgba(212,175,55,.20), rgba(35,39,68,.28) 46%, transparent 74%)}
+.stage-led{position:absolute; top:8px; left:12px; right:12px; height:104px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+  background:radial-gradient(72% 120% at 50% 0%, rgba(212,175,55,.30), transparent 72%)}
 .stage-led .led-team{font-size:11px; letter-spacing:.4em; text-indent:.4em; color:var(--gold2); font-weight:900}
 .stage-led .led-title{font-size:31px; font-weight:900; letter-spacing:.22em; text-indent:.22em; line-height:1.15}
 .stage-led .led-sub{font-size:11.5px; color:#d9cfb0; font-weight:700; letter-spacing:.14em}
@@ -179,16 +175,20 @@ canvas#confetti{position:fixed; inset:0; pointer-events:none; z-index:90}
 .stage-floor{position:absolute; left:-10%; right:-10%; bottom:30px; height:88px; pointer-events:none;
   background:radial-gradient(50% 100% at 50% 100%, rgba(245,214,123,.38), rgba(212,175,55,.10) 55%, transparent 75%)}
 .stage-figs{position:relative; display:flex; justify-content:center; align-items:flex-end; gap:0;
-  padding:126px 6px 52px; min-height:392px}
+  padding:118px 2px 46px; min-height:400px}
 .fig{text-align:center; flex:1 1 0; min-width:0; animation:figpop .8s cubic-bezier(.2,1.5,.4,1) both}
-.fig img{height:196px; max-width:100%; object-fit:contain; mix-blend-mode:screen;
+.fig img{height:176px; max-width:100%; object-fit:contain; display:block; margin:0 auto;
   filter:drop-shadow(0 14px 22px rgba(0,0,0,.65))}
-.fig.center img{height:238px}
-.stage-figs.n1 .fig img{height:252px}
-.stage-figs.n4 .fig img,.stage-figs.n5 .fig img{height:158px}
-.stage-figs.n4 .fig.center img,.stage-figs.n5 .fig.center img{height:190px}
+.fig.center img{height:252px}
+.stage-figs.n1 .fig img{height:258px}
+.fig .ped{margin:4px auto 0; width:78%; border-radius:10px 10px 0 0; display:flex; align-items:flex-start; justify-content:center;
+  padding-top:5px; font-family:"Noto Serif TC",serif; font-weight:900; font-size:21px; color:rgba(35,26,2,.78)}
+.fig .ped.p1{height:52px; background:linear-gradient(180deg,var(--gold2),var(--gold) 60%,#8a6d1f)}
+.fig .ped.p2{height:36px; background:linear-gradient(180deg,#e6eaf2,var(--silver) 60%,#7d8496)}
+.fig .ped.p3{height:28px; background:linear-gradient(180deg,#e8a96b,var(--bronze) 60%,#7c4a1a)}
+.fig .medal{font-size:19px; display:block; height:24px}
 @keyframes figpop{0%{transform:translateY(46px) scale(.82); opacity:0}100%{transform:translateY(0) scale(1); opacity:1}}
-.fig .fname{display:inline-block; margin-top:2px; background:linear-gradient(180deg,#3a2f10,#241c06);
+.fig .fname{display:inline-block; margin-top:7px; background:linear-gradient(180deg,#3a2f10,#241c06);
   color:var(--gold3); border:1px solid rgba(245,214,123,.65); font-size:12.5px; font-weight:900;
   letter-spacing:.08em; padding:3px 12px; border-radius:999px; box-shadow:0 0 16px rgba(212,175,55,.45)}
 .fig .ftype{display:block; margin-top:4px; font-size:11px; color:#d9cfb0; font-weight:700}
@@ -204,10 +204,10 @@ canvas#confetti{position:fixed; inset:0; pointer-events:none; z-index:90}
   animation:wave 1.5s ease-in-out infinite alternate}
 @keyframes wave{from{transform:rotate(-13deg)}to{transform:rotate(13deg)}}
 .ring .avatar img{width:100%; height:100%; object-fit:cover; object-position:50% 12%; border-radius:50%}
-.pod .figimg{height:118px; max-width:100%; object-fit:contain; mix-blend-mode:screen; margin:0 auto; display:block;
+.pod .figimg{height:118px; max-width:100%; object-fit:contain; margin:0 auto; display:block;
   filter:drop-shadow(0 10px 16px rgba(0,0,0,.6))}
 .pod.p1 .figimg{height:146px}
-.glory-fig{height:min(320px,44vh); max-width:88vw; object-fit:contain; mix-blend-mode:screen; position:relative;
+.glory-fig{height:min(320px,44vh); max-width:88vw; object-fit:contain; position:relative;
   animation:pop .7s cubic-bezier(.2,1.6,.4,1) both; filter:drop-shadow(0 20px 36px rgba(212,175,55,.4))}
 .figrow{display:flex; align-items:center; gap:12px; padding:9px 0; border-bottom:1px dashed rgba(212,175,55,.18)}
 .figrow img{width:40px; height:56px; object-fit:cover; object-position:50% 8%; border-radius:8px; background:#000}
@@ -346,6 +346,11 @@ canvas#confetti{position:fixed; inset:0; pointer-events:none; z-index:90}
   <select id="winMember"></select>
   <label class="f">成交類型</label>
   <div class="types" id="winTypes"></div>
+  <div id="winProductWrap">
+    <label class="f">邊隻產品？</label>
+    <select id="winProduct"></select>
+    <input type="text" id="winProductText" maxlength="40" placeholder="寫低產品名" style="display:none; margin-top:9px">
+  </div>
   <label class="f">一句話（可選）</label>
   <input type="text" id="winNote" maxlength="80" placeholder="例：新客一家三口，傾咗兩次搞掂">
   <div class="hint">唔好寫客戶全名同保單號碼。</div>
@@ -420,6 +425,17 @@ firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
 const TYPES = ['央積金轉移','危疾','醫療','儲蓄','投資相連','人壽','招募新人','其他'];
 const CATS = ['產品更新','話術','約客','招募','行政','其他'];
+const PRODUCTS = {
+  '央積金轉移':['宏利央積金個人計劃'],
+  '危疾':['守護無間危疾保','活耀人生危疾保PRO','活耀人生危疾保 2（加強版）','悠然危疾保','心愛一家保','宏健守護危疾入息保障','宏伴護航危疾入息保障'],
+  '醫療':['宏利晉悅醫療保障計劃','宏利晉逸醫療附加保障','活亮人生醫療保障系列','晉領醫療保障系列','守護一生醫療保障計劃','住院現金保障','倍康醫療加保計劃'],
+  '儲蓄':['宏摯傳承保障計劃','宏摯家傳承保險計劃','財摯傳承保障計劃','財摯宏耀保險計劃','宏浚傳承保障計劃','世紀傳承保障計劃','宏利環球貨幣保障計劃','富足自主年金計劃','豐譽傳承保障計劃2','赤霞珠終身壽險計劃'],
+  '投資相連':['傲峰定期投資計劃','宏利投資計劃'],
+  '人壽':['盈傳創富保障計劃 3','卓越終身保','優越終身保','精選定期壽險','萬用壽險'],
+  '招募新人':[],
+  '其他':['相伴無憂個人意外保險計劃','「萬無一失」個人意外保障計劃2','團體醫療／人壽']
+};
+
 const teamId = (new URLSearchParams(location.search).get('team') || 'aaron-team').replace(/[^a-zA-Z0-9_-]/g,'');
 const teamRef = db.collection('teamapp_teams').doc(teamId);
 let team = null, wins = [], articles = [], figs = {}, curCat = '全部', curArt = null, winType = TYPES[0], lastWin = null;
@@ -515,32 +531,39 @@ function milestones(w){
 function renderStage(){
   if(!team) return;
   const now = new Date(); const dStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
-  const seen = new Set(); const today = [];
-  for(const w of wins){ if((w.createdAt||0) >= dStart && !seen.has(w.memberId)){ seen.add(w.memberId); today.push(w); } }
-  const stars = today.slice(0,5);
+  const todayWins = wins.filter(w=>(w.createdAt||0) >= dStart);
+  const byMember = {};
+  todayWins.forEach(w=>{
+    if(!byMember[w.memberId]) byMember[w.memberId] = {memberId:w.memberId, name:w.memberName, n:0, latest:w};
+    byMember[w.memberId].n++;
+  });
+  const ranked = Object.values(byMember).sort((a,b)=>
+    b.n - a.n ||
+    sprintCount(memberById(b.memberId)||{sprintBase:0}) - sprintCount(memberById(a.memberId)||{sprintBase:0}) ||
+    (b.latest.createdAt||0) - (a.latest.createdAt||0));
+  const top = ranked.slice(0,3);
   const sticks = Array.from({length:22},(_,i)=>`<span class="stick" style="animation-delay:${(i%7)*0.18}s"></span>`).join('');
   let inner;
-  if(!stars.length){
+  if(!top.length){
     inner = `<div class="stage-empty"><span class="spot">🔦</span>今日舞台，射燈已經開好<br><b style="color:var(--gold3)">等緊第一位主角上台</b></div>`;
   }else{
-    const mid = Math.floor(stars.length/2);
-    const ordered = stars.map((w,i)=>({w, center:i===0}));
-    // 最新嗰位放中間
-    const arranged = [];
-    ordered.forEach((o,i)=>{ if(i%2===0) arranged.push(o); else arranged.unshift(o); });
-    inner = `<div class="stage-figs n${stars.length}">` + arranged.map(({w,center})=>`
-      <div class="fig ${center?'center':''}">
-        ${figs[w.memberId] ? `<img src="${figs[w.memberId]}" alt="${esc(w.memberName)}">`
-          : `<div class="avatar-big"><div>${esc((w.memberName||'?').slice(0,1).toUpperCase())}</div></div>`}
-        <span class="fname">${esc(w.memberName)}</span>
-        <span class="ftype">${esc(w.type)} · 今日成交</span>
+    const order = [top[1], top[0], top[2]].filter(Boolean);
+    const rankOf = r => top.indexOf(r) + 1;
+    inner = `<div class="stage-figs n${top.length}">` + order.map(r=>`
+      <div class="fig ${rankOf(r)===1?'center':''}">
+        <span class="medal">${['👑','🥈','🥉'][rankOf(r)-1]}</span>
+        ${figs[r.memberId] ? `<img src="${figs[r.memberId]}" alt="${esc(r.name)}">`
+          : `<div class="avatar-big"><div>${esc((r.name||'?').slice(0,1).toUpperCase())}</div></div>`}
+        <span class="fname">${esc(r.name)}</span>
+        <span class="ftype">${esc(r.latest.product || r.latest.type)}${r.n>1?' · 今日 '+r.n+' 張':''}</span>
+        <div class="ped p${rankOf(r)}">${rankOf(r)}</div>
       </div>`).join('') + `</div>`;
   }
   $('stage').innerHTML = `<div class="stage">
     <div class="stage-led">
       <div class="led-team">${esc(team.name||'團隊')}</div>
       <div class="led-title serif gold-text">今日榮耀</div>
-      <div class="led-sub">${stars.length ? '今日已有 '+stars.length+' 位同事上台' : '邊個做今日第一個？'}</div>
+      <div class="led-sub">${top.length ? '今日冠亞季 · 共 '+todayWins.length+' 張單' : '邊個做今日第一個？'}</div>
     </div>
     <div class="beam b1"></div><div class="beam b3"></div><div class="beam b2"></div>
     <div class="stage-floor"></div>
@@ -559,6 +582,7 @@ function renderWall(){
       <div class="body">
         <div class="line1"><span class="name">${esc(w.memberName)}</span>
           <span class="plaque ${w.type===(team.sprint||{}).type?'':'red'}">${esc(w.type)}</span>
+          ${w.product?`<span class="plaque">${esc(w.product)}</span>`:''}
           ${milestones(w).map(t=>`<span class="mile">${esc(t)}</span>`).join('')}
         </div>
         ${w.note?`<div class="note">${esc(w.note)}</div>`:''}
@@ -629,14 +653,26 @@ function fillMemberSelect(){
   sel.innerHTML = (team.members||[]).map(m=>`<option value="${m.id}" ${m.id===last?'selected':''}>${esc(m.name)}</option>`).join('');
 }
 $('winTypes').innerHTML = TYPES.map(t=>`<button type="button" class="type ${t===winType?'on':''}" data-t="${t}">${t}</button>`).join('');
+function fillProducts(){
+  const list = PRODUCTS[winType] || [];
+  $('winProductWrap').style.display = list.length ? 'block' : 'none';
+  $('winProduct').innerHTML = list.map(p=>`<option>${esc(p)}</option>`).join('') + '<option>其他產品</option>';
+  $('winProductText').style.display = 'none'; $('winProductText').value='';
+}
+$('winProduct').onchange = () => { $('winProductText').style.display = $('winProduct').value==='其他產品' ? 'block' : 'none'; };
 $('winTypes').onclick = e => { const b=e.target.closest('.type'); if(!b) return; winType=b.dataset.t;
-  document.querySelectorAll('#winTypes .type').forEach(x=>x.classList.toggle('on', x.dataset.t===winType)); };
+  document.querySelectorAll('#winTypes .type').forEach(x=>x.classList.toggle('on', x.dataset.t===winType)); fillProducts(); };
+fillProducts();
 $('fabWin').onclick = () => { fillMemberSelect(); $('winModal').classList.add('show'); };
 $('winSubmit').onclick = async () => {
   const mid = $('winMember').value; const m = memberById(mid); if(!m) return;
   $('winSubmit').disabled = true;
   try{
-    const w = { memberId:mid, memberName:m.name, type:winType,
+    let product = '';
+    if((PRODUCTS[winType]||[]).length){
+      product = $('winProduct').value === '其他產品' ? $('winProductText').value.trim() : $('winProduct').value;
+    }
+    const w = { memberId:mid, memberName:m.name, type:winType, product,
       note:$('winNote').value.trim(), likes:0, createdAt:Date.now() };
     await teamRef.collection('wins').add(w);
     localStorage.setItem('tb_me_'+teamId, mid);
@@ -650,7 +686,7 @@ function showGlory(w){
   if(figs[w.memberId]){ gf.src = figs[w.memberId]; gf.style.display='inline-block'; $('gloryTrophy').style.display='none'; }
   else{ gf.style.display='none'; $('gloryTrophy').style.display='block'; }
   $('gloryName').textContent = w.memberName;
-  $('gloryType').textContent = w.type;
+  $('gloryType').textContent = w.product ? w.type + ' · ' + w.product : w.type;
   const ms = milestones({...w, createdAt:w.createdAt});
   const sp = team.sprint || {};
   let mile = ms.join(' · ');
@@ -688,8 +724,7 @@ function drawPoster(figImg){
   x.fillText((team.name||'團隊') + ' · 團隊戰報台', W/2, 138);
   if(figImg){
     const fh = 500, fw = fh * figImg.width / figImg.height;
-    x.save(); x.globalCompositeOperation = 'screen';
-    x.drawImage(figImg, W/2 - fw/2, 158, fw, fh); x.restore();
+    x.drawImage(figImg, W/2 - fw/2, 158, fw, fh);
   } else { x.font = '190px serif'; x.fillText('🏆', W/2, 400); }
   x.fillStyle = gold; x.font = '900 54px "Noto Serif TC", serif';
   x.fillText('恭 喜', W/2, figImg ? 724 : 512);
@@ -698,11 +733,12 @@ function drawPoster(figImg){
   while(x.measureText(w.memberName).width > W-200 && nameSize > 60){ nameSize -= 8; x.font = `900 ${nameSize}px "Noto Serif TC", serif`; }
   const oy = figImg ? 150 : 0;
   x.fillText(w.memberName, W/2, 672 + oy);
-  const plaqueW = Math.max(360, x.measureText(w.type).width + 260);
+  x.font = '900 52px "Noto Sans TC", sans-serif';
+  const plaqueW = Math.min(W-140, Math.max(360, x.measureText((w.product || w.type) + ' · 成交').width + 120));
   x.fillStyle = 'rgba(212,175,55,.13)'; x.strokeStyle = '#d4af37'; x.lineWidth = 2.5;
   x.beginPath(); x.roundRect(W/2-plaqueW/2, 726 + oy, plaqueW, 92, 16); x.fill(); x.stroke();
   x.fillStyle = '#f5d67b'; x.font = '900 52px "Noto Sans TC", sans-serif';
-  x.fillText(w.type + ' · 成交', W/2, 790 + oy);
+  x.fillText((w.product || w.type) + ' · 成交', W/2, 790 + oy);
   const ms = milestones(w).join(' · ');
   x.fillStyle = '#fff3c4'; x.font = '900 46px "Noto Sans TC", sans-serif';
   x.fillText(ms || '又簽一張，勁！', W/2, 916 + oy);
@@ -790,8 +826,15 @@ window.uploadFig = (mid, input) => {
     const c = document.createElement('canvas');
     const scale = Math.min(1, 560 / img.width);
     c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
-    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-    await teamRef.collection('figurines').doc(mid).set({ img: c.toDataURL('image/jpeg', .78), updatedAt: Date.now() });
+    const ctx = c.getContext('2d'); ctx.drawImage(img, 0, 0, c.width, c.height);
+    const id = ctx.getImageData(0, 0, c.width, c.height); const px = id.data;
+    for(let i=0;i<px.length;i+=4){
+      const lum = Math.max(px[i], px[i+1], px[i+2]);
+      px[i+3] = Math.max(0, Math.min(255, (lum-12)*1.25));
+      if(lum>0){ const k = 255/lum; px[i]=Math.min(255,px[i]*k); px[i+1]=Math.min(255,px[i+1]*k); px[i+2]=Math.min(255,px[i+2]*k); }
+    }
+    ctx.putImageData(id, 0, 0);
+    await teamRef.collection('figurines').doc(mid).set({ img: c.toDataURL('image/webp', .82), updatedAt: Date.now() });
     URL.revokeObjectURL(img.src);
   };
   img.src = URL.createObjectURL(f);
