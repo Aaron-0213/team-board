@@ -158,7 +158,7 @@ canvas#confetti{position:fixed; inset:0; pointer-events:none; z-index:90}
 
 /* 今日舞台：演唱會小巨蛋 */
 .stage{position:relative; overflow:hidden; margin:6px -12px 0; padding:0 12px;
-  background:radial-gradient(95% 72% at 50% 6%, rgba(212,175,55,.20), rgba(35,39,68,.28) 46%, transparent 74%)}
+  background:radial-gradient(88% 66% at 50% 2%, rgba(212,175,55,.18), rgba(35,39,68,.20) 48%, transparent 80%)}
 .stage-led{position:absolute; top:8px; left:12px; right:12px; height:104px;
   display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
   background:radial-gradient(72% 120% at 50% 0%, rgba(212,175,55,.30), transparent 72%)}
@@ -547,9 +547,9 @@ function renderStage(){
   if(!top.length){
     inner = `<div class="stage-empty"><span class="spot">🔦</span>今日舞台，射燈已經開好<br><b style="color:var(--gold3)">等緊第一位主角上台</b></div>`;
   }else{
-    const order = [top[1], top[0], top[2]].filter(Boolean);
+    const order = [top[1], top[0], top[2]];
     const rankOf = r => top.indexOf(r) + 1;
-    inner = `<div class="stage-figs n${top.length}">` + order.map(r=>`
+    inner = `<div class="stage-figs n${top.length}">` + order.map(r=> !r ? '<div class="fig"></div>' : `
       <div class="fig ${rankOf(r)===1?'center':''}">
         <span class="medal">${['👑','🥈','🥉'][rankOf(r)-1]}</span>
         ${figs[r.memberId] ? `<img src="${figs[r.memberId]}" alt="${esc(r.name)}">`
