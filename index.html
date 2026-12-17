@@ -582,7 +582,7 @@ function milestones(w){
   return out;
 }
 
-let stageFocusId = null;
+let stageFocusId = null; let stageSig = "";
 function renderStage(){
   if(!team) return;
   const now = new Date(); const dStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
@@ -619,6 +619,8 @@ function renderStage(){
   if(!top.length){
     inner = `<div class="stage-empty"><span class="spot">🔦</span>今日舞台，射燈已經開好<br><b style="color:var(--gold3)">等緊第一位主角上台</b></div>`;
   }else{
+    const sig = top.map(r=>r.memberId+':'+r.n+':'+r.pc).join('|');
+    if(sig !== stageSig){ stageSig = sig; stageFocusId = top[0].memberId; }
     let focusIdx = top.findIndex(r=>r.memberId===stageFocusId);
     if(focusIdx < 0) focusIdx = 0;
     stageFocusId = top[focusIdx].memberId;
