@@ -213,6 +213,7 @@ canvas#confetti{position:fixed; inset:0; pointer-events:none; z-index:90}
 .fig .ftype{transition:opacity .3s}
 .figwrap{position:relative}
 .figwrap img{-webkit-user-drag:none}
+.figwrap .base{transition:opacity .22s}
 .figwrap .jealous{position:absolute; left:50%; top:0; transform:translateX(-50%); opacity:0; transition:opacity .22s}
 .stage-figs.n1 .fig{width:320px; margin-left:-160px}
 .stage-figs.n1 .fig img{height:min(580px,58dvh); max-width:98vw}
@@ -626,7 +627,7 @@ function renderStage(){
     inner = `<div class="stage-figs n${top.length}" id="stageFigs">` + order.map(r=> `
       <div class="fig" data-mid="${r.memberId}" data-idx="${top.indexOf(r)}">
         <span class="medal">${['👑','🥈','🥉'][rankOf(r)-1]}</span>
-        ${figs[r.memberId] ? `<div class="figwrap"><img src="${figs[r.memberId]}" alt="${esc(r.name)}" draggable="false">${figsJ[r.memberId]?`<img class="jealous" src="${figsJ[r.memberId]}" alt="" draggable="false">`:''}</div>`
+        ${figs[r.memberId] ? `<div class="figwrap"><img class="base" src="${figs[r.memberId]}" alt="${esc(r.name)}" draggable="false">${figsJ[r.memberId]?`<img class="jealous" src="${figsJ[r.memberId]}" alt="" draggable="false">`:''}</div>`
           : `<div class="avatar-big"><div>${esc((r.name||'?').slice(0,1).toUpperCase())}</div></div>`}
         <span class="fname">${esc(r.name)}</span>
         <span class="ftype">${esc(r.latest.product || r.latest.type)}${r.n>1?' · 今日 '+r.n+' 張':''}${r.pc?' · PC '+r.pc:''}</span>
@@ -664,6 +665,8 @@ function renderStage(){
         if(ft) ft.style.opacity = depth > .82 ? 1 : 0;
         const jl = el.querySelector('.jealous');
         if(jl) jl.style.opacity = depth < .6 ? 1 : 0;
+        const bs = el.querySelector('.base');
+        if(bs && jl) bs.style.opacity = depth < .6 ? 0 : 1;
       });
     };
     if(top.length === 1){ stageTheta = 0; }
