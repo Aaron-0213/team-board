@@ -29,8 +29,8 @@ body{margin:0; font-family:"Noto Sans TC",-apple-system,"PingFang TC","PingFang 
 .brush{font-family:"Noto Serif TC","Songti TC",serif; font-weight:900}
 .gold-text{background:linear-gradient(180deg,var(--gold3),var(--gold2) 45%,var(--gold) 70%,#9a7b24);
   -webkit-background-clip:text; background-clip:text; color:transparent}
-.wrap{max-width:480px; margin:0 auto; padding:0 12px 118px}
-header.top{text-align:center; padding:8px 14px 0; position:relative}
+.wrap{max-width:480px; margin:0 auto; padding:0 12px 118px; position:relative; z-index:6}
+header.top{text-align:center; padding:8px 14px 0; position:relative; z-index:6}
 .laurel{display:none; width:94px; max-width:34vw; margin:0 auto; display:block; opacity:.95}
 header.top .team{letter-spacing:.34em; font-size:12.5px; color:var(--gold2); font-weight:700; margin-top:2px; text-indent:.34em}
 header.top h1{margin:0 0 5px; font-size:17px; font-family:"Noto Serif TC","Songti TC",serif; font-weight:900; letter-spacing:.14em; text-indent:.14em; font-weight:900; letter-spacing:.1em; text-indent:.1em}
@@ -141,7 +141,7 @@ textarea{min-height:110px; line-height:1.65; resize:vertical}
 .btn.ghost{background:transparent; color:var(--muted); border:1.5px solid var(--line); box-shadow:none; margin-top:11px}
 .btn:disabled{opacity:.55}
 .hint{font-size:12.5px; color:var(--muted); margin-top:7px; line-height:1.65}
-.gate{min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px}
+.gate{min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px; position:relative; z-index:6}
 .gate .box{background:linear-gradient(180deg,#1b1f31,#12141f); border:1px solid var(--line); border-radius:26px;
   padding:36px 28px; width:100%; max-width:410px; text-align:center; box-shadow:0 24px 60px rgba(0,0,0,.6)}
 .gate h1{font-size:30px; margin:6px 0 6px; font-weight:900; letter-spacing:.1em}
@@ -183,8 +183,19 @@ canvas#confetti{position:fixed; inset:0; pointer-events:none; z-index:90}
    radial-gradient(circle at 92% 20px, #5aff8a 3.5px, transparent 4.5px);
   filter:drop-shadow(0 0 6px rgba(255,215,94,.8)); animation:twinkle 1.6s ease-in-out infinite alternate}
 @keyframes twinkle{from{opacity:.55}to{opacity:1}}
-.snowflake{position:fixed; top:-12px; z-index:59; pointer-events:none; color:#fff; opacity:.85; animation:snowfall linear infinite}
-@keyframes snowfall{to{transform:translateY(108dvh) translateX(24px) rotate(320deg)}}
+.snowflake{position:fixed; top:-12px; z-index:1; pointer-events:none; color:#fff; opacity:0; animation:snowfall linear infinite}
+@keyframes snowfall{0%{transform:translateY(0) translateX(0) rotate(0); opacity:0}12%{opacity:.5}70%{opacity:.38}100%{transform:translateY(108dvh) translateX(24px) rotate(320deg); opacity:0}}
+.ornaments{position:fixed; top:0; left:0; right:0; height:0; z-index:61; pointer-events:none}
+.ornaments span{position:absolute; top:22px; font-size:17px; transform-origin:50% -22px; animation:sway 3.2s ease-in-out infinite alternate; filter:drop-shadow(0 2px 4px rgba(0,0,0,.5))}
+.ornaments span::before{content:''; position:absolute; left:50%; top:-22px; width:1px; height:22px; background:linear-gradient(180deg,transparent,rgba(245,214,123,.65))}
+@keyframes sway{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.candy{height:6px; max-width:456px; margin:10px auto 2px; border-radius:99px; position:relative; z-index:6;
+  background:repeating-linear-gradient(45deg,#c0392b 0 12px,#f6ecd7 12px 24px); opacity:.8;
+  box-shadow:0 2px 8px rgba(0,0,0,.45)}
+.xmas-corner{position:fixed; left:max(8px, calc(50vw - 238px)); bottom:84px; z-index:25; pointer-events:none;
+  font-size:27px; line-height:1; filter:drop-shadow(0 3px 6px rgba(0,0,0,.55)); animation:bob 2.6s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+.star{position:fixed; z-index:1; pointer-events:none; color:#ffe9a8; animation:twinkle 1.8s ease-in-out infinite alternate}
 .icon-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:18px 10px; padding:6px 2px}
 .app-icon{display:flex; flex-direction:column; align-items:center; gap:6px; text-decoration:none; color:inherit; cursor:pointer; background:none; border:none; padding:0}
 .app-icon .tile{width:62px; height:62px; border-radius:16px; display:flex; align-items:center; justify-content:center;
@@ -311,6 +322,8 @@ canvas#confetti{position:fixed; inset:0; pointer-events:none; z-index:90}
 <body>
 <canvas id="confetti"></canvas>
 <div class="garland"></div>
+<div class="ornaments" aria-hidden="true"><span style="left:4%">🎀</span><span style="left:13%; animation-delay:.7s">🔔</span><span style="left:calc(50% - 9px); animation-delay:.3s">⭐</span><span style="right:13%; animation-delay:1.1s">🔔</span><span style="right:4%; animation-delay:.5s">🎀</span></div>
+<div class="xmas-corner" aria-hidden="true">🎄🎁</div>
 <div id="snow"></div>
 
 <div id="gate" class="gate" style="display:none">
@@ -359,13 +372,14 @@ canvas#confetti{position:fixed; inset:0; pointer-events:none; z-index:90}
       <text x="110" y="52" text-anchor="middle" font-size="34">🏆</text>
     </svg>
     <div class="team" id="teamName">團隊</div>
-    <h1 class="serif gold-text">🎄 團隊戰報台 🎅</h1>
+    <h1 class="serif gold-text">⭐ 🎄 團隊戰報台 🎅 ⭐</h1>
     <div class="sprint-chip" id="sprintChip"></div>
   </header>
+  <div class="candy" aria-hidden="true"></div>
   <div class="wrap">
     <section id="view-wall">
       <div id="stage"></div>
-      <h2 class="sec serif">🎉 成交喜報 <span class="sub">每一張單，都值得全隊見證</span></h2>
+      <h2 class="sec serif">🎄 成交喜報 🎁 <span class="sub">每一張單，都值得全隊見證</span></h2>
       <div id="wallList"><div class="loading">載入緊…</div></div>
     </section>
     <section id="view-board" style="display:none">
@@ -678,7 +692,7 @@ function renderStage(){
   $('stage').innerHTML = `<div class="stage">
     <div class="stage-led">
       <div class="led-team">${esc(team.name||'團隊')}</div>
-      <div class="led-title serif gold-text">🎄 ${pLabel}榮耀 🎄</div>
+      <div class="led-title serif gold-text">🔔🎄 ${pLabel}榮耀 🎄🔔</div>
       <div class="led-sub">${top.length ? pLabel+'冠亞季 · 共 '+todayWins.length+' 張單'+(top.length>1?' · 撥一撥轉盤':'') : '邊個做'+pLabel+'第一個？'}</div>
       <div class="period-tabs">${PERIODS.map(p=>`<button class="${stagePeriod===p[0]?'on':''}" onclick="stagePeriod='${p[0]}';renderStage()">${p[1]}</button>`).join('')}</div>
     </div>
@@ -1130,13 +1144,17 @@ init();
 
 // 聖誕落雪
 (function(){ const box=$('snow'); if(!box) return;
-  for(let i=0;i<36;i++){ const f=document.createElement('div'); f.className='snowflake';
+  for(let i=0;i<16;i++){ const f=document.createElement('div'); f.className='snowflake';
     f.textContent = i%5===0 ? '❄' : '•';
     f.style.left = Math.random()*100+'vw';
-    f.style.fontSize = (8+Math.random()*13)+'px';
-    f.style.animationDuration = (7+Math.random()*8)+'s';
+    f.style.fontSize = (6+Math.random()*6)+'px';
+    f.style.animationDuration = (9+Math.random()*7)+'s';
     f.style.animationDelay = (-Math.random()*12)+'s';
-    box.appendChild(f); } })();
+    box.appendChild(f); }
+  for(let i=0;i<18;i++){ const st=document.createElement('div'); st.className='star';
+    st.textContent='✦'; st.style.left=Math.random()*100+'vw'; st.style.top=(Math.random()*70)+'dvh';
+    st.style.fontSize=(7+Math.random()*7)+'px'; st.style.animationDelay=(-Math.random()*2)+'s';
+    box.appendChild(st); } })();
 </script>
 </body>
 </html>
