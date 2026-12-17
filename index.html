@@ -174,10 +174,25 @@ canvas#confetti{position:fixed; inset:0; pointer-events:none; z-index:90}
 .beam.b2{right:2%; animation:sway 6.1s ease-in-out infinite alternate-reverse}
 .beam.b3{left:50%; margin-left:-31px; animation:sway 7s ease-in-out infinite alternate}
 @keyframes sway{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
-.stage-calligraphy{position:absolute; top:64px; left:0; right:0; text-align:center; pointer-events:none;
-  font-family:"Ma Shan Zheng",serif; font-size:196px; line-height:1.02; letter-spacing:.04em;
-  color:transparent; background:linear-gradient(180deg, rgba(245,214,123,.22), rgba(212,175,55,.06) 78%);
-  -webkit-background-clip:text; background-clip:text}
+.stage-backdrop{position:absolute; inset:0; pointer-events:none;
+  background:
+    radial-gradient(ellipse 90% 46% at 50% 30%, rgba(245,214,123,.20), transparent 62%),
+    radial-gradient(circle, rgba(245,214,123,.34) 1.1px, transparent 1.7px),
+    radial-gradient(circle, rgba(255,255,255,.20) 1px, transparent 1.6px);
+  background-size:100% 100%, 26px 26px, 42px 42px;
+  background-position:0 0, 0 0, 13px 19px;
+  -webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 92%);
+  mask-image:linear-gradient(180deg,#000 55%,transparent 92%)}
+.stage-rays{position:absolute; top:-40px; left:50%; width:560px; height:560px; margin-left:-280px; pointer-events:none;
+  background:repeating-conic-gradient(from -38deg at 50% 0%, rgba(245,214,123,.10) 0deg 5deg, transparent 5deg 13deg);
+  -webkit-mask-image:radial-gradient(ellipse 62% 62% at 50% 0%, #000 30%, transparent 72%);
+  mask-image:radial-gradient(ellipse 62% 62% at 50% 0%, #000 30%, transparent 72%);
+  animation:raysway 9s ease-in-out infinite alternate}
+@keyframes raysway{from{transform:rotate(-3.5deg)}to{transform:rotate(3.5deg)}}
+.spark{position:absolute; border-radius:50%; pointer-events:none;
+  background:radial-gradient(circle,#fff6d8,rgba(245,214,123,.85) 45%,transparent 72%);
+  animation:floatup linear infinite}
+@keyframes floatup{from{transform:translateY(16px); opacity:0}18%{opacity:1}82%{opacity:1}to{transform:translateY(-150px); opacity:0}}
 .stage-floor{position:absolute; left:-10%; right:-10%; bottom:30px; height:88px; pointer-events:none;
   background:radial-gradient(50% 100% at 50% 100%, rgba(245,214,123,.38), rgba(212,175,55,.10) 55%, transparent 75%)}
 .stage-figs{position:relative; display:flex; justify-content:center; align-items:flex-end; gap:0;
@@ -363,8 +378,8 @@ canvas#confetti{position:fixed; inset:0; pointer-events:none; z-index:90}
     <button type="button" class="type on" data-r="0">無附加</button>
     <button type="button" class="type" data-r="1">有附加</button>
   </div>
-  <div id="winRiders" class="types" style="display:none; margin-top:9px"></div>
-  <div class="hint" id="riderHint" style="display:none">撳揀附加咗邊啲，可揀多個。</div>
+  <div id="winRiders" style="display:none; margin-top:9px"></div>
+  <button type="button" class="btn ghost" id="addRider" style="display:none; margin-top:9px; padding:11px; font-size:15px">＋ 加多個附加</button>
   <label class="f">呢張單幾多 PC？</label>
   <input type="number" id="winPC" min="0" step="any" inputmode="decimal" placeholder="例：350">
   <label class="f">一句話（可選）</label>
@@ -559,6 +574,10 @@ function renderStage(){
     sprintCount(memberById(b.memberId)||{sprintBase:0}) - sprintCount(memberById(a.memberId)||{sprintBase:0}) ||
     (b.latest.createdAt||0) - (a.latest.createdAt||0));
   const top = ranked.slice(0,3);
+  const sparks = Array.from({length:26},(_,i)=>{
+    const sz = 3 + (i%4)*1.6;
+    return `<span class="spark" style="left:${(i*37)%100}%; top:${58+(i*13)%34}%; width:${sz}px; height:${sz}px; animation-duration:${5+(i%5)*1.7}s; animation-delay:${(i%9)*0.9}s"></span>`;
+  }).join('');
   const fans = (()=>{ let g='';
     for(let i=0;i<15;i++){
       const cx = 16 + i*32 + (i%3)*3, cy = 40 + (i%4)*4, r = 11 + (i%3);
@@ -595,7 +614,7 @@ function renderStage(){
       <div class="led-title serif gold-text">今日榮耀</div>
       <div class="led-sub">${top.length ? '今日冠亞季 · 共 '+todayWins.length+' 張單' : '邊個做今日第一個？'}</div>
     </div>
-    <div class="stage-calligraphy">榮耀</div>
+    <div class="stage-backdrop"></div><div class="stage-rays"></div>${sparks}
     <div class="beam b1"></div><div class="beam b3"></div><div class="beam b2"></div>
     <div class="stage-floor"></div>
     ${inner}
@@ -696,16 +715,22 @@ function fillProducts(){
 $('winProduct').onchange = () => { $('winProductText').style.display = $('winProduct').value==='其他產品' ? 'block' : 'none'; };
 $('winTypes').onclick = e => { const b=e.target.closest('.type'); if(!b) return; winType=b.dataset.t;
   document.querySelectorAll('#winTypes .type').forEach(x=>x.classList.toggle('on', x.dataset.t===winType)); fillProducts(); };
-let hasRider = false; const selRiders = new Set();
-$('winRiders').innerHTML = RIDERS.map(r=>`<button type="button" class="type" data-rider="${esc(r)}">${esc(r)}</button>`).join('');
+let hasRider = false;
+function riderRow(){
+  const row = document.createElement('div');
+  row.style.cssText = 'display:flex; gap:8px; margin-top:9px; align-items:stretch';
+  row.innerHTML = `<select class="riderSel" style="flex:1"><option value="">揀附加產品…</option>${RIDERS.map(r=>`<option>${esc(r)}</option>`).join('')}</select>
+    <button type="button" class="btn ghost riderDel" style="width:52px; padding:0; font-size:19px">✕</button>`;
+  row.querySelector('.riderDel').onclick = () => { if(document.querySelectorAll('.riderSel').length>1) row.remove(); else row.querySelector('select').value=''; };
+  return row;
+}
+$('winRiders').appendChild(riderRow());
+$('addRider').onclick = () => $('winRiders').appendChild(riderRow());
 $('winRiderToggle').onclick = e => { const b=e.target.closest('.type'); if(!b) return;
   hasRider = b.dataset.r==='1';
   document.querySelectorAll('#winRiderToggle .type').forEach(x=>x.classList.toggle('on', x===b));
-  $('winRiders').style.display = hasRider?'flex':'none';
-  $('riderHint').style.display = hasRider?'block':'none';
-  if(!hasRider){ selRiders.clear(); document.querySelectorAll('#winRiders .type').forEach(x=>x.classList.remove('on')); } };
-$('winRiders').onclick = e => { const b=e.target.closest('.type'); if(!b) return;
-  const r=b.dataset.rider; selRiders.has(r)?selRiders.delete(r):selRiders.add(r); b.classList.toggle('on'); };
+  $('winRiders').style.display = hasRider?'block':'none';
+  $('addRider').style.display = hasRider?'block':'none'; };
 fillProducts();
 $('fabWin').onclick = () => { fillMemberSelect(); $('winModal').classList.add('show'); };
 $('winSubmit').onclick = async () => {
@@ -718,7 +743,7 @@ $('winSubmit').onclick = async () => {
     }
     const pc = parseFloat($('winPC').value) || 0;
     const w = { memberId:mid, memberName:m.name, type:winType, product, pc,
-      riders: hasRider ? [...selRiders] : [],
+      riders: hasRider ? [...document.querySelectorAll('.riderSel')].map(x=>x.value).filter(Boolean) : [],
       note:$('winNote').value.trim(), likes:0, createdAt:Date.now() };
     await teamRef.collection('wins').add(w);
     localStorage.setItem('tb_me_'+teamId, mid);
