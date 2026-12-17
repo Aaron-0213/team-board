@@ -201,18 +201,30 @@ canvas#confetti{position:fixed; inset:0; pointer-events:none; z-index:90}
 .stage-floor{position:absolute; left:-10%; right:-10%; bottom:30px; height:88px; pointer-events:none;
   background:radial-gradient(50% 100% at 50% 100%, rgba(245,214,123,.38), rgba(212,175,55,.10) 55%, transparent 75%)}
 .stage-figs{position:relative; display:flex; justify-content:center; align-items:flex-end; gap:0;
-  padding:84px 2px 52px; min-height:calc(100dvh - 132px)}
-.fig{text-align:center; flex:1 1 0; min-width:0; animation:figpop .8s cubic-bezier(.2,1.5,.4,1) both}
-.fig img{height:min(392px,42dvh); max-width:100%; object-fit:contain; display:block; margin:0 auto;
+  padding:64px 0 42px; min-height:calc(100dvh - 118px)}
+.fig{position:relative; text-align:center; flex:1 1 0; min-width:0; animation:figpop .8s cubic-bezier(.2,1.5,.4,1) both}
+.fig.center{flex:1.35 1 0; z-index:3}
+.fig:not(.center){z-index:1}
+/* 手辦係主角：唔俾欄寬壓細，冠亞季容許輕微重疊，人物要撐滿屏幕 */
+.fig img{height:min(430px,46dvh); width:auto; max-width:none; object-fit:contain; display:block; margin:0 auto;
   filter:drop-shadow(0 14px 22px rgba(0,0,0,.65))}
-.fig.center img{height:min(540px,57dvh)}
-.stage-figs.n1 .fig img{height:min(556px,59dvh)}
+.fig.center img{height:min(520px,55dvh)}
+.stage-figs.n3 .fig:first-child{margin-right:-36px}
+.stage-figs.n3 .fig:last-child{margin-left:-36px}
+/* 得一位主角嗰陣：拎走左右空位，成個人撐滿成個屏幕闊度 */
+.stage-figs.n1 .fig:empty{display:none}
+.stage-figs.n1 .fig{flex:1 1 100%}
+.stage-figs.n1 .fig img{height:min(580px,58dvh); max-width:98vw}
+.stage-figs.n1 .fig .fname{font-size:15px; padding:5px 18px}
+.stage-figs.n1 .fig .ftype{font-size:12.5px}
+.stage-figs.n1 .fig .ped{width:44%}
 .fig .ped{margin:4px auto 0; width:72%; border-radius:10px 10px 0 0; display:flex; align-items:flex-start; justify-content:center;
   padding-top:5px; font-family:"Noto Serif TC",serif; font-weight:900; font-size:21px; color:rgba(35,26,2,.78)}
 .fig .ped.p1{height:44px; background:linear-gradient(180deg,var(--gold2),var(--gold) 60%,#8a6d1f)}
 .fig .ped.p2{height:36px; background:linear-gradient(180deg,#e6eaf2,var(--silver) 60%,#7d8496)}
 .fig .ped.p3{height:28px; background:linear-gradient(180deg,#e8a96b,var(--bronze) 60%,#7c4a1a)}
-.fig .medal{font-size:19px; display:block; height:24px}
+.fig .medal{position:absolute; top:-4px; left:50%; transform:translateX(-50%); z-index:4;
+  font-size:27px; display:block; height:30px; filter:drop-shadow(0 4px 10px rgba(212,175,55,.8))}
 @keyframes figpop{0%{transform:translateY(46px) scale(.82); opacity:0}100%{transform:translateY(0) scale(1); opacity:1}}
 .fig .fname{display:inline-block; margin-top:7px; background:linear-gradient(180deg,#3a2f10,#241c06);
   color:var(--gold3); border:1px solid rgba(245,214,123,.65); font-size:12.5px; font-weight:900;
@@ -231,10 +243,11 @@ canvas#confetti{position:fixed; inset:0; pointer-events:none; z-index:90}
 .fan{animation:bob 1.7s ease-in-out infinite alternate}
 @keyframes bob{from{transform:translateY(2.5px)}to{transform:translateY(-3px)}}
 .ring .avatar img{width:100%; height:100%; object-fit:cover; object-position:50% 12%; border-radius:50%}
-.pod .figimg{height:118px; max-width:100%; object-fit:contain; margin:0 auto; display:block;
+.pod .figimg{height:176px; width:auto; max-width:none; object-fit:contain; margin:0 auto; display:block;
   filter:drop-shadow(0 10px 16px rgba(0,0,0,.6))}
-.pod.p1 .figimg{height:146px}
-.glory-fig{height:min(320px,44vh); max-width:88vw; object-fit:contain; position:relative;
+.pod.p1{position:relative; z-index:2}
+.pod.p1 .figimg{height:224px}
+.glory-fig{height:min(580px,62dvh); max-width:96vw; object-fit:contain; position:relative;
   animation:pop .7s cubic-bezier(.2,1.6,.4,1) both; filter:drop-shadow(0 20px 36px rgba(212,175,55,.4))}
 .figrow{display:flex; align-items:center; gap:12px; padding:9px 0; border-bottom:1px dashed rgba(212,175,55,.18)}
 .figrow img{width:40px; height:56px; object-fit:cover; object-position:50% 8%; border-radius:8px; background:#000}
