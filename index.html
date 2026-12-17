@@ -206,9 +206,13 @@ canvas#confetti{position:fixed; inset:0; pointer-events:none; z-index:90}
 .fig.center{flex:1.35 1 0; z-index:3}
 .fig:not(.center){z-index:1}
 /* 手辦係主角：唔俾欄寬壓細，冠亞季容許輕微重疊，人物要撐滿屏幕 */
-.fig img{height:min(430px,46dvh); width:auto; max-width:none; object-fit:contain; display:block; margin:0 auto;
+.fig img{height:min(500px,52dvh); width:auto; max-width:none; object-fit:contain; display:block; margin:0 auto;
   filter:drop-shadow(0 14px 22px rgba(0,0,0,.65))}
 .fig.center img{height:min(520px,55dvh)}
+.stage-figs .fig{transition:transform .55s cubic-bezier(.25,1.15,.35,1), opacity .55s; cursor:pointer; -webkit-tap-highlight-color:transparent}
+.fig.pos-center{transform:translateY(-16px) scale(1.05); z-index:3}
+.fig.pos-left{transform:translateY(18px) scale(.9); z-index:1; opacity:.94}
+.fig.pos-right{transform:translateY(18px) scale(.9); z-index:1; opacity:.94}
 .stage-figs.n3 .fig:first-child{margin-right:-36px}
 .stage-figs.n3 .fig:last-child{margin-left:-36px}
 /* 得一位主角嗰陣：拎走左右空位，成個人撐滿成個屏幕闊度 */
@@ -578,6 +582,7 @@ function milestones(w){
   return out;
 }
 
+let stageFocusId = null;
 function renderStage(){
   if(!team) return;
   const now = new Date(); const dStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
@@ -614,10 +619,15 @@ function renderStage(){
   if(!top.length){
     inner = `<div class="stage-empty"><span class="spot">🔦</span>今日舞台，射燈已經開好<br><b style="color:var(--gold3)">等緊第一位主角上台</b></div>`;
   }else{
-    const order = [top[1], top[0], top[2]];
+    let focusIdx = top.findIndex(r=>r.memberId===stageFocusId);
+    if(focusIdx < 0) focusIdx = 0;
+    stageFocusId = top[focusIdx].memberId;
+    const posOf = r => { const rel = (top.indexOf(r) - focusIdx + top.length) % top.length;
+      return rel===0 ? 'center' : (top.length===2 || rel===1 ? 'right' : 'left'); };
+    const order = [...top].sort((a,b)=>({left:0,center:1,right:2}[posOf(a)] - {left:0,center:1,right:2}[posOf(b)]));
     const rankOf = r => top.indexOf(r) + 1;
-    inner = `<div class="stage-figs n${top.length}">` + order.map(r=> !r ? '<div class="fig"></div>' : `
-      <div class="fig ${rankOf(r)===1?'center':''}">
+    inner = `<div class="stage-figs n${top.length}" id="stageFigs">` + order.map(r=> `
+      <div class="fig pos-${posOf(r)}" data-mid="${r.memberId}">
         <span class="medal">${['👑','🥈','🥉'][rankOf(r)-1]}</span>
         ${figs[r.memberId] ? `<img src="${figs[r.memberId]}" alt="${esc(r.name)}">`
           : `<div class="avatar-big"><div>${esc((r.name||'?').slice(0,1).toUpperCase())}</div></div>`}
@@ -630,7 +640,7 @@ function renderStage(){
     <div class="stage-led">
       <div class="led-team">${esc(team.name||'團隊')}</div>
       <div class="led-title serif gold-text">今日榮耀</div>
-      <div class="led-sub">${top.length ? '今日冠亞季 · 共 '+todayWins.length+' 張單' : '邊個做今日第一個？'}</div>
+      <div class="led-sub">${top.length ? '今日冠亞季 · 共 '+todayWins.length+' 張單'+(top.length>1?' · 撥一撥轉盤':'') : '邊個做今日第一個？'}</div>
     </div>
     <div class="stage-backdrop"></div><div class="stage-rays"></div><div class="stage-cone"></div><div class="stage-pool"></div>${sparks}
     <div class="beam b1"></div><div class="beam b3"></div><div class="beam b2"></div>
@@ -638,6 +648,23 @@ function renderStage(){
     ${inner}
     ${fans}
   </div>`;
+  const figsEl = $('stageFigs');
+  if(figsEl && top.length > 1){
+    const rotate = dir => { const i = top.findIndex(r=>r.memberId===stageFocusId);
+      stageFocusId = top[(i + dir + top.length) % top.length].memberId; renderStage(); };
+    figsEl.querySelectorAll('.fig').forEach(el=>{
+      el.onclick = () => { if(el.dataset.mid !== stageFocusId){ stageFocusId = el.dataset.mid; renderStage(); } };
+    });
+    let startX = null;
+    figsEl.addEventListener('touchstart', e=>{ startX = e.touches[0].clientX; }, {passive:true});
+    figsEl.addEventListener('touchend', e=>{ if(startX===null) return;
+      const dx = e.changedTouches[0].clientX - startX; startX = null;
+      if(dx < -42) rotate(1); else if(dx > 42) rotate(-1); }, {passive:true});
+    figsEl.addEventListener('mousedown', e=>{ startX = e.clientX; });
+    figsEl.addEventListener('mouseup', e=>{ if(startX===null) return;
+      const dx = e.clientX - startX; startX = null;
+      if(dx < -42) rotate(1); else if(dx > 42) rotate(-1); });
+  }
 }
 function renderWall(){
   if(!team) return;
