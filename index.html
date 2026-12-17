@@ -943,7 +943,7 @@ function renderArticles(){
     (!q || (a.title+' '+a.body).toLowerCase().includes(q)));
   list.sort((a,b)=> (b.pinned?1:0)-(a.pinned?1:0) || (b.updatedAt||0)-(a.updatedAt||0));
   $('artList').innerHTML = list.length ? list.map(a=>`
-    <div class="card art" onclick="openArt('${a.id}')">
+    <div class="card art" onclick="${a.link?`window.open('${a.link}','_blank')`:`openArt('${a.id}')`}">
       <div class="t">${a.pinned?'<span class="pin">📌 </span>':''}${esc(a.title)}</div>
       <div class="m"><span class="plaque">${esc(a.category)}</span><span>${ago(a.updatedAt)}更新</span></div>
     </div>`).join('')
