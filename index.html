@@ -949,15 +949,25 @@ function renderArticles(){
   let list = articles.filter(a => (curCat==='全部' || a.category===curCat) &&
     (!q || (a.title+' '+a.body).toLowerCase().includes(q)));
   list.sort((a,b)=> (b.pinned?1:0)-(a.pinned?1:0) || (b.updatedAt||0)-(a.updatedAt||0));
-  const ICONS = [[/計算機|試算/,'🧮'],[/MOVE|步/,'🚶'],[/約客|檢視/,'📅'],[/央積金/,'🏦'],[/保費/,'💌'],[/歡迎|戰報台/,'🏆'],[/招募/,'🤝'],[/話術/,'💬'],[/產品/,'📦']];
+  const ICONS = [[/計算機|試算/,'🧮'],[/MOVE|步/,'🚶'],[/約客|檢視/,'📅'],[/央積金/,'🏦'],[/保費/,'💌'],[/歡迎|戰報台/,'🏆'],[/匯率/,'💱'],[/招募/,'🤝'],[/話術/,'💬'],[/產品/,'📦']];
   const iconOf = a => (ICONS.find(([re])=>re.test(a.title))||[])[1] || (a.link?'🔗':'📄');
-  const shortOf = a => a.title.replace(/（.*?）/g,'').replace(/，.*$/,'').slice(0,8);
+  const SHORTS = [[/計算機/,'財務計算機'],[/歡迎/,'歡迎使用'],[/MOVE/,'MOVE改制'],[/約客/,'約客格式'],[/保費提醒/,'保費提醒'],[/央積金/,'央積金'],[/匯率/,'當日匯率']];
+  const shortOf = a => (SHORTS.find(([re])=>re.test(a.title))||[])[1] || a.title.replace(/（.*?）/g,'').replace(/，.*$/,'').slice(0,6);
   $('artList').innerHTML = list.length ? '<div class="icon-grid">' + list.map(a=>{
     const inner = `<span class="tile">${iconOf(a)}</span><span class="lbl">${esc(shortOf(a))}</span>`;
     return a.link ? `<a class="app-icon" href="${a.link}" target="_blank" rel="noopener">${inner}</a>`
                   : `<button class="app-icon" onclick="openArt('${a.id}')">${inner}</button>`;
   }).join('') + '</div>'
     : '<div class="card empty">搵唔到，換個關鍵字試下</div>';
+};
+
+window.openArt = id => {
+  curArt = articles.find(a=>a.id===id); if(!curArt) return;
+  $('artTitle').textContent = curArt.title;
+  $('artMeta').textContent = curArt.category + ' · ' + ago(curArt.updatedAt) + '更新';
+  $('artBody').innerHTML = esc(curArt.body).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener" style="color:var(--gold2);word-break:break-all">$1</a>').replace(/\n/g,'<br>');
+  $('artAdminBtns').style.display = document.body.classList.contains('admin') ? 'block' : 'none';
+  $('artModal').classList.add('show');
 };
 
 $('adminLogin').onclick = async () => {
