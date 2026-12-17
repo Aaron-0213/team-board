@@ -3,9 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache">
 <title>團隊戰報台</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#0c0e15; --bg2:#12141f; --card:#171a28; --card2:#1d2133;
@@ -25,16 +26,17 @@ body{margin:0; font-family:"Noto Sans TC",-apple-system,"PingFang TC","PingFang 
     linear-gradient(180deg,#10121d, var(--bg) 340px);
   background-attachment:fixed; min-height:100vh}
 .serif{font-family:"Noto Serif TC","Songti TC",serif}
+.brush{font-family:"Ma Shan Zheng","Noto Serif TC",serif; font-weight:400}
 .gold-text{background:linear-gradient(180deg,var(--gold3),var(--gold2) 45%,var(--gold) 70%,#9a7b24);
   -webkit-background-clip:text; background-clip:text; color:transparent}
 .wrap{max-width:480px; margin:0 auto; padding:0 12px 118px}
-header.top{text-align:center; padding:20px 14px 4px; position:relative}
-.laurel{width:168px; max-width:52vw; margin:0 auto; display:block; opacity:.95}
+header.top{text-align:center; padding:12px 14px 2px; position:relative}
+.laurel{width:118px; max-width:40vw; margin:0 auto; display:block; opacity:.95}
 header.top .team{letter-spacing:.34em; font-size:12.5px; color:var(--gold2); font-weight:700; margin-top:2px; text-indent:.34em}
-header.top h1{margin:2px 0 11px; font-size:32px; font-weight:900; letter-spacing:.1em; text-indent:.1em}
+header.top h1{margin:0 0 8px; font-size:31px; font-family:"Ma Shan Zheng","Noto Serif TC",serif; font-weight:400; font-weight:900; letter-spacing:.1em; text-indent:.1em}
 .sprint-chip{display:flex; flex-wrap:wrap; gap:8px; justify-content:center}
 .chip{border:1px solid var(--line); background:rgba(212,175,55,.08); color:var(--gold3);
-  padding:6px 14px; border-radius:999px; font-size:13px; font-weight:700}
+  padding:4px 11px; border-radius:999px; font-size:12px; font-weight:700}
 .chip b{color:var(--gold2)}
 h2.sec{font-size:19px; margin:26px 2px 12px; font-weight:900; letter-spacing:.06em; display:flex; align-items:baseline; gap:9px}
 h2.sec .sub{font-size:12.5px; color:var(--muted); font-weight:500; letter-spacing:0}
@@ -159,31 +161,35 @@ canvas#confetti{position:fixed; inset:0; pointer-events:none; z-index:90}
 /* 今日舞台：演唱會小巨蛋 */
 .stage{position:relative; overflow:hidden; margin:6px -12px 0; padding:0 12px;
   background:radial-gradient(88% 66% at 50% 2%, rgba(212,175,55,.18), rgba(35,39,68,.20) 48%, transparent 80%)}
-.stage-led{position:absolute; top:8px; left:12px; right:12px; height:104px;
+.stage-led{position:absolute; top:2px; left:12px; right:12px; height:88px; z-index:2;
   display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
   background:radial-gradient(72% 120% at 50% 0%, rgba(212,175,55,.30), transparent 72%)}
 .stage-led .led-team{font-size:11px; letter-spacing:.4em; text-indent:.4em; color:var(--gold2); font-weight:900}
-.stage-led .led-title{font-size:31px; font-weight:900; letter-spacing:.22em; text-indent:.22em; line-height:1.15}
+.stage-led .led-title{font-size:40px; letter-spacing:.14em; text-indent:.14em; line-height:1.1; font-family:"Ma Shan Zheng","Noto Serif TC",serif}
 .stage-led .led-sub{font-size:11.5px; color:#d9cfb0; font-weight:700; letter-spacing:.14em}
-.beam{position:absolute; top:-6px; width:96px; height:400px; pointer-events:none; transform-origin:50% 0;
-  background:linear-gradient(180deg, rgba(255,243,196,.34), rgba(245,214,123,.10) 55%, transparent 82%);
+.beam{position:absolute; top:-6px; width:62px; height:460px; pointer-events:none; transform-origin:50% 0;
+  background:linear-gradient(180deg, rgba(255,243,196,.26), rgba(245,214,123,.07) 55%, transparent 82%);
   clip-path:polygon(44% 0,56% 0,100% 100%,0 100%); mix-blend-mode:screen}
 .beam.b1{left:2%; animation:sway 5.2s ease-in-out infinite alternate}
 .beam.b2{right:2%; animation:sway 6.1s ease-in-out infinite alternate-reverse}
-.beam.b3{left:50%; margin-left:-48px; animation:sway 7s ease-in-out infinite alternate}
+.beam.b3{left:50%; margin-left:-31px; animation:sway 7s ease-in-out infinite alternate}
 @keyframes sway{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.stage-calligraphy{position:absolute; top:64px; left:0; right:0; text-align:center; pointer-events:none;
+  font-family:"Ma Shan Zheng",serif; font-size:196px; line-height:1.02; letter-spacing:.04em;
+  color:transparent; background:linear-gradient(180deg, rgba(245,214,123,.22), rgba(212,175,55,.06) 78%);
+  -webkit-background-clip:text; background-clip:text}
 .stage-floor{position:absolute; left:-10%; right:-10%; bottom:30px; height:88px; pointer-events:none;
   background:radial-gradient(50% 100% at 50% 100%, rgba(245,214,123,.38), rgba(212,175,55,.10) 55%, transparent 75%)}
 .stage-figs{position:relative; display:flex; justify-content:center; align-items:flex-end; gap:0;
-  padding:118px 2px 58px; min-height:412px}
+  padding:96px 2px 64px; min-height:470px}
 .fig{text-align:center; flex:1 1 0; min-width:0; animation:figpop .8s cubic-bezier(.2,1.5,.4,1) both}
-.fig img{height:176px; max-width:100%; object-fit:contain; display:block; margin:0 auto;
+.fig img{height:234px; max-width:100%; object-fit:contain; display:block; margin:0 auto;
   filter:drop-shadow(0 14px 22px rgba(0,0,0,.65))}
-.fig.center img{height:252px}
-.stage-figs.n1 .fig img{height:258px}
-.fig .ped{margin:4px auto 0; width:78%; border-radius:10px 10px 0 0; display:flex; align-items:flex-start; justify-content:center;
+.fig.center img{height:332px}
+.stage-figs.n1 .fig img{height:342px}
+.fig .ped{margin:4px auto 0; width:64%; border-radius:10px 10px 0 0; display:flex; align-items:flex-start; justify-content:center;
   padding-top:5px; font-family:"Noto Serif TC",serif; font-weight:900; font-size:21px; color:rgba(35,26,2,.78)}
-.fig .ped.p1{height:52px; background:linear-gradient(180deg,var(--gold2),var(--gold) 60%,#8a6d1f)}
+.fig .ped.p1{height:44px; background:linear-gradient(180deg,var(--gold2),var(--gold) 60%,#8a6d1f)}
 .fig .ped.p2{height:36px; background:linear-gradient(180deg,#e6eaf2,var(--silver) 60%,#7d8496)}
 .fig .ped.p3{height:28px; background:linear-gradient(180deg,#e8a96b,var(--bronze) 60%,#7c4a1a)}
 .fig .medal{font-size:19px; display:block; height:24px}
@@ -192,13 +198,13 @@ canvas#confetti{position:fixed; inset:0; pointer-events:none; z-index:90}
   color:var(--gold3); border:1px solid rgba(245,214,123,.65); font-size:12.5px; font-weight:900;
   letter-spacing:.08em; padding:3px 12px; border-radius:999px; box-shadow:0 0 16px rgba(212,175,55,.45)}
 .fig .ftype{display:block; margin-top:4px; font-size:11px; color:#d9cfb0; font-weight:700}
-.fig .avatar-big{width:92px; height:92px; margin:52px auto 10px; border-radius:50%; padding:3px;
+.fig .avatar-big{width:110px; height:110px; margin:110px auto 10px; border-radius:50%; padding:3px;
   background:conic-gradient(from 210deg,#8a6d1f,var(--gold2),#fff3c4,var(--gold),#8a6d1f)}
 .fig .avatar-big div{width:100%; height:100%; border-radius:50%; background:radial-gradient(circle at 32% 28%,#2b3050,#141726);
   display:flex; align-items:center; justify-content:center; font-weight:900; font-size:36px; color:var(--gold3)}
 .stage-empty{position:relative; text-align:center; padding:158px 24px 84px; color:#d9cfb0; font-size:15px; line-height:1.9}
 .stage-empty .spot{font-size:40px; display:block; margin-bottom:6px}
-.fans{position:absolute; left:0; right:0; bottom:0; height:66px; pointer-events:none;
+.fans{position:absolute; left:0; right:0; bottom:0; height:80px; z-index:3; pointer-events:none;
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
   mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .fans svg{width:100%; height:100%; display:block}
@@ -328,7 +334,7 @@ canvas#confetti{position:fixed; inset:0; pointer-events:none; z-index:90}
     <div class="glory-rays"></div>
     <img class="glory-fig" id="gloryFig" alt="" style="display:none"><div class="glory-trophy" id="gloryTrophy">🏆</div>
     <div class="glory-congrats">恭 喜</div>
-    <div class="glory-name serif gold-text" id="gloryName"></div>
+    <div class="glory-name brush gold-text" id="gloryName"></div>
     <div><span class="plaque glory-type" id="gloryType"></span></div>
     <div class="glory-mile" id="gloryMile"></div>
     <div class="glory-note" id="gloryNote"></div>
@@ -352,6 +358,15 @@ canvas#confetti{position:fixed; inset:0; pointer-events:none; z-index:90}
     <select id="winProduct"></select>
     <input type="text" id="winProductText" maxlength="40" placeholder="寫低產品名" style="display:none; margin-top:9px">
   </div>
+  <label class="f">有冇附加產品？</label>
+  <div class="types" id="winRiderToggle">
+    <button type="button" class="type on" data-r="0">無附加</button>
+    <button type="button" class="type" data-r="1">有附加</button>
+  </div>
+  <div id="winRiders" class="types" style="display:none; margin-top:9px"></div>
+  <div class="hint" id="riderHint" style="display:none">撳揀附加咗邊啲，可揀多個。</div>
+  <label class="f">呢張單幾多 PC？</label>
+  <input type="number" id="winPC" min="0" step="any" inputmode="decimal" placeholder="例：350">
   <label class="f">一句話（可選）</label>
   <input type="text" id="winNote" maxlength="80" placeholder="例：新客一家三口，傾咗兩次搞掂">
   <div class="hint">唔好寫客戶全名同保單號碼。</div>
@@ -426,6 +441,7 @@ firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
 const TYPES = ['央積金轉移','危疾','醫療','儲蓄','投資相連','人壽','招募新人','其他'];
 const CATS = ['產品更新','話術','約客','招募','行政','其他'];
+const RIDERS = ['宏利晉逸醫療附加保障','活亮人生醫療附加保障','晉領醫療附加保障','守護一生醫療附加保障','癌症治療附加保障','守護安心癌症附加保障','摯無憂危疾附加保障','保寶安心兒童附加保障','現金扶危附加保障','住院現金保障','「萬無一失」個人意外附加保障2','意外死亡附加保障','傷殘豁免保費附加保障','保費支付人利益附加保障','精選定期壽險附加保障'];
 const PRODUCTS = {
   '央積金轉移':['宏利央積金個人計劃'],
   '危疾':['守護無間危疾保','活耀人生危疾保PRO','活耀人生危疾保 2（加強版）','悠然危疾保','心愛一家保','宏健守護危疾入息保障','宏伴護航危疾入息保障'],
@@ -535,27 +551,27 @@ function renderStage(){
   const todayWins = wins.filter(w=>(w.createdAt||0) >= dStart);
   const byMember = {};
   todayWins.forEach(w=>{
-    if(!byMember[w.memberId]) byMember[w.memberId] = {memberId:w.memberId, name:w.memberName, n:0, latest:w};
-    byMember[w.memberId].n++;
+    if(!byMember[w.memberId]) byMember[w.memberId] = {memberId:w.memberId, name:w.memberName, n:0, pc:0, latest:w};
+    byMember[w.memberId].n++; byMember[w.memberId].pc += (w.pc||0);
   });
   const ranked = Object.values(byMember).sort((a,b)=>
-    b.n - a.n ||
+    b.n - a.n || b.pc - a.pc ||
     sprintCount(memberById(b.memberId)||{sprintBase:0}) - sprintCount(memberById(a.memberId)||{sprintBase:0}) ||
     (b.latest.createdAt||0) - (a.latest.createdAt||0));
   const top = ranked.slice(0,3);
   const fans = (()=>{ let g='';
     for(let i=0;i<15;i++){
-      const cx = 16 + i*32 + (i%3)*3, cy = 34 + (i%4)*4, r = 10.5 + (i%3);
+      const cx = 16 + i*32 + (i%3)*3, cy = 40 + (i%4)*4, r = 11 + (i%3);
       const arm = i%3!==1;
       const side = i%2 ? 1 : -1;
       g += `<g class="fan" style="animation-delay:${(i%6)*0.22}s" fill="#06070d">
         ${arm?`<path d="M${cx+side*11} ${cy+20} L${cx+side*21} ${cy-13}" stroke="#06070d" stroke-width="7.5" stroke-linecap="round" fill="none"/>
         <rect x="${cx+side*21-2.2}" y="${cy-30}" width="4.4" height="19" rx="2.2" fill="#f5d67b" transform="rotate(${side*14} ${cx+side*21} ${cy-13})" style="filter:drop-shadow(0 0 5px rgba(245,214,123,.95))"/>`:''}
         <circle cx="${cx}" cy="${cy}" r="${r}"/>
-        <path d="M${cx-17} 66 Q${cx-16} ${cy+13} ${cx} ${cy+12} Q${cx+16} ${cy+13} ${cx+17} 66 Z"/>
+        <path d="M${cx-17} 80 Q${cx-16} ${cy+13} ${cx} ${cy+12} Q${cx+16} ${cy+13} ${cx+17} 80 Z"/>
       </g>`;
     }
-    return `<div class="fans"><svg viewBox="0 0 480 66" preserveAspectRatio="xMidYMax slice">${g}</svg></div>`;
+    return `<div class="fans"><svg viewBox="0 0 480 80" preserveAspectRatio="xMidYMax slice">${g}</svg></div>`;
   })();
   let inner;
   if(!top.length){
@@ -569,7 +585,7 @@ function renderStage(){
         ${figs[r.memberId] ? `<img src="${figs[r.memberId]}" alt="${esc(r.name)}">`
           : `<div class="avatar-big"><div>${esc((r.name||'?').slice(0,1).toUpperCase())}</div></div>`}
         <span class="fname">${esc(r.name)}</span>
-        <span class="ftype">${esc(r.latest.product || r.latest.type)}${r.n>1?' · 今日 '+r.n+' 張':''}</span>
+        <span class="ftype">${esc(r.latest.product || r.latest.type)}${r.n>1?' · 今日 '+r.n+' 張':''}${r.pc?' · PC '+r.pc:''}</span>
         <div class="ped p${rankOf(r)}">${rankOf(r)}</div>
       </div>`).join('') + `</div>`;
   }
@@ -579,6 +595,7 @@ function renderStage(){
       <div class="led-title serif gold-text">今日榮耀</div>
       <div class="led-sub">${top.length ? '今日冠亞季 · 共 '+todayWins.length+' 張單' : '邊個做今日第一個？'}</div>
     </div>
+    <div class="stage-calligraphy">榮耀</div>
     <div class="beam b1"></div><div class="beam b3"></div><div class="beam b2"></div>
     <div class="stage-floor"></div>
     ${inner}
@@ -597,8 +614,10 @@ function renderWall(){
         <div class="line1"><span class="name">${esc(w.memberName)}</span>
           <span class="plaque ${w.type===(team.sprint||{}).type?'':'red'}">${esc(w.type)}</span>
           ${w.product?`<span class="plaque">${esc(w.product)}</span>`:''}
+          ${w.pc?`<span class="mile">PC ${w.pc}</span>`:''}
           ${milestones(w).map(t=>`<span class="mile">${esc(t)}</span>`).join('')}
         </div>
+        ${(w.riders&&w.riders.length)?`<div class="note">附加：${esc(w.riders.join('、'))}</div>`:''}
         ${w.note?`<div class="note">${esc(w.note)}</div>`:''}
         <div class="meta"><span>${ago(w.createdAt)}</span>
           <button class="clap ${liked.includes(w.id)?'liked':''}" onclick="clap('${w.id}')">👏 ${w.likes||0}</button>
@@ -647,8 +666,9 @@ function renderBoard(){
       <div class="bar-num">${r.n}<small>/${target}</small></div>
     </div>`).join('');
   const now = new Date(); const mStart = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
-  const mRows = (team.members||[]).map(m=>({m, n:wins.filter(w=>w.memberId===m.id && (w.createdAt||0)>=mStart).length}))
-    .sort((a,b)=>b.n-a.n);
+  const mRows = (team.members||[]).map(m=>{ const mw=wins.filter(w=>w.memberId===m.id && (w.createdAt||0)>=mStart);
+      return {m, n:mw.length, pc:mw.reduce((s,w)=>s+(w.pc||0),0)}; })
+    .sort((a,b)=>b.n-a.n || b.pc-a.pc);
   const mMax = Math.max(1, ...mRows.map(r=>r.n));
   $('monthBoard').innerHTML = mRows.map((r,i)=>`
     <div class="bar-row">
@@ -657,7 +677,7 @@ function renderBoard(){
         <div class="bar-name">${esc(r.m.name)}${r.m.sub?`<span class="sub">${esc(r.m.sub)}</span>`:''}</div>
         <div class="track"><div class="fill" style="width:${r.n/mMax*100}%"></div></div>
       </div>
-      <div class="bar-num">${r.n}<small> 張</small></div>
+      <div class="bar-num">${r.n}<small> 張</small>${r.pc?`<div style="font-size:12px;color:var(--muted)">PC ${r.pc}</div>`:''}</div>
     </div>`).join('');
 }
 
@@ -675,7 +695,17 @@ function fillProducts(){
 }
 $('winProduct').onchange = () => { $('winProductText').style.display = $('winProduct').value==='其他產品' ? 'block' : 'none'; };
 $('winTypes').onclick = e => { const b=e.target.closest('.type'); if(!b) return; winType=b.dataset.t;
-  document.querySelectorAll('#winTypes .type').forEach(x=>x.classList.toggle('on', x.dataset.t===winType)); fillProducts(); };
+  document.querySelectorAll('#winTypes .type').forEach(x=>x.classList.toggle('on', x.dataset.t===winType)); fillProducts();
+let hasRider = false; const selRiders = new Set();
+$('winRiders').innerHTML = RIDERS.map(r=>`<button type="button" class="type" data-rider="${esc(r)}">${esc(r)}</button>`).join('');
+$('winRiderToggle').onclick = e => { const b=e.target.closest('.type'); if(!b) return;
+  hasRider = b.dataset.r==='1';
+  document.querySelectorAll('#winRiderToggle .type').forEach(x=>x.classList.toggle('on', x===b));
+  $('winRiders').style.display = hasRider?'flex':'none';
+  $('riderHint').style.display = hasRider?'block':'none';
+  if(!hasRider){ selRiders.clear(); document.querySelectorAll('#winRiders .type').forEach(x=>x.classList.remove('on')); } };
+$('winRiders').onclick = e => { const b=e.target.closest('.type'); if(!b) return;
+  const r=b.dataset.rider; selRiders.has(r)?selRiders.delete(r):selRiders.add(r); b.classList.toggle('on'); }; };
 fillProducts();
 $('fabWin').onclick = () => { fillMemberSelect(); $('winModal').classList.add('show'); };
 $('winSubmit').onclick = async () => {
@@ -686,11 +716,13 @@ $('winSubmit').onclick = async () => {
     if((PRODUCTS[winType]||[]).length){
       product = $('winProduct').value === '其他產品' ? $('winProductText').value.trim() : $('winProduct').value;
     }
-    const w = { memberId:mid, memberName:m.name, type:winType, product,
+    const pc = parseFloat($('winPC').value) || 0;
+    const w = { memberId:mid, memberName:m.name, type:winType, product, pc,
+      riders: hasRider ? [...selRiders] : [],
       note:$('winNote').value.trim(), likes:0, createdAt:Date.now() };
     await teamRef.collection('wins').add(w);
     localStorage.setItem('tb_me_'+teamId, mid);
-    $('winNote').value=''; $('winModal').classList.remove('show');
+    $('winNote').value=''; $('winPC').value=''; $('winModal').classList.remove('show');
     lastWin = w;
     showGlory(w);
   } finally { $('winSubmit').disabled=false; }
@@ -706,7 +738,7 @@ function showGlory(w){
   let mile = ms.join(' · ');
   if(!mile && w.type === sp.type){ const m = memberById(w.memberId); if(m) mile = `${sp.label||'衝刺'} ${sprintCount(m)+1} / ${sp.target||10} 張`; }
   $('gloryMile').textContent = mile || '又簽一張，勁！';
-  $('gloryNote').textContent = w.note || '';
+  $('gloryNote').textContent = [w.pc?'PC '+w.pc:'', (w.riders&&w.riders.length)?'附加：'+w.riders.join('、'):'', w.note||''].filter(Boolean).join(' · ');
   $('posterWrap').style.display='none'; $('gloryPoster').style.display='block';
   const g = $('glory'); g.classList.remove('show'); void g.offsetWidth; g.classList.add('show');
   confetti(); setTimeout(confetti, 650);
@@ -740,11 +772,11 @@ function drawPoster(figImg){
     const fh = 500, fw = fh * figImg.width / figImg.height;
     x.drawImage(figImg, W/2 - fw/2, 158, fw, fh);
   } else { x.font = '190px serif'; x.fillText('🏆', W/2, 400); }
-  x.fillStyle = gold; x.font = '900 54px "Noto Serif TC", serif';
+  x.fillStyle = gold; x.font = '64px "Ma Shan Zheng", serif';
   x.fillText('恭 喜', W/2, figImg ? 724 : 512);
-  x.font = '900 138px "Noto Serif TC", serif';
-  let nameSize = 138;
-  while(x.measureText(w.memberName).width > W-200 && nameSize > 60){ nameSize -= 8; x.font = `900 ${nameSize}px "Noto Serif TC", serif`; }
+  x.font = '150px "Ma Shan Zheng", serif';
+  let nameSize = 150;
+  while(x.measureText(w.memberName).width > W-200 && nameSize > 60){ nameSize -= 8; x.font = `${nameSize}px "Ma Shan Zheng", serif`; }
   const oy = figImg ? 150 : 0;
   x.fillText(w.memberName, W/2, 672 + oy);
   x.font = '900 52px "Noto Sans TC", sans-serif';
@@ -755,7 +787,7 @@ function drawPoster(figImg){
   x.fillText((w.product || w.type) + ' · 成交', W/2, 790 + oy);
   const ms = milestones(w).join(' · ');
   x.fillStyle = '#fff3c4'; x.font = '900 46px "Noto Sans TC", sans-serif';
-  x.fillText(ms || '又簽一張，勁！', W/2, 916 + oy);
+  x.fillText([ms, w.pc?'PC '+w.pc:''].filter(Boolean).join(' · ') || '又簽一張，勁！', W/2, 916 + oy);
   if(w.note){ x.fillStyle = '#d9cfb0'; x.font = '500 38px "Noto Sans TC", sans-serif';
     x.fillText(w.note.length > 24 ? w.note.slice(0,24)+'…' : w.note, W/2, 992 + oy); }
   const d = new Date(w.createdAt);
