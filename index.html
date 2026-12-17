@@ -4,96 +4,178 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>團隊戰報台</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --red:#b91c1c; --red2:#dc2626; --gold:#d97706; --gold2:#f59e0b;
-  --ink:#1f2430; --muted:#6b7280; --bg:#f6f4ef; --card:#ffffff; --line:#e7e2d9;
-  --ok:#15803d; --radius:16px;
+  --bg:#0c0e15; --bg2:#12141f; --card:#171a28; --card2:#1d2133;
+  --gold:#d4af37; --gold2:#f5d67b; --gold3:#fff3c4; --bronze:#cd7f32; --silver:#c0c6d4;
+  --ink:#f3ead2; --muted:#9a937e; --line:rgba(212,175,55,.28); --red:#e0342f;
+  --radius:18px;
 }
 *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
-body{margin:0; font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","PingFang HK","Microsoft JhengHei",sans-serif; background:var(--bg); color:var(--ink)}
-.wrap{max-width:640px; margin:0 auto; padding:0 14px 110px}
-header.top{background:linear-gradient(135deg,#7f1d1d,#b91c1c 55%,#d97706); color:#fff; padding:22px 18px 18px; border-radius:0 0 22px 22px; box-shadow:0 8px 24px rgba(185,28,28,.25)}
-header.top .team{font-size:13px; letter-spacing:.14em; opacity:.85}
-header.top h1{margin:2px 0 10px; font-size:26px; font-weight:800}
-.sprint-chip{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
-.chip{background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.35); padding:5px 11px; border-radius:999px; font-size:13px; font-weight:600}
-.chip b{color:#fde68a}
-h2.sec{font-size:17px; margin:22px 2px 10px; display:flex; align-items:center; gap:8px}
-h2.sec .sub{font-size:12.5px; color:var(--muted); font-weight:500}
-.card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:14px 16px; margin-bottom:12px; box-shadow:0 2px 10px rgba(31,36,48,.05)}
-.win{display:flex; gap:12px}
-.avatar{flex:0 0 46px; width:46px; height:46px; border-radius:50%; background:linear-gradient(135deg,var(--red2),var(--gold2)); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:18px}
+body{margin:0; font-family:"Noto Sans TC",-apple-system,"PingFang TC","PingFang HK",sans-serif; color:var(--ink);
+  background:
+    radial-gradient(1.5px 1.5px at 12% 22%, rgba(245,214,123,.55) 50%, transparent 51%),
+    radial-gradient(1px 1px at 78% 12%, rgba(245,214,123,.4) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 88% 38%, rgba(245,214,123,.35) 50%, transparent 51%),
+    radial-gradient(1px 1px at 30% 64%, rgba(245,214,123,.3) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 58% 82%, rgba(245,214,123,.3) 50%, transparent 51%),
+    radial-gradient(900px 480px at 50% -120px, rgba(212,175,55,.20), transparent 65%),
+    linear-gradient(180deg,#10121d, var(--bg) 340px);
+  background-attachment:fixed; min-height:100vh}
+.serif{font-family:"Noto Serif TC","Songti TC",serif}
+.gold-text{background:linear-gradient(180deg,var(--gold3),var(--gold2) 45%,var(--gold) 70%,#9a7b24);
+  -webkit-background-clip:text; background-clip:text; color:transparent}
+.wrap{max-width:640px; margin:0 auto; padding:0 14px 118px}
+header.top{text-align:center; padding:30px 18px 8px; position:relative}
+.laurel{width:210px; max-width:60vw; margin:0 auto; display:block; opacity:.95}
+header.top .team{letter-spacing:.34em; font-size:12.5px; color:var(--gold2); font-weight:700; margin-top:2px; text-indent:.34em}
+header.top h1{margin:4px 0 14px; font-size:38px; font-weight:900; letter-spacing:.1em; text-indent:.1em}
+.sprint-chip{display:flex; flex-wrap:wrap; gap:8px; justify-content:center}
+.chip{border:1px solid var(--line); background:rgba(212,175,55,.08); color:var(--gold3);
+  padding:6px 14px; border-radius:999px; font-size:13px; font-weight:700}
+.chip b{color:var(--gold2)}
+h2.sec{font-size:19px; margin:26px 2px 12px; font-weight:900; letter-spacing:.06em; display:flex; align-items:baseline; gap:9px}
+h2.sec .sub{font-size:12.5px; color:var(--muted); font-weight:500; letter-spacing:0}
+h2.sec::after{content:""; flex:1; height:1px; background:linear-gradient(90deg,var(--line),transparent)}
+.card{background:linear-gradient(180deg,var(--card2),var(--card)); border:1px solid var(--line);
+  border-radius:var(--radius); padding:16px; margin-bottom:12px; box-shadow:0 10px 28px rgba(0,0,0,.45)}
+.win{display:flex; gap:14px; position:relative; overflow:hidden}
+.win.latest{border-color:rgba(245,214,123,.75); box-shadow:0 0 0 1px rgba(245,214,123,.35), 0 14px 36px rgba(212,175,55,.22)}
+.win.latest::before{content:"最新榮耀"; position:absolute; top:0; right:0; background:linear-gradient(90deg,#9a7b24,var(--gold2));
+  color:#231a02; font-size:11px; font-weight:900; letter-spacing:.18em; padding:4px 12px 4px 14px; border-radius:0 0 0 12px}
+.ring{flex:0 0 54px; width:54px; height:54px; border-radius:50%; padding:2.5px;
+  background:conic-gradient(from 210deg,#8a6d1f,var(--gold2),#fff3c4,var(--gold),#8a6d1f)}
+.ring .avatar{width:100%; height:100%; border-radius:50%; background:radial-gradient(circle at 32% 28%,#2b3050,#141726);
+  display:flex; align-items:center; justify-content:center; font-weight:900; font-size:20px; color:var(--gold3)}
 .win .body{flex:1; min-width:0}
-.win .line1{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
-.win .name{font-weight:800; font-size:16px}
-.badge{background:#fef2f2; color:var(--red); border:1px solid #fecaca; font-size:12px; font-weight:700; padding:2px 9px; border-radius:999px}
-.badge.gold{background:#fffbeb; color:var(--gold); border-color:#fde68a}
-.win .note{margin-top:4px; font-size:14.5px; line-height:1.5; word-break:break-word}
-.win .meta{margin-top:7px; display:flex; align-items:center; gap:14px; font-size:12.5px; color:var(--muted)}
-.clap{border:1px solid var(--line); background:#fff; border-radius:999px; padding:4px 12px; font-size:13px; cursor:pointer; font-weight:700; color:var(--ink)}
-.clap.liked{background:#fef2f2; border-color:#fecaca; color:var(--red)}
-.del{margin-left:auto; color:#b91c1c; background:none; border:none; font-size:12.5px; cursor:pointer; display:none}
+.win .line1{display:flex; align-items:center; gap:9px; flex-wrap:wrap}
+.win .name{font-weight:900; font-size:18px; letter-spacing:.03em}
+.plaque{background:linear-gradient(180deg,#3a2f10,#241c06); color:var(--gold2); border:1px solid rgba(212,175,55,.55);
+  font-size:12px; font-weight:900; letter-spacing:.1em; padding:3px 11px; border-radius:6px}
+.plaque.red{background:linear-gradient(180deg,#4a1210,#2b0a08); color:#ffb3ab; border-color:rgba(224,52,47,.5)}
+.mile{background:linear-gradient(90deg,#9a7b24,var(--gold2)); color:#231a02; font-size:11.5px; font-weight:900;
+  letter-spacing:.08em; padding:3px 10px; border-radius:999px}
+.win .note{margin-top:6px; font-size:14.5px; line-height:1.6; color:#e8dfc6; word-break:break-word}
+.win .meta{margin-top:10px; display:flex; align-items:center; gap:14px; font-size:12.5px; color:var(--muted)}
+.clap{border:1px solid var(--line); background:rgba(212,175,55,.07); border-radius:999px; padding:5px 14px;
+  font-size:13px; cursor:pointer; font-weight:900; color:var(--gold3)}
+.clap.liked{background:linear-gradient(90deg,#9a7b24,var(--gold2)); color:#231a02; border-color:transparent}
+.del{margin-left:auto; color:#ff8a80; background:none; border:none; font-size:12.5px; cursor:pointer; display:none}
 body.admin .del{display:inline}
-.empty{text-align:center; color:var(--muted); padding:38px 16px; font-size:15px; line-height:1.7}
-.fab{position:fixed; right:18px; bottom:92px; z-index:30; background:linear-gradient(135deg,var(--red2),var(--gold2)); color:#fff; border:none; border-radius:999px; padding:15px 24px; font-size:16.5px; font-weight:800; box-shadow:0 10px 26px rgba(185,28,28,.4); cursor:pointer}
-nav.tabs{position:fixed; left:0; right:0; bottom:0; z-index:30; background:rgba(255,255,255,.96); backdrop-filter:blur(8px); border-top:1px solid var(--line); display:flex; justify-content:center}
+.empty{text-align:center; color:var(--muted); padding:40px 16px; font-size:15px; line-height:1.8}
+.fab{position:fixed; right:18px; bottom:96px; z-index:30; border:none; cursor:pointer;
+  background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,#9a7b24); color:#231a02;
+  border-radius:999px; padding:16px 26px; font-size:17px; font-weight:900; letter-spacing:.08em;
+  box-shadow:0 12px 32px rgba(212,175,55,.45), inset 0 1px 0 #fff8dc}
+nav.tabs{position:fixed; left:0; right:0; bottom:0; z-index:30; background:rgba(13,15,24,.94);
+  backdrop-filter:blur(10px); border-top:1px solid var(--line); display:flex; justify-content:center}
 nav.tabs .inner{display:flex; width:100%; max-width:640px}
-nav.tabs button{flex:1; background:none; border:none; padding:11px 0 calc(11px + env(safe-area-inset-bottom)); font-size:14px; font-weight:700; color:var(--muted); cursor:pointer}
-nav.tabs button.on{color:var(--red)}
-nav.tabs button .ic{display:block; font-size:19px; margin-bottom:2px}
-.bar-row{display:flex; align-items:center; gap:10px; padding:9px 0; border-bottom:1px dashed var(--line)}
+nav.tabs button{flex:1; background:none; border:none; padding:11px 0 calc(11px + env(safe-area-inset-bottom));
+  font-size:13.5px; font-weight:900; letter-spacing:.14em; color:var(--muted); cursor:pointer; font-family:inherit}
+nav.tabs button.on{color:var(--gold2)}
+nav.tabs button .ic{display:block; font-size:20px; margin-bottom:2px; letter-spacing:0}
+.team-total{text-align:center; padding:4px 0 6px}
+.team-total .big{font-size:42px; font-weight:900; line-height:1.1}
+.team-total .cap{color:var(--muted); font-size:13px; margin-top:3px}
+.podium{display:flex; align-items:flex-end; justify-content:center; gap:10px; margin:20px 0 6px}
+.pod{flex:1; max-width:150px; text-align:center}
+.pod .crown{font-size:24px; height:30px}
+.pod .ring{margin:0 auto; width:64px; height:64px; flex:none}
+.pod.p1 .ring{width:80px; height:80px}
+.pod .pname{font-weight:900; font-size:16px; margin-top:8px}
+.pod.p1 .pname{font-size:19px}
+.pod .psub{font-size:11px; color:var(--muted); font-weight:700; letter-spacing:.06em}
+.pod .pnum{font-size:15px; font-weight:900; color:var(--gold2); margin:3px 0 9px}
+.pedestal{border-radius:12px 12px 0 0; display:flex; align-items:flex-start; justify-content:center;
+  padding-top:8px; font-family:"Noto Serif TC",serif; font-weight:900; font-size:30px; color:rgba(35,26,2,.75)}
+.pod.p1 .pedestal{height:96px; background:linear-gradient(180deg,var(--gold2),var(--gold) 60%,#8a6d1f)}
+.pod.p2 .pedestal{height:68px; background:linear-gradient(180deg,#e6eaf2,var(--silver) 60%,#7d8496)}
+.pod.p3 .pedestal{height:52px; background:linear-gradient(180deg,#e8a96b,var(--bronze) 60%,#7c4a1a)}
+.bar-row{display:flex; align-items:center; gap:11px; padding:11px 0; border-bottom:1px dashed rgba(212,175,55,.18)}
 .bar-row:last-child{border-bottom:none}
-.rank{flex:0 0 30px; text-align:center; font-weight:800; color:var(--muted)}
-.rank.top{color:var(--gold)}
+.rank{flex:0 0 32px; text-align:center; font-weight:900; color:var(--muted); font-size:16px}
 .bar-main{flex:1; min-width:0}
-.bar-name{font-weight:700; font-size:15px; display:flex; gap:7px; align-items:center}
-.bar-name .sub{font-size:11.5px; color:var(--muted); font-weight:600}
-.track{height:9px; background:#f1ece2; border-radius:999px; margin-top:5px; overflow:hidden}
-.fill{height:100%; background:linear-gradient(90deg,var(--red2),var(--gold2)); border-radius:999px; transition:width .6s}
-.bar-num{flex:0 0 auto; font-weight:800; font-size:15px}
-.bar-num small{color:var(--muted); font-weight:600}
-.team-total{text-align:center; padding:6px 0 2px}
-.team-total .big{font-size:34px; font-weight:900; color:var(--red)}
-.search{width:100%; padding:12px 15px; border:1.5px solid var(--line); border-radius:13px; font-size:15px; background:#fff; outline:none}
-.search:focus{border-color:var(--gold2)}
-.cats{display:flex; gap:8px; overflow-x:auto; padding:12px 2px 4px; scrollbar-width:none}
+.bar-name{font-weight:900; font-size:15.5px; display:flex; gap:8px; align-items:center; flex-wrap:wrap}
+.bar-name .sub{font-size:11.5px; color:var(--muted); font-weight:700}
+.track{height:9px; background:rgba(212,175,55,.13); border-radius:999px; margin-top:6px; overflow:hidden}
+.fill{height:100%; background:linear-gradient(90deg,#9a7b24,var(--gold2)); border-radius:999px; transition:width .7s}
+.bar-num{flex:0 0 auto; font-weight:900; font-size:16px; color:var(--gold3)}
+.bar-num small{color:var(--muted); font-weight:700}
+.search{width:100%; padding:13px 16px; border:1.5px solid var(--line); border-radius:14px; font-size:15px;
+  background:rgba(23,26,40,.85); color:var(--ink); outline:none; font-family:inherit}
+.search::placeholder{color:#6f6a58}
+.search:focus{border-color:var(--gold)}
+.cats{display:flex; gap:8px; overflow-x:auto; padding:13px 2px 4px; scrollbar-width:none}
 .cats::-webkit-scrollbar{display:none}
-.cat{flex:0 0 auto; border:1.5px solid var(--line); background:#fff; border-radius:999px; padding:6px 15px; font-size:13.5px; font-weight:700; cursor:pointer; color:var(--muted)}
-.cat.on{background:var(--red); border-color:var(--red); color:#fff}
+.cat{flex:0 0 auto; border:1.5px solid var(--line); background:transparent; border-radius:999px; padding:7px 16px;
+  font-size:13.5px; font-weight:900; cursor:pointer; color:var(--muted); font-family:inherit}
+.cat.on{background:linear-gradient(180deg,var(--gold2),var(--gold)); border-color:transparent; color:#231a02}
 .art{cursor:pointer}
-.art .t{font-weight:800; font-size:16px; line-height:1.4}
-.art .m{margin-top:5px; font-size:12.5px; color:var(--muted); display:flex; gap:8px; align-items:center}
-.pin{color:var(--gold); font-weight:800}
-.modal-bg{position:fixed; inset:0; background:rgba(20,16,12,.55); z-index:50; display:none; align-items:flex-end; justify-content:center}
+.art .t{font-weight:900; font-size:16.5px; line-height:1.45}
+.art .m{margin-top:7px; font-size:12.5px; color:var(--muted); display:flex; gap:9px; align-items:center}
+.pin{color:var(--gold2); font-weight:900}
+.modal-bg{position:fixed; inset:0; background:rgba(5,6,10,.72); backdrop-filter:blur(4px); z-index:50;
+  display:none; align-items:flex-end; justify-content:center}
 .modal-bg.show{display:flex}
-.modal{background:#fff; width:100%; max-width:640px; max-height:92vh; overflow-y:auto; border-radius:22px 22px 0 0; padding:22px 20px calc(24px + env(safe-area-inset-bottom))}
-.modal h3{margin:0 0 14px; font-size:19px}
-label.f{display:block; font-size:13px; font-weight:700; color:var(--muted); margin:14px 0 6px}
-select,input[type=text],input[type=password],input[type=number],input[type=date],textarea{width:100%; padding:12px 13px; border:1.5px solid var(--line); border-radius:12px; font-size:15.5px; background:#fff; outline:none; font-family:inherit}
-select:focus,input:focus,textarea:focus{border-color:var(--gold2)}
-textarea{min-height:110px; line-height:1.6; resize:vertical}
+.modal{background:linear-gradient(180deg,#1e2236,#141726); border-top:1px solid var(--line); width:100%; max-width:640px;
+  max-height:92vh; overflow-y:auto; border-radius:24px 24px 0 0; padding:24px 20px calc(26px + env(safe-area-inset-bottom))}
+.modal h3{margin:0 0 14px; font-size:20px; font-weight:900}
+label.f{display:block; font-size:13px; font-weight:900; letter-spacing:.08em; color:var(--gold2); margin:16px 0 7px}
+select,input[type=text],input[type=password],input[type=number],input[type=date],textarea{width:100%; padding:13px 14px;
+  border:1.5px solid var(--line); border-radius:13px; font-size:15.5px; background:rgba(12,14,21,.7); color:var(--ink);
+  outline:none; font-family:inherit}
+select:focus,input:focus,textarea:focus{border-color:var(--gold)}
+textarea{min-height:110px; line-height:1.65; resize:vertical}
 .types{display:flex; flex-wrap:wrap; gap:8px}
-.type{border:1.5px solid var(--line); background:#fff; border-radius:999px; padding:8px 15px; font-size:14px; font-weight:700; cursor:pointer}
-.type.on{background:var(--red); border-color:var(--red); color:#fff}
-.btn{display:block; width:100%; margin-top:20px; background:linear-gradient(135deg,var(--red2),var(--gold2)); color:#fff; border:none; border-radius:14px; padding:15px; font-size:16.5px; font-weight:800; cursor:pointer}
-.btn.ghost{background:#fff; color:var(--muted); border:1.5px solid var(--line); margin-top:10px}
+.type{border:1.5px solid var(--line); background:transparent; color:var(--ink); border-radius:999px; padding:9px 16px;
+  font-size:14px; font-weight:900; cursor:pointer; font-family:inherit}
+.type.on{background:linear-gradient(180deg,var(--gold2),var(--gold)); border-color:transparent; color:#231a02}
+.btn{display:block; width:100%; margin-top:22px; border:none; cursor:pointer; border-radius:15px; padding:16px;
+  font-size:16.5px; font-weight:900; letter-spacing:.1em; font-family:inherit;
+  background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,#9a7b24); color:#231a02;
+  box-shadow:0 10px 26px rgba(212,175,55,.35), inset 0 1px 0 #fff8dc}
+.btn.ghost{background:transparent; color:var(--muted); border:1.5px solid var(--line); box-shadow:none; margin-top:11px}
 .btn:disabled{opacity:.55}
-.hint{font-size:12.5px; color:var(--muted); margin-top:6px; line-height:1.6}
+.hint{font-size:12.5px; color:var(--muted); margin-top:7px; line-height:1.65}
 .gate{min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px}
-.gate .box{background:#fff; border:1px solid var(--line); border-radius:22px; padding:32px 26px; width:100%; max-width:400px; text-align:center; box-shadow:0 12px 40px rgba(31,36,48,.1)}
-.gate .logo{font-size:44px}
-.gate h1{font-size:23px; margin:8px 0 4px}
-.gate p{color:var(--muted); font-size:14px; margin:0 0 8px; line-height:1.6}
-.err{color:var(--red); font-size:13.5px; font-weight:700; min-height:20px; margin-top:8px}
-.adminbar{display:none; background:#1f2430; color:#fde68a; text-align:center; font-size:13px; font-weight:700; padding:8px}
+.gate .box{background:linear-gradient(180deg,#1b1f31,#12141f); border:1px solid var(--line); border-radius:26px;
+  padding:36px 28px; width:100%; max-width:410px; text-align:center; box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.gate h1{font-size:30px; margin:6px 0 6px; font-weight:900; letter-spacing:.1em}
+.gate p{color:var(--muted); font-size:14px; margin:0 0 10px; line-height:1.7}
+.err{color:#ff8a80; font-size:13.5px; font-weight:900; min-height:20px; margin-top:9px}
+.adminbar{display:none; background:#000; color:var(--gold2); text-align:center; font-size:13px; font-weight:900;
+  letter-spacing:.1em; padding:9px; border-bottom:1px solid var(--line)}
 body.admin .adminbar{display:block}
-.adminbar button{background:none; border:1px solid #fde68a; color:#fde68a; border-radius:999px; padding:2px 12px; margin-left:8px; cursor:pointer; font-weight:700}
-.art-body{font-size:15.5px; line-height:1.85; word-break:break-word}
+.adminbar button{background:none; border:1px solid var(--gold); color:var(--gold2); border-radius:999px;
+  padding:3px 13px; margin-left:9px; cursor:pointer; font-weight:900; font-family:inherit}
+.art-body{font-size:15.5px; line-height:1.9; color:#ece2c8; word-break:break-word}
 .loading{text-align:center; color:var(--muted); padding:60px 0; font-size:15px}
-canvas#confetti{position:fixed; inset:0; pointer-events:none; z-index:80}
-.foot{text-align:center; color:#b6ad9c; font-size:12px; margin-top:26px}
-.foot button{background:none; border:none; color:#b6ad9c; font-size:12px; cursor:pointer; text-decoration:underline}
+canvas#confetti{position:fixed; inset:0; pointer-events:none; z-index:90}
+.foot{text-align:center; color:#5d5948; font-size:12px; margin-top:30px; line-height:2}
+.foot button{background:none; border:none; color:#5d5948; font-size:12px; cursor:pointer; text-decoration:underline; font-family:inherit}
+/* 榮耀時刻 overlay */
+#glory{position:fixed; inset:0; z-index:80; display:none; align-items:center; justify-content:center; padding:22px;
+  background:radial-gradient(700px 420px at 50% 30%, rgba(212,175,55,.28), transparent 65%), rgba(6,7,12,.94)}
+#glory.show{display:flex}
+.glory-box{text-align:center; max-width:460px; width:100%; position:relative}
+.glory-rays{position:absolute; left:50%; top:118px; width:460px; height:460px; transform:translate(-50%,-50%);
+  background:repeating-conic-gradient(from 0deg, rgba(245,214,123,.13) 0 7deg, transparent 7deg 16deg);
+  border-radius:50%; animation:spin 26s linear infinite; pointer-events:none;
+  -webkit-mask-image:radial-gradient(circle,#000 0 42%,transparent 68%); mask-image:radial-gradient(circle,#000 0 42%,transparent 68%)}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.glory-trophy{font-size:104px; line-height:1; position:relative; animation:pop .7s cubic-bezier(.2,1.6,.4,1) both;
+  filter:drop-shadow(0 18px 34px rgba(212,175,55,.55))}
+@keyframes pop{0%{transform:scale(.3) translateY(40px); opacity:0}100%{transform:scale(1) translateY(0); opacity:1}}
+.glory-congrats{letter-spacing:.5em; text-indent:.5em; color:var(--gold2); font-weight:900; font-size:15px; margin-top:16px}
+.glory-name{font-size:52px; font-weight:900; letter-spacing:.06em; margin:6px 0 4px; line-height:1.15}
+.glory-type{display:inline-block; margin-top:10px}
+.glory-mile{margin-top:16px; font-size:17px; font-weight:900; color:var(--gold3); letter-spacing:.06em}
+.glory-note{margin-top:9px; color:#d9cfb0; font-size:14.5px; line-height:1.7}
+.glory-btns{margin-top:30px; display:flex; flex-direction:column; gap:11px}
+#posterWrap{display:none; margin-top:18px}
+#posterWrap img{width:100%; border-radius:14px; border:1px solid var(--line); box-shadow:0 20px 50px rgba(0,0,0,.6)}
 </style>
 </head>
 <body>
@@ -101,11 +183,19 @@ canvas#confetti{position:fixed; inset:0; pointer-events:none; z-index:80}
 
 <div id="gate" class="gate" style="display:none">
   <div class="box">
-    <div class="logo">🏆</div>
-    <h1 id="gateTeam">團隊戰報台</h1>
-    <p id="gateMsg">輸入團隊密碼入嚟睇喜報</p>
+    <svg class="laurel" viewBox="0 0 220 70" fill="none" aria-hidden="true">
+      <g fill="#d4af37">
+        <path d="M28 58 Q10 40 14 14 Q26 30 30 52 Z"/><path d="M44 64 Q28 48 30 22 Q42 38 46 58 Z"/>
+        <path d="M62 67 Q48 52 52 28 Q62 44 64 62 Z"/><path d="M80 68 Q70 54 76 34 Q84 48 84 64 Z"/>
+        <path d="M192 58 Q210 40 206 14 Q194 30 190 52 Z"/><path d="M176 64 Q192 48 190 22 Q178 38 174 58 Z"/>
+        <path d="M158 67 Q172 52 168 28 Q158 44 156 62 Z"/><path d="M140 68 Q150 54 144 34 Q136 48 136 64 Z"/>
+      </g>
+      <text x="110" y="52" text-anchor="middle" font-size="34">🏆</text>
+    </svg>
+    <h1 id="gateTeam" class="serif gold-text">團隊戰報台</h1>
+    <p id="gateMsg">輸入團隊密碼，入嚟見證榮耀時刻</p>
     <div id="gateForm">
-      <input type="password" id="gatePass" placeholder="團隊密碼" autocomplete="off">
+      <input type="password" id="gatePass" placeholder="團隊密碼" autocomplete="off" style="text-align:center">
       <div class="err" id="gateErr"></div>
       <button class="btn" id="gateBtn">入嚟</button>
     </div>
@@ -127,40 +217,71 @@ canvas#confetti{position:fixed; inset:0; pointer-events:none; z-index:80}
 <div id="app" style="display:none">
   <div class="adminbar">管理員模式<button id="adminSettings">團隊設定</button><button id="adminExit">退出</button></div>
   <header class="top">
+    <svg class="laurel" viewBox="0 0 220 70" fill="none" aria-hidden="true">
+      <g fill="#d4af37">
+        <path d="M28 58 Q10 40 14 14 Q26 30 30 52 Z"/><path d="M44 64 Q28 48 30 22 Q42 38 46 58 Z"/>
+        <path d="M62 67 Q48 52 52 28 Q62 44 64 62 Z"/><path d="M80 68 Q70 54 76 34 Q84 48 84 64 Z"/>
+        <path d="M192 58 Q210 40 206 14 Q194 30 190 52 Z"/><path d="M176 64 Q192 48 190 22 Q178 38 174 58 Z"/>
+        <path d="M158 67 Q172 52 168 28 Q158 44 156 62 Z"/><path d="M140 68 Q150 54 144 34 Q136 48 136 64 Z"/>
+      </g>
+      <text x="110" y="52" text-anchor="middle" font-size="34">🏆</text>
+    </svg>
     <div class="team" id="teamName">團隊</div>
-    <h1>🏆 團隊戰報台</h1>
+    <h1 class="serif gold-text">團隊戰報台</h1>
     <div class="sprint-chip" id="sprintChip"></div>
   </header>
   <div class="wrap">
     <section id="view-wall">
-      <h2 class="sec">🎉 成交喜報 <span class="sub">簽咗單，撳右下角報喜</span></h2>
+      <h2 class="sec serif">🎉 成交喜報 <span class="sub">每一張單，都值得全隊見證</span></h2>
       <div id="wallList"><div class="loading">載入緊…</div></div>
     </section>
     <section id="view-board" style="display:none">
-      <h2 class="sec">📊 衝刺排行榜</h2>
-      <div class="card"><div class="team-total" id="teamTotal"></div><div id="sprintBoard"></div></div>
-      <h2 class="sec">🔥 本月成交</h2>
+      <h2 class="sec serif">👑 衝刺排行榜</h2>
+      <div class="card">
+        <div class="team-total" id="teamTotal"></div>
+        <div class="podium" id="podium"></div>
+        <div id="sprintBoard"></div>
+      </div>
+      <h2 class="sec serif">🔥 本月成交</h2>
       <div class="card" id="monthBoard"></div>
     </section>
     <section id="view-library" style="display:none">
-      <h2 class="sec">📚 團隊資源庫 <span class="sub">產品更新・話術・方法</span></h2>
+      <h2 class="sec serif">📚 團隊資源庫 <span class="sub">產品更新・話術・方法</span></h2>
       <input class="search" id="artSearch" type="text" placeholder="搜尋文章…">
       <div class="cats" id="artCats"></div>
-      <div id="artList" style="margin-top:12px"><div class="loading">載入緊…</div></div>
+      <div id="artList" style="margin-top:13px"><div class="loading">載入緊…</div></div>
       <button class="btn ghost" id="addArtBtn" style="display:none">＋ 新增文章（管理員）</button>
     </section>
-    <div class="foot">團隊戰報台 · 喜報牆＋資源庫<br><button id="adminLogin">管理員登入</button></div>
+    <div class="foot">團隊戰報台 · 喜報牆＋排行榜＋資源庫<br><button id="adminLogin">管理員登入</button></div>
   </div>
-  <button class="fab" id="fabWin">🎉 報喜</button>
+  <button class="fab" id="fabWin">🏆 報喜</button>
   <nav class="tabs"><div class="inner">
     <button data-view="wall" class="on"><span class="ic">🎉</span>喜報牆</button>
-    <button data-view="board"><span class="ic">📊</span>排行榜</button>
+    <button data-view="board"><span class="ic">👑</span>排行榜</button>
     <button data-view="library"><span class="ic">📚</span>資源庫</button>
   </div></nav>
 </div>
 
+<div id="glory">
+  <div class="glory-box">
+    <div class="glory-rays"></div>
+    <div class="glory-trophy">🏆</div>
+    <div class="glory-congrats">恭 喜</div>
+    <div class="glory-name serif gold-text" id="gloryName"></div>
+    <div><span class="plaque glory-type" id="gloryType"></span></div>
+    <div class="glory-mile" id="gloryMile"></div>
+    <div class="glory-note" id="gloryNote"></div>
+    <div id="posterWrap"><img id="posterImg" alt="喜報海報">
+      <div class="hint" style="text-align:center">長按圖片儲存，發去朋友圈分享榮耀</div></div>
+    <div class="glory-btns">
+      <button class="btn" id="gloryPoster" style="margin-top:0">🎨 生成喜報海報</button>
+      <button class="btn ghost" id="gloryClose" style="margin-top:0">返喜報牆</button>
+    </div>
+  </div>
+</div>
+
 <div class="modal-bg" id="winModal"><div class="modal">
-  <h3>🎉 報喜！邊個簽咗單？</h3>
+  <h3 class="serif">🏆 報喜！邊個簽咗單？</h3>
   <label class="f">我係</label>
   <select id="winMember"></select>
   <label class="f">成交類型</label>
@@ -173,18 +294,18 @@ canvas#confetti{position:fixed; inset:0; pointer-events:none; z-index:80}
 </div></div>
 
 <div class="modal-bg" id="artModal"><div class="modal">
-  <h3 id="artTitle"></h3>
-  <div class="m" id="artMeta" style="font-size:12.5px;color:var(--muted);margin-bottom:12px"></div>
+  <h3 id="artTitle" class="serif"></h3>
+  <div id="artMeta" style="font-size:12.5px;color:var(--muted);margin-bottom:13px"></div>
   <div class="art-body" id="artBody"></div>
   <div id="artAdminBtns" style="display:none">
     <button class="btn ghost" id="artEdit">編輯呢篇</button>
-    <button class="btn ghost" id="artDelete" style="color:var(--red)">刪除呢篇</button>
+    <button class="btn ghost" id="artDelete" style="color:#ff8a80">刪除呢篇</button>
   </div>
   <button class="btn" data-close>睇完</button>
 </div></div>
 
 <div class="modal-bg" id="artEditModal"><div class="modal">
-  <h3 id="artEditTitle">新增文章</h3>
+  <h3 id="artEditTitle" class="serif">新增文章</h3>
   <label class="f">標題</label>
   <input type="text" id="aeTitle" maxlength="80">
   <label class="f">分類</label>
@@ -197,7 +318,7 @@ canvas#confetti{position:fixed; inset:0; pointer-events:none; z-index:80}
 </div></div>
 
 <div class="modal-bg" id="settingsModal"><div class="modal">
-  <h3>⚙️ 團隊設定</h3>
+  <h3 class="serif">⚙️ 團隊設定</h3>
   <label class="f">團隊名稱</label>
   <input type="text" id="setName">
   <label class="f">衝刺名稱</label>
@@ -238,7 +359,7 @@ const TYPES = ['央積金轉移','危疾','醫療','儲蓄','投資相連','人�
 const CATS = ['產品更新','話術','約客','招募','行政','其他'];
 const teamId = (new URLSearchParams(location.search).get('team') || 'aaron-team').replace(/[^a-zA-Z0-9_-]/g,'');
 const teamRef = db.collection('teamapp_teams').doc(teamId);
-let team = null, wins = [], articles = [], curCat = '全部', curArt = null, winType = TYPES[0];
+let team = null, wins = [], articles = [], curCat = '全部', curArt = null, winType = TYPES[0], lastWin = null;
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -281,7 +402,7 @@ $('suBtn').onclick = async () => {
 
 function enterApp(){
   $('gate').style.display='none'; $('app').style.display='block';
-  teamRef.onSnapshot(s=>{ if(s.exists){ team=s.data(); renderHeader(); renderBoard(); fillMemberSelect(); } });
+  teamRef.onSnapshot(s=>{ if(s.exists){ team=s.data(); renderHeader(); renderBoard(); renderWall(); fillMemberSelect(); } });
   teamRef.collection('wins').orderBy('createdAt','desc').limit(120).onSnapshot(s=>{
     wins = s.docs.map(d=>({id:d.id, ...d.data()})); renderWall(); renderBoard();
   });
@@ -306,14 +427,35 @@ function sprintCount(m){
   const sp = team.sprint || {};
   return (m.sprintBase||0) + wins.filter(w=>w.memberId===m.id && w.type===sp.type).length;
 }
+/* 呢張單帶嚟嘅里程碑徽章 */
+function milestones(w){
+  const sp = team.sprint || {}; const target = sp.target || 10;
+  const m = memberById(w.memberId); const out = [];
+  if(m && w.type === sp.type){
+    const cum = (m.sprintBase||0) + wins.filter(x=>x.memberId===w.memberId && x.type===sp.type && (x.createdAt||0)<=(w.createdAt||0)).length;
+    if(cum >= target && cum-1 < target) out.push('🎊 衝刺達標');
+    else if(cum === 1) out.push('✨ 衝刺開齋');
+    else out.push(`衝刺第 ${cum} 張`);
+  }
+  const d = new Date(w.createdAt||Date.now());
+  const mStart = new Date(d.getFullYear(), d.getMonth(), 1).getTime();
+  const mCum = wins.filter(x=>x.memberId===w.memberId && (x.createdAt||0)>=mStart && (x.createdAt||0)<=(w.createdAt||0)).length;
+  if(mCum === 1 && !out.length) out.push('✨ 本月開齋');
+  else if(mCum >= 3) out.push(`🔥 本月第 ${mCum} 張`);
+  return out;
+}
 function renderWall(){
+  if(!team) return;
   const liked = JSON.parse(localStorage.getItem('tb_liked')||'[]');
-  if(!wins.length){ $('wallList').innerHTML='<div class="card empty">未有喜報。<br>邊個做第一個？簽咗單就撳右下角「報喜」🎉</div>'; return; }
-  $('wallList').innerHTML = wins.map(w=>`
-    <div class="card win">
-      <div class="avatar">${esc((w.memberName||'?').slice(0,1).toUpperCase())}</div>
+  if(!wins.length){ $('wallList').innerHTML='<div class="card empty">未有喜報。<br>邊個做第一個？簽咗單就撳右下角「報喜」🏆</div>'; return; }
+  $('wallList').innerHTML = wins.map((w,i)=>`
+    <div class="card win ${i===0?'latest':''}">
+      <div class="ring"><div class="avatar">${esc((w.memberName||'?').slice(0,1).toUpperCase())}</div></div>
       <div class="body">
-        <div class="line1"><span class="name">${esc(w.memberName)}</span><span class="badge ${w.type===(team.sprint||{}).type?'gold':''}">${esc(w.type)}</span></div>
+        <div class="line1"><span class="name">${esc(w.memberName)}</span>
+          <span class="plaque ${w.type===(team.sprint||{}).type?'':'red'}">${esc(w.type)}</span>
+          ${milestones(w).map(t=>`<span class="mile">${esc(t)}</span>`).join('')}
+        </div>
         ${w.note?`<div class="note">${esc(w.note)}</div>`:''}
         <div class="meta"><span>${ago(w.createdAt)}</span>
           <button class="clap ${liked.includes(w.id)?'liked':''}" onclick="clap('${w.id}')">👏 ${w.likes||0}</button>
@@ -336,12 +478,26 @@ function renderBoard(){
   const rows = (team.members||[]).map(m=>({m, n:sprintCount(m)})).sort((a,b)=>b.n-a.n);
   const total = rows.reduce((s,r)=>s+r.n,0), goal = target * rows.length;
   const dl = daysLeft(sp.deadline);
-  $('teamTotal').innerHTML = `<div class="big">${total} / ${goal}</div><div style="color:var(--muted);font-size:13.5px">${esc(sp.label||'衝刺')}全隊進度${dl!==null?' · 剩返 '+dl+' 日':''}</div>`;
-  $('sprintBoard').innerHTML = rows.map((r,i)=>`
+  $('teamTotal').innerHTML = `<div class="big serif gold-text">${total} / ${goal}</div>
+    <div class="cap">${esc(sp.label||'衝刺')}全隊進度${dl!==null?' · 剩返 '+dl+' 日':''}${sp.reward?' · '+esc(sp.reward):''}</div>`;
+  const top3 = rows.slice(0,3);
+  const order = [top3[1], top3[0], top3[2]].filter(Boolean);
+  const cls = r => r===top3[0]?'p1':r===top3[1]?'p2':'p3';
+  const rankNo = r => r===top3[0]?'1':r===top3[1]?'2':'3';
+  $('podium').innerHTML = order.map(r=>`
+    <div class="pod ${cls(r)}">
+      <div class="crown">${r===top3[0]?'👑':''}</div>
+      <div class="ring"><div class="avatar">${esc(r.m.name.slice(0,1).toUpperCase())}</div></div>
+      <div class="pname">${esc(r.m.name)}</div>
+      ${r.m.sub?`<div class="psub">${esc(r.m.sub)}</div>`:''}
+      <div class="pnum">${r.n} / ${target} 張</div>
+      <div class="pedestal">${rankNo(r)}</div>
+    </div>`).join('');
+  $('sprintBoard').innerHTML = rows.slice(3).map((r,i)=>`
     <div class="bar-row">
-      <div class="rank ${i<3?'top':''}">${['🥇','🥈','🥉'][i]||(i+1)}</div>
+      <div class="rank">${i+4}</div>
       <div class="bar-main">
-        <div class="bar-name">${esc(r.m.name)}${r.m.sub?`<span class="sub">${esc(r.m.sub)}</span>`:''}${r.n>=target?'<span class="badge gold">達標 🎉</span>':''}</div>
+        <div class="bar-name">${esc(r.m.name)}${r.m.sub?`<span class="sub">${esc(r.m.sub)}</span>`:''}${r.n>=target?'<span class="mile">🎊 達標</span>':''}</div>
         <div class="track"><div class="fill" style="width:${Math.min(100, r.n/target*100)}%"></div></div>
       </div>
       <div class="bar-num">${r.n}<small>/${target}</small></div>
@@ -352,16 +508,17 @@ function renderBoard(){
   const mMax = Math.max(1, ...mRows.map(r=>r.n));
   $('monthBoard').innerHTML = mRows.map((r,i)=>`
     <div class="bar-row">
-      <div class="rank ${i<3&&r.n>0?'top':''}">${['🥇','🥈','🥉'][i]||(i+1)}</div>
+      <div class="rank">${r.n>0?(['🥇','🥈','🥉'][i]||(i+1)):(i+1)}</div>
       <div class="bar-main">
         <div class="bar-name">${esc(r.m.name)}${r.m.sub?`<span class="sub">${esc(r.m.sub)}</span>`:''}</div>
         <div class="track"><div class="fill" style="width:${r.n/mMax*100}%"></div></div>
       </div>
       <div class="bar-num">${r.n}<small> 張</small></div>
-    </div>`).join('') || '<div class="empty">今個月未有成交</div>';
+    </div>`).join('');
 }
 
 function fillMemberSelect(){
+  if(!team) return;
   const sel = $('winMember'); const last = localStorage.getItem('tb_me_'+teamId);
   sel.innerHTML = (team.members||[]).map(m=>`<option value="${m.id}" ${m.id===last?'selected':''}>${esc(m.name)}</option>`).join('');
 }
@@ -373,12 +530,75 @@ $('winSubmit').onclick = async () => {
   const mid = $('winMember').value; const m = memberById(mid); if(!m) return;
   $('winSubmit').disabled = true;
   try{
-    await teamRef.collection('wins').add({ memberId:mid, memberName:m.name, type:winType,
-      note:$('winNote').value.trim(), likes:0, createdAt:Date.now() });
+    const w = { memberId:mid, memberName:m.name, type:winType,
+      note:$('winNote').value.trim(), likes:0, createdAt:Date.now() };
+    await teamRef.collection('wins').add(w);
     localStorage.setItem('tb_me_'+teamId, mid);
     $('winNote').value=''; $('winModal').classList.remove('show');
-    confetti(); switchView('wall'); window.scrollTo({top:0, behavior:'smooth'});
+    lastWin = w;
+    showGlory(w);
   } finally { $('winSubmit').disabled=false; }
+};
+function showGlory(w){
+  $('gloryName').textContent = w.memberName;
+  $('gloryType').textContent = w.type;
+  const ms = milestones({...w, createdAt:w.createdAt});
+  const sp = team.sprint || {};
+  let mile = ms.join(' · ');
+  if(!mile && w.type === sp.type){ const m = memberById(w.memberId); if(m) mile = `${sp.label||'衝刺'} ${sprintCount(m)+1} / ${sp.target||10} 張`; }
+  $('gloryMile').textContent = mile || '又簽一張，勁！';
+  $('gloryNote').textContent = w.note || '';
+  $('posterWrap').style.display='none'; $('gloryPoster').style.display='block';
+  const g = $('glory'); g.classList.remove('show'); void g.offsetWidth; g.classList.add('show');
+  confetti(); setTimeout(confetti, 650);
+}
+$('gloryClose').onclick = () => { $('glory').classList.remove('show'); switchView('wall'); window.scrollTo({top:0, behavior:'smooth'}); };
+
+/* 喜報海報：1080x1350 黑金頒獎海報 */
+$('gloryPoster').onclick = () => {
+  if(!lastWin) return;
+  const w = lastWin, W = 1080, H = 1350;
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d');
+  const bg = x.createRadialGradient(W/2, 380, 60, W/2, 520, 900);
+  bg.addColorStop(0, '#2a2410'); bg.addColorStop(.45, '#141726'); bg.addColorStop(1, '#0a0c13');
+  x.fillStyle = bg; x.fillRect(0,0,W,H);
+  for(let i=0;i<160;i++){ x.fillStyle = `rgba(245,214,123,${.15+Math.random()*.6})`;
+    x.beginPath(); x.arc(Math.random()*W, Math.random()*H, Math.random()*2.4+.6, 0, 7); x.fill(); }
+  x.strokeStyle = '#d4af37'; x.lineWidth = 3; x.strokeRect(36,36,W-72,H-72);
+  x.strokeStyle = 'rgba(212,175,55,.45)'; x.lineWidth = 1.5; x.strokeRect(54,54,W-108,H-108);
+  const gold = x.createLinearGradient(0,180,0,900);
+  gold.addColorStop(0,'#fff3c4'); gold.addColorStop(.5,'#f5d67b'); gold.addColorStop(1,'#9a7b24');
+  x.textAlign = 'center';
+  x.fillStyle = '#f5d67b'; x.font = '700 34px "Noto Sans TC", sans-serif';
+  x.fillText((team.name||'團隊') + ' · 團隊戰報台', W/2, 138);
+  x.font = '190px serif'; x.fillText('🏆', W/2, 400);
+  x.fillStyle = gold; x.font = '900 54px "Noto Serif TC", serif';
+  x.fillText('恭 喜', W/2, 512);
+  x.font = '900 138px "Noto Serif TC", serif';
+  let nameSize = 138;
+  while(x.measureText(w.memberName).width > W-200 && nameSize > 60){ nameSize -= 8; x.font = `900 ${nameSize}px "Noto Serif TC", serif`; }
+  x.fillText(w.memberName, W/2, 672);
+  const plaqueW = Math.max(360, x.measureText(w.type).width + 260);
+  x.fillStyle = 'rgba(212,175,55,.13)'; x.strokeStyle = '#d4af37'; x.lineWidth = 2.5;
+  x.beginPath(); x.roundRect(W/2-plaqueW/2, 726, plaqueW, 92, 16); x.fill(); x.stroke();
+  x.fillStyle = '#f5d67b'; x.font = '900 52px "Noto Sans TC", sans-serif';
+  x.fillText(w.type + ' · 成交', W/2, 790);
+  const ms = milestones(w).join(' · ');
+  x.fillStyle = '#fff3c4'; x.font = '900 46px "Noto Sans TC", sans-serif';
+  x.fillText(ms || '又簽一張，勁！', W/2, 916);
+  if(w.note){ x.fillStyle = '#d9cfb0'; x.font = '500 38px "Noto Sans TC", sans-serif';
+    x.fillText(w.note.length > 24 ? w.note.slice(0,24)+'…' : w.note, W/2, 992); }
+  const d = new Date(w.createdAt);
+  x.fillStyle = '#9a937e'; x.font = '700 34px "Noto Sans TC", sans-serif';
+  x.fillText(`${d.getFullYear()} 年 ${d.getMonth()+1} 月 ${d.getDate()} 日`, W/2, 1150);
+  x.fillStyle = gold; x.font = '900 40px "Noto Serif TC", serif';
+  x.fillText('— 榮 耀 時 刻 —', W/2, 1246);
+  const url = c.toDataURL('image/png');
+  $('posterImg').src = url;
+  $('posterWrap').style.display = 'block';
+  $('gloryPoster').style.display = 'none';
+  confetti();
 };
 
 function renderCats(){
@@ -394,7 +614,7 @@ function renderArticles(){
   $('artList').innerHTML = list.length ? list.map(a=>`
     <div class="card art" onclick="openArt('${a.id}')">
       <div class="t">${a.pinned?'<span class="pin">📌 </span>':''}${esc(a.title)}</div>
-      <div class="m"><span class="badge">${esc(a.category)}</span><span>${ago(a.updatedAt)}更新</span></div>
+      <div class="m"><span class="plaque">${esc(a.category)}</span><span>${ago(a.updatedAt)}更新</span></div>
     </div>`).join('')
     : '<div class="card empty">搵唔到文章，換個關鍵字試下</div>';
 }
@@ -472,15 +692,15 @@ document.querySelectorAll('.modal-bg').forEach(bg=> bg.addEventListener('click',
 
 function confetti(){
   const c=$('confetti'), ctx=c.getContext('2d'); c.width=innerWidth; c.height=innerHeight;
-  const colors=['#dc2626','#f59e0b','#fde68a','#15803d','#fff'];
-  const ps=Array.from({length:130},()=>({x:Math.random()*c.width, y:-20-Math.random()*c.height*.4,
-    w:6+Math.random()*7, h:8+Math.random()*9, vy:2.4+Math.random()*3.4, vx:-1.6+Math.random()*3.2,
-    r:Math.random()*Math.PI, vr:-.12+Math.random()*.24, col:colors[Math.floor(Math.random()*colors.length)]}));
+  const colors=['#f5d67b','#d4af37','#fff3c4','#e0342f','#ffffff'];
+  const ps=Array.from({length:150},()=>({x:Math.random()*c.width, y:-20-Math.random()*c.height*.45,
+    w:6+Math.random()*7, h:8+Math.random()*10, vy:2.4+Math.random()*3.6, vx:-1.8+Math.random()*3.6,
+    r:Math.random()*Math.PI, vr:-.13+Math.random()*.26, col:colors[Math.floor(Math.random()*colors.length)]}));
   const t0=performance.now();
   (function frame(t){ ctx.clearRect(0,0,c.width,c.height);
     ps.forEach(p=>{ p.x+=p.vx; p.y+=p.vy; p.r+=p.vr; ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.r);
       ctx.fillStyle=p.col; ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h); ctx.restore(); });
-    if(t-t0<2400) requestAnimationFrame(frame); else ctx.clearRect(0,0,c.width,c.height);
+    if(t-t0<2600) requestAnimationFrame(frame); else ctx.clearRect(0,0,c.width,c.height);
   })(t0);
 }
 init();
