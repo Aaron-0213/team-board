@@ -211,6 +211,9 @@ canvas#confetti{position:fixed; inset:0; pointer-events:none; z-index:90}
 
 
 .fig .ftype{transition:opacity .3s}
+.figwrap{position:relative}
+.figwrap img{-webkit-user-drag:none}
+.figwrap .jealous{position:absolute; left:50%; top:0; transform:translateX(-50%); opacity:0}
 .stage-figs.n1 .fig{width:320px; margin-left:-160px}
 .stage-figs.n1 .fig img{height:min(580px,58dvh); max-width:98vw}
 .stage-figs.n1 .fig .fname{font-size:15px; padding:5px 18px}
@@ -486,7 +489,7 @@ const PRODUCTS = {
 
 const teamId = (new URLSearchParams(location.search).get('team') || 'aaron-team').replace(/[^a-zA-Z0-9_-]/g,'');
 const teamRef = db.collection('teamapp_teams').doc(teamId);
-let team = null, wins = [], articles = [], figs = {}, curCat = '全部', curArt = null, winType = TYPES[0], lastWin = null;
+let team = null, wins = [], articles = [], figs = {}, figsJ = {}, curCat = '全部', curArt = null, winType = TYPES[0], lastWin = null;
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -534,7 +537,7 @@ function enterApp(){
     wins = s.docs.map(d=>({id:d.id, ...d.data()})); renderWall(); renderBoard();
   });
   teamRef.collection('figurines').onSnapshot(s=>{
-    figs = {}; s.docs.forEach(d=>{ if(d.data().img) figs[d.id]=d.data().img; });
+    figs = {}; figsJ = {}; s.docs.forEach(d=>{ if(d.data().img) figs[d.id]=d.data().img; if(d.data().imgJealous) figsJ[d.id]=d.data().imgJealous; });
     renderWall(); renderBoard(); renderFigManage();
   });
   teamRef.collection('articles').orderBy('updatedAt','desc').limit(200).onSnapshot(s=>{
@@ -623,7 +626,7 @@ function renderStage(){
     inner = `<div class="stage-figs n${top.length}" id="stageFigs">` + order.map(r=> `
       <div class="fig" data-mid="${r.memberId}" data-idx="${top.indexOf(r)}">
         <span class="medal">${['👑','🥈','🥉'][rankOf(r)-1]}</span>
-        ${figs[r.memberId] ? `<img src="${figs[r.memberId]}" alt="${esc(r.name)}">`
+        ${figs[r.memberId] ? `<div class="figwrap"><img src="${figs[r.memberId]}" alt="${esc(r.name)}" draggable="false">${figsJ[r.memberId]?`<img class="jealous" src="${figsJ[r.memberId]}" alt="" draggable="false">`:''}</div>`
           : `<div class="avatar-big"><div>${esc((r.name||'?').slice(0,1).toUpperCase())}</div></div>`}
         <span class="fname">${esc(r.name)}</span>
         <span class="ftype">${esc(r.latest.product || r.latest.type)}${r.n>1?' · 今日 '+r.n+' 張':''}${r.pc?' · PC '+r.pc:''}</span>
@@ -659,13 +662,15 @@ function renderStage(){
         el.style.opacity = .88 + .12*depth;
         const ft = el.querySelector('.ftype');
         if(ft) ft.style.opacity = depth > .82 ? 1 : 0;
+        const jl = el.querySelector('.jealous');
+        if(jl) jl.style.opacity = Math.max(0, Math.min(1, (.8-depth)/.32));
       });
     };
     if(top.length === 1){ stageTheta = 0; }
     layout();
     if(top.length > 1){
       let dragX = null, dragTheta = 0, moved = false;
-      figsEl.addEventListener('pointerdown', e=>{
+      figsEl.addEventListener('pointerdown', e=>{ e.preventDefault();
         dragX = e.clientX; dragTheta = stageTheta; moved = false;
         figsEl.classList.remove('snapping');
         figsEl.setPointerCapture(e.pointerId);
@@ -674,7 +679,7 @@ function renderStage(){
         if(dragX === null) return;
         const dx = e.clientX - dragX;
         if(Math.abs(dx) > 6) moved = true;
-        stageTheta = dragTheta + dx * .45;
+        stageTheta = dragTheta + dx * .6;
         layout();
       });
       const release = e=>{
