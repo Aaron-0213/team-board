@@ -695,7 +695,7 @@ function fillProducts(){
 }
 $('winProduct').onchange = () => { $('winProductText').style.display = $('winProduct').value==='其他產品' ? 'block' : 'none'; };
 $('winTypes').onclick = e => { const b=e.target.closest('.type'); if(!b) return; winType=b.dataset.t;
-  document.querySelectorAll('#winTypes .type').forEach(x=>x.classList.toggle('on', x.dataset.t===winType)); fillProducts();
+  document.querySelectorAll('#winTypes .type').forEach(x=>x.classList.toggle('on', x.dataset.t===winType)); fillProducts(); };
 let hasRider = false; const selRiders = new Set();
 $('winRiders').innerHTML = RIDERS.map(r=>`<button type="button" class="type" data-rider="${esc(r)}">${esc(r)}</button>`).join('');
 $('winRiderToggle').onclick = e => { const b=e.target.closest('.type'); if(!b) return;
@@ -705,7 +705,7 @@ $('winRiderToggle').onclick = e => { const b=e.target.closest('.type'); if(!b) r
   $('riderHint').style.display = hasRider?'block':'none';
   if(!hasRider){ selRiders.clear(); document.querySelectorAll('#winRiders .type').forEach(x=>x.classList.remove('on')); } };
 $('winRiders').onclick = e => { const b=e.target.closest('.type'); if(!b) return;
-  const r=b.dataset.rider; selRiders.has(r)?selRiders.delete(r):selRiders.add(r); b.classList.toggle('on'); }; };
+  const r=b.dataset.rider; selRiders.has(r)?selRiders.delete(r):selRiders.add(r); b.classList.toggle('on'); };
 fillProducts();
 $('fabWin').onclick = () => { fillMemberSelect(); $('winModal').classList.add('show'); };
 $('winSubmit').onclick = async () => {
@@ -725,7 +725,7 @@ $('winSubmit').onclick = async () => {
     $('winNote').value=''; $('winPC').value=''; $('winModal').classList.remove('show');
     lastWin = w;
     showGlory(w);
-  } finally { $('winSubmit').disabled=false; }
+  } catch(e){ alert('上牆失敗，請檢查網絡再試'); } finally { $('winSubmit').disabled=false; }
 };
 function showGlory(w){
   const gf = $('gloryFig');
