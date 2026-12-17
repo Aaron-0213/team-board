@@ -200,29 +200,22 @@ canvas#confetti{position:fixed; inset:0; pointer-events:none; z-index:90}
 @keyframes floatup{from{transform:translateY(16px); opacity:0}18%{opacity:1}82%{opacity:1}to{transform:translateY(-150px); opacity:0}}
 .stage-floor{position:absolute; left:-10%; right:-10%; bottom:30px; height:88px; pointer-events:none;
   background:radial-gradient(50% 100% at 50% 100%, rgba(245,214,123,.38), rgba(212,175,55,.10) 55%, transparent 75%)}
-.stage-figs{position:relative; display:flex; justify-content:center; align-items:flex-end; gap:0;
-  padding:64px 0 42px; min-height:calc(100dvh - 118px)}
-.fig{position:relative; text-align:center; flex:1 1 0; min-width:0; animation:figpop .8s cubic-bezier(.2,1.5,.4,1) both}
-.fig.center{flex:1.35 1 0; z-index:3}
-.fig:not(.center){z-index:1}
-/* 手辦係主角：唔俾欄寬壓細，冠亞季容許輕微重疊，人物要撐滿屏幕 */
+/* 轉盤：中間前面最大，兩邊後面細啲暗啲，撥嗰陣順滑咁轉 */
+.stage-figs{position:relative; height:calc(100dvh - 118px); min-height:520px}
+.fig{position:absolute; left:50%; bottom:38px; width:250px; margin-left:-125px; text-align:center;
+  cursor:pointer; -webkit-tap-highlight-color:transparent;
+  transition:transform .65s cubic-bezier(.3,1.25,.35,1), opacity .65s, filter .65s}
 .fig img{height:min(500px,52dvh); width:auto; max-width:none; object-fit:contain; display:block; margin:0 auto;
   filter:drop-shadow(0 14px 22px rgba(0,0,0,.65))}
-.fig.center img{height:min(520px,55dvh)}
-.stage-figs .fig{transition:transform .55s cubic-bezier(.25,1.15,.35,1), opacity .55s; cursor:pointer; -webkit-tap-highlight-color:transparent}
-.fig.pos-center{transform:translateY(-16px) scale(1.05); z-index:3}
-.fig.pos-left{transform:translateY(18px) scale(.9); z-index:1; opacity:.94}
-.fig.pos-right{transform:translateY(18px) scale(.9); z-index:1; opacity:.94}
-.stage-figs.n3 .fig:first-child{margin-right:-36px}
-.stage-figs.n3 .fig:last-child{margin-left:-36px}
-/* 得一位主角嗰陣：拎走左右空位，成個人撐滿成個屏幕闊度 */
-.stage-figs.n1 .fig:empty{display:none}
-.stage-figs.n1 .fig{flex:1 1 100%}
+.fig.pos-center{transform:translateY(-18px) scale(1.07); z-index:3; opacity:1; filter:brightness(1.06)}
+.fig.pos-left{transform:translateX(-122px) translateY(24px) scale(.78); z-index:1; opacity:.92; filter:brightness(.8)}
+.fig.pos-right{transform:translateX(122px) translateY(24px) scale(.78); z-index:1; opacity:.92; filter:brightness(.8)}
+.stage-figs.n1 .fig{width:320px; margin-left:-160px}
 .stage-figs.n1 .fig img{height:min(580px,58dvh); max-width:98vw}
 .stage-figs.n1 .fig .fname{font-size:15px; padding:5px 18px}
 .stage-figs.n1 .fig .ftype{font-size:12.5px}
 .stage-figs.n1 .fig .ped{width:44%}
-.fig .ped{margin:4px auto 0; width:72%; border-radius:10px 10px 0 0; display:flex; align-items:flex-start; justify-content:center;
+.fig .ped{margin:4px auto 0; width:56%; border-radius:10px 10px 0 0; display:flex; align-items:flex-start; justify-content:center;
   padding-top:5px; font-family:"Noto Serif TC",serif; font-weight:900; font-size:21px; color:rgba(35,26,2,.78)}
 .fig .ped.p1{height:44px; background:linear-gradient(180deg,var(--gold2),var(--gold) 60%,#8a6d1f)}
 .fig .ped.p2{height:36px; background:linear-gradient(180deg,#e6eaf2,var(--silver) 60%,#7d8496)}
@@ -233,7 +226,7 @@ canvas#confetti{position:fixed; inset:0; pointer-events:none; z-index:90}
 .fig .fname{display:inline-block; margin-top:7px; background:linear-gradient(180deg,#3a2f10,#241c06);
   color:var(--gold3); border:1px solid rgba(245,214,123,.65); font-size:12.5px; font-weight:900;
   letter-spacing:.08em; padding:3px 12px; border-radius:999px; box-shadow:0 0 16px rgba(212,175,55,.45)}
-.fig .ftype{display:block; margin-top:4px; font-size:11px; color:#d9cfb0; font-weight:700}
+.fig .ftype{display:block; margin:4px auto 0; max-width:210px; font-size:10.5px; color:#d9cfb0; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .fig .avatar-big{width:128px; height:128px; margin:170px auto 10px; border-radius:50%; padding:3px;
   background:conic-gradient(from 210deg,#8a6d1f,var(--gold2),#fff3c4,var(--gold),#8a6d1f)}
 .fig .avatar-big div{width:100%; height:100%; border-radius:50%; background:radial-gradient(circle at 32% 28%,#2b3050,#141726);
