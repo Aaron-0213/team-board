@@ -175,7 +175,7 @@ canvas#confetti{position:fixed; inset:0; pointer-events:none; z-index:90}
 .stage-floor{position:absolute; left:-10%; right:-10%; bottom:30px; height:88px; pointer-events:none;
   background:radial-gradient(50% 100% at 50% 100%, rgba(245,214,123,.38), rgba(212,175,55,.10) 55%, transparent 75%)}
 .stage-figs{position:relative; display:flex; justify-content:center; align-items:flex-end; gap:0;
-  padding:118px 2px 46px; min-height:400px}
+  padding:118px 2px 58px; min-height:412px}
 .fig{text-align:center; flex:1 1 0; min-width:0; animation:figpop .8s cubic-bezier(.2,1.5,.4,1) both}
 .fig img{height:176px; max-width:100%; object-fit:contain; display:block; margin:0 auto;
   filter:drop-shadow(0 14px 22px rgba(0,0,0,.65))}
@@ -198,11 +198,12 @@ canvas#confetti{position:fixed; inset:0; pointer-events:none; z-index:90}
   display:flex; align-items:center; justify-content:center; font-weight:900; font-size:36px; color:var(--gold3)}
 .stage-empty{position:relative; text-align:center; padding:158px 24px 84px; color:#d9cfb0; font-size:15px; line-height:1.9}
 .stage-empty .spot{font-size:40px; display:block; margin-bottom:6px}
-.sticks{position:absolute; left:0; right:0; bottom:0; height:40px; display:flex; justify-content:space-around; align-items:flex-end; pointer-events:none}
-.stick{width:5px; height:27px; border-radius:3px; transform-origin:50% 100%;
-  background:linear-gradient(180deg,#fff8dc,var(--gold2) 60%,#9a7b24); box-shadow:0 0 12px rgba(245,214,123,.85);
-  animation:wave 1.5s ease-in-out infinite alternate}
-@keyframes wave{from{transform:rotate(-13deg)}to{transform:rotate(13deg)}}
+.fans{position:absolute; left:0; right:0; bottom:0; height:66px; pointer-events:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.fans svg{width:100%; height:100%; display:block}
+.fan{animation:bob 1.7s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(2.5px)}to{transform:translateY(-3px)}}
 .ring .avatar img{width:100%; height:100%; object-fit:cover; object-position:50% 12%; border-radius:50%}
 .pod .figimg{height:118px; max-width:100%; object-fit:contain; margin:0 auto; display:block;
   filter:drop-shadow(0 10px 16px rgba(0,0,0,.6))}
@@ -542,7 +543,20 @@ function renderStage(){
     sprintCount(memberById(b.memberId)||{sprintBase:0}) - sprintCount(memberById(a.memberId)||{sprintBase:0}) ||
     (b.latest.createdAt||0) - (a.latest.createdAt||0));
   const top = ranked.slice(0,3);
-  const sticks = Array.from({length:22},(_,i)=>`<span class="stick" style="animation-delay:${(i%7)*0.18}s"></span>`).join('');
+  const fans = (()=>{ let g='';
+    for(let i=0;i<15;i++){
+      const cx = 16 + i*32 + (i%3)*3, cy = 34 + (i%4)*4, r = 10.5 + (i%3);
+      const arm = i%3!==1;
+      const side = i%2 ? 1 : -1;
+      g += `<g class="fan" style="animation-delay:${(i%6)*0.22}s" fill="#06070d">
+        ${arm?`<path d="M${cx+side*11} ${cy+20} L${cx+side*21} ${cy-13}" stroke="#06070d" stroke-width="7.5" stroke-linecap="round" fill="none"/>
+        <rect x="${cx+side*21-2.2}" y="${cy-30}" width="4.4" height="19" rx="2.2" fill="#f5d67b" transform="rotate(${side*14} ${cx+side*21} ${cy-13})" style="filter:drop-shadow(0 0 5px rgba(245,214,123,.95))"/>`:''}
+        <circle cx="${cx}" cy="${cy}" r="${r}"/>
+        <path d="M${cx-17} 66 Q${cx-16} ${cy+13} ${cx} ${cy+12} Q${cx+16} ${cy+13} ${cx+17} 66 Z"/>
+      </g>`;
+    }
+    return `<div class="fans"><svg viewBox="0 0 480 66" preserveAspectRatio="xMidYMax slice">${g}</svg></div>`;
+  })();
   let inner;
   if(!top.length){
     inner = `<div class="stage-empty"><span class="spot">🔦</span>今日舞台，射燈已經開好<br><b style="color:var(--gold3)">等緊第一位主角上台</b></div>`;
@@ -568,7 +582,7 @@ function renderStage(){
     <div class="beam b1"></div><div class="beam b3"></div><div class="beam b2"></div>
     <div class="stage-floor"></div>
     ${inner}
-    <div class="sticks">${sticks}</div>
+    ${fans}
   </div>`;
 }
 function renderWall(){
