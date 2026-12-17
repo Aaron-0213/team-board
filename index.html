@@ -196,13 +196,13 @@ canvas#confetti{position:fixed; inset:0; pointer-events:none; z-index:90}
 .stage-floor{position:absolute; left:-10%; right:-10%; bottom:30px; height:88px; pointer-events:none;
   background:radial-gradient(50% 100% at 50% 100%, rgba(245,214,123,.38), rgba(212,175,55,.10) 55%, transparent 75%)}
 .stage-figs{position:relative; display:flex; justify-content:center; align-items:flex-end; gap:0;
-  padding:96px 2px 64px; min-height:470px}
+  padding:92px 2px 64px; min-height:576px}
 .fig{text-align:center; flex:1 1 0; min-width:0; animation:figpop .8s cubic-bezier(.2,1.5,.4,1) both}
-.fig img{height:234px; max-width:100%; object-fit:contain; display:block; margin:0 auto;
+.fig img{height:312px; max-width:100%; object-fit:contain; display:block; margin:0 auto;
   filter:drop-shadow(0 14px 22px rgba(0,0,0,.65))}
-.fig.center img{height:332px}
-.stage-figs.n1 .fig img{height:342px}
-.fig .ped{margin:4px auto 0; width:64%; border-radius:10px 10px 0 0; display:flex; align-items:flex-start; justify-content:center;
+.fig.center img{height:436px}
+.stage-figs.n1 .fig img{height:448px}
+.fig .ped{margin:4px auto 0; width:72%; border-radius:10px 10px 0 0; display:flex; align-items:flex-start; justify-content:center;
   padding-top:5px; font-family:"Noto Serif TC",serif; font-weight:900; font-size:21px; color:rgba(35,26,2,.78)}
 .fig .ped.p1{height:44px; background:linear-gradient(180deg,var(--gold2),var(--gold) 60%,#8a6d1f)}
 .fig .ped.p2{height:36px; background:linear-gradient(180deg,#e6eaf2,var(--silver) 60%,#7d8496)}
@@ -213,7 +213,7 @@ canvas#confetti{position:fixed; inset:0; pointer-events:none; z-index:90}
   color:var(--gold3); border:1px solid rgba(245,214,123,.65); font-size:12.5px; font-weight:900;
   letter-spacing:.08em; padding:3px 12px; border-radius:999px; box-shadow:0 0 16px rgba(212,175,55,.45)}
 .fig .ftype{display:block; margin-top:4px; font-size:11px; color:#d9cfb0; font-weight:700}
-.fig .avatar-big{width:110px; height:110px; margin:110px auto 10px; border-radius:50%; padding:3px;
+.fig .avatar-big{width:128px; height:128px; margin:170px auto 10px; border-radius:50%; padding:3px;
   background:conic-gradient(from 210deg,#8a6d1f,var(--gold2),#fff3c4,var(--gold),#8a6d1f)}
 .fig .avatar-big div{width:100%; height:100%; border-radius:50%; background:radial-gradient(circle at 32% 28%,#2b3050,#141726);
   display:flex; align-items:center; justify-content:center; font-weight:900; font-size:36px; color:var(--gold3)}
@@ -719,8 +719,11 @@ let hasRider = false;
 function riderRow(){
   const row = document.createElement('div');
   row.style.cssText = 'display:flex; gap:8px; margin-top:9px; align-items:stretch';
-  row.innerHTML = `<select class="riderSel" style="flex:1"><option value="">揀附加產品…</option>${RIDERS.map(r=>`<option>${esc(r)}</option>`).join('')}</select>
+  row.innerHTML = `<select class="riderSel" style="flex:1"><option value="">揀附加產品…</option>${RIDERS.map(r=>`<option value="${esc(r)}">${esc(r)}</option>`).join('')}</select>
     <button type="button" class="btn ghost riderDel" style="width:52px; padding:0; font-size:19px">✕</button>`;
+  const sel = row.querySelector('select');
+  sel.onchange = () => { sel.dataset.val = sel.value; };
+  sel.onclick = e => e.stopPropagation();
   row.querySelector('.riderDel').onclick = () => { if(document.querySelectorAll('.riderSel').length>1) row.remove(); else row.querySelector('select').value=''; };
   return row;
 }
@@ -743,7 +746,7 @@ $('winSubmit').onclick = async () => {
     }
     const pc = parseFloat($('winPC').value) || 0;
     const w = { memberId:mid, memberName:m.name, type:winType, product, pc,
-      riders: hasRider ? [...document.querySelectorAll('.riderSel')].map(x=>x.value).filter(Boolean) : [],
+      riders: hasRider ? [...document.querySelectorAll('.riderSel')].map(x=>x.dataset.val||x.value).filter(Boolean) : [],
       note:$('winNote').value.trim(), likes:0, createdAt:Date.now() };
     await teamRef.collection('wins').add(w);
     localStorage.setItem('tb_me_'+teamId, mid);
