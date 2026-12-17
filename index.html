@@ -942,11 +942,12 @@ function renderArticles(){
   let list = articles.filter(a => (curCat==='全部' || a.category===curCat) &&
     (!q || (a.title+' '+a.body).toLowerCase().includes(q)));
   list.sort((a,b)=> (b.pinned?1:0)-(a.pinned?1:0) || (b.updatedAt||0)-(a.updatedAt||0));
-  $('artList').innerHTML = list.length ? list.map(a=>`
-    <div class="card art" onclick="${a.link?`window.open('${a.link}','_blank')`:`openArt('${a.id}')`}">
-      <div class="t">${a.pinned?'<span class="pin">📌 </span>':''}${esc(a.title)}</div>
-      <div class="m"><span class="plaque">${esc(a.category)}</span><span>${ago(a.updatedAt)}更新</span></div>
-    </div>`).join('')
+  $('artList').innerHTML = list.length ? list.map(a=>{
+    const inner = `<div class="t">${a.pinned?'<span class="pin">📌 </span>':''}${esc(a.title)}${a.link?' <span style="color:var(--gold2)">↗</span>':''}</div>
+      <div class="m"><span class="plaque">${esc(a.category)}</span><span>${ago(a.updatedAt)}更新</span></div>`;
+    return a.link ? `<a class="card art" href="${a.link}" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit">${inner}</a>`
+                  : `<div class="card art" onclick="openArt('${a.id}')">${inner}</div>`;
+  }).join('')
     : '<div class="card empty">搵唔到文章，換個關鍵字試下</div>';
 }
 window.openArt = id => {
