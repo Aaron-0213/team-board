@@ -953,7 +953,7 @@ window.openArt = id => {
   curArt = articles.find(a=>a.id===id); if(!curArt) return;
   $('artTitle').textContent = curArt.title;
   $('artMeta').textContent = curArt.category + ' · ' + ago(curArt.updatedAt) + '更新';
-  $('artBody').innerHTML = esc(curArt.body).replace(/\n/g,'<br>');
+  $('artBody').innerHTML = esc(curArt.body).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener" style="color:var(--gold2);word-break:break-all">$1</a>').replace(/\n/g,'<br>');
   $('artAdminBtns').style.display = document.body.classList.contains('admin') ? 'block' : 'none';
   $('artModal').classList.add('show');
 };
