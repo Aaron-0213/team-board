@@ -429,6 +429,8 @@ canvas#confetti{position:fixed; inset:0; pointer-events:none; z-index:90}
 
 <div class="modal-bg" id="winModal"><div class="modal">
   <h3 class="serif">🏆 報喜！邊個簽咗單？</h3>
+  <button type="button" class="btn ghost" id="copyLast" style="margin-top:4px; padding:11px; font-size:15px">📋 複製我上一單</button>
+  <div class="hint" id="draftHint" style="display:none">草稿已自動儲存，唔小心閂咗都唔會唔見。</div>
   <label class="f">我係</label>
   <select id="winMember"></select>
   <label class="f">成交類型</label>
@@ -878,7 +880,46 @@ $('winRiderToggle').onclick = e => { const b=e.target.closest('.type'); if(!b) r
   $('winRiders').style.display = hasRider?'block':'none';
   $('addRider').style.display = hasRider?'block':'none'; };
 fillProducts();
-$('fabWin').onclick = () => { fillMemberSelect(); $('winModal').classList.add('show'); };
+function collectDraft(){
+  return { member:$('winMember').value, type:winType, product:$('winProduct').value,
+    productText:$('winProductText').value, hasRider,
+    riders:[...document.querySelectorAll('.riderSel')].map(x=>x.dataset.val||x.value).filter(Boolean),
+    pc:$('winPC').value, note:$('winNote').value };
+}
+function applyDraft(d){
+  if(!d) return;
+  if(d.member) $('winMember').value = d.member;
+  if(d.type && TYPES.includes(d.type)){ winType = d.type;
+    document.querySelectorAll('#winTypes .type').forEach(x=>x.classList.toggle('on', x.dataset.t===winType)); fillProducts(); }
+  if(d.product && [...$('winProduct').options].some(o=>o.value===d.product)) $('winProduct').value = d.product;
+  $('winProductText').value = d.productText||'';
+  $('winProductText').style.display = $('winProduct').value==='其他產品' ? 'block' : 'none';
+  hasRider = !!d.hasRider;
+  document.querySelectorAll('#winRiderToggle .type').forEach(x=>x.classList.toggle('on', (x.dataset.r==='1')===hasRider));
+  $('winRiders').style.display = hasRider?'block':'none';
+  $('addRider').style.display = hasRider?'block':'none';
+  $('winRiders').innerHTML='';
+  const rs = (d.riders&&d.riders.length)?d.riders:[''];
+  rs.forEach(r=>{ const row=riderRow(); const sel=row.querySelector('select'); sel.value=r; sel.dataset.val=r; $('winRiders').appendChild(row); });
+  $('winPC').value = d.pc||''; $('winNote').value = d.note||'';
+}
+function saveDraft(){ try{ localStorage.setItem('tb_draft_'+teamId, JSON.stringify(collectDraft())); $('draftHint').style.display='block'; }catch(e){} }
+$('winModal').addEventListener('input', saveDraft);
+$('winModal').addEventListener('change', saveDraft);
+$('winTypes').addEventListener('click', ()=>setTimeout(saveDraft,0));
+$('winRiderToggle').addEventListener('click', ()=>setTimeout(saveDraft,0));
+$('copyLast').onclick = () => {
+  const mid = $('winMember').value;
+  let last = wins.find(w=>w.memberId===mid);
+  if(!last){ try{ last = JSON.parse(localStorage.getItem('tb_lastwin_'+teamId)||'null'); }catch(e){} }
+  if(!last || last.memberId!==mid){ alert('未有上一單可以複製'); return; }
+  applyDraft({ member:mid, type:last.type, product:last.product, productText:'',
+    hasRider:!!(last.riders&&last.riders.length), riders:last.riders||[], pc:last.pc||'', note:'' });
+  saveDraft();
+};
+$('fabWin').onclick = () => { fillMemberSelect();
+  try{ const d = JSON.parse(localStorage.getItem('tb_draft_'+teamId)||'null'); if(d) applyDraft(d); }catch(e){}
+  $('winModal').classList.add('show'); };
 $('winSubmit').onclick = async () => {
   const mid = $('winMember').value; const m = memberById(mid); if(!m) return;
   $('winSubmit').disabled = true;
@@ -891,11 +932,22 @@ $('winSubmit').onclick = async () => {
     const w = { memberId:mid, memberName:m.name, type:winType, product, pc,
       riders: hasRider ? [...document.querySelectorAll('.riderSel')].map(x=>x.dataset.val||x.value).filter(Boolean) : [],
       note:$('winNote').value.trim(), likes:0, createdAt:Date.now() };
-    await teamRef.collection('wins').add(w);
+    const temp = {id:'temp'+Date.now(), ...w};
+    wins.unshift(temp); renderWall(); renderBoard();
     localStorage.setItem('tb_me_'+teamId, mid);
-    $('winNote').value=''; $('winPC').value=''; $('winModal').classList.remove('show');
+    $('winModal').classList.remove('show');
     lastWin = w;
     showGlory(w);
+    try{
+      await teamRef.collection('wins').add(w);
+      localStorage.removeItem('tb_draft_'+teamId);
+      localStorage.setItem('tb_lastwin_'+teamId, JSON.stringify(w));
+      $('winNote').value=''; $('winPC').value='';
+    }catch(e2){
+      wins = wins.filter(x=>x.id!==temp.id); renderWall(); renderBoard();
+      alert('上牆失敗，請檢查網絡再撳多次「上牆」');
+      $('winModal').classList.add('show');
+    }
   } catch(e){ alert('上牆失敗，請檢查網絡再試'); } finally { $('winSubmit').disabled=false; }
 };
 function showGlory(w){
