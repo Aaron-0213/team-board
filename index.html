@@ -1035,9 +1035,9 @@ function renderArticles(){
   let list = articles.filter(a => (curCat==='全部' || a.category===curCat) &&
     (!q || (a.title+' '+a.body).toLowerCase().includes(q)));
   list.sort((a,b)=> (b.pinned?1:0)-(a.pinned?1:0) || (b.updatedAt||0)-(a.updatedAt||0));
-  const ICONS = [[/開會|會議/,'📣'],[/匯率/,'💱'],[/計算機|試算/,'🧮'],[/MOVE|步/,'🚶'],[/約客|檢視/,'📅'],[/央積金/,'🏦'],[/保費/,'💌'],[/歡迎|戰報台/,'🏆'],[/招募/,'🤝'],[/話術/,'💬'],[/產品/,'📦']];
+  const ICONS = [[/開會|會議/,'📣'],[/匯率/,'💱'],[/計算機|試算/,'🧮'],[/MOVE|步/,'🚶'],[/約客|檢視/,'📅'],[/央積金/,'🏦'],[/保費/,'💌'],[/歡迎|戰報台/,'🏆'],[/招募/,'🤝'],[/話術/,'💬'],[/問題集/,'❓'],[/產品/,'📦']];
   const iconOf = a => (ICONS.find(([re])=>re.test(a.title))||[])[1] || (a.link?'🔗':'📄');
-  const SHORTS = [[/計算機/,'財務計算機'],[/歡迎/,'歡迎使用'],[/MOVE/,'MOVE改制'],[/約客/,'約客格式'],[/保費提醒/,'保費提醒'],[/央積金/,'央積金'],[/開會/,'開會提醒'],[/匯率/,'當日匯率']];
+  const SHORTS = [[/計算機/,'財務計算機'],[/歡迎/,'歡迎使用'],[/MOVE/,'MOVE改制'],[/約客/,'約客格式'],[/保費提醒/,'保費提醒'],[/央積金/,'央積金'],[/開會/,'開會提醒'],[/匯率/,'當日匯率'],[/問題集/,'產品問題集']];
   const shortOf = a => (SHORTS.find(([re])=>re.test(a.title))||[])[1] || a.title.replace(/（.*?）/g,'').replace(/，.*$/,'').slice(0,6);
   $('artList').innerHTML = list.length ? '<div class="icon-grid">' + list.map(a=>{
     const inner = `<span class="tile">${iconOf(a)}</span><span class="lbl">${esc(shortOf(a))}</span>`;
