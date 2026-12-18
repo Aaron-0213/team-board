@@ -456,6 +456,17 @@ canvas#confetti{position:fixed; inset:0; pointer-events:none; z-index:90}
   <button class="btn ghost" data-close>取消</button>
 </div></div>
 
+<div class="modal-bg" id="aiModal"><div class="modal">
+  <h3 class="serif">🤖 問 AI</h3>
+  <div class="hint">問產品、話術、點回客都得。唔好打客戶全名、保單號碼同電話入去。AI 答嘅嘢要自己核對先用。</div>
+  <div id="aiMsgs" style="max-height:46dvh; overflow-y:auto; margin:12px 0; display:flex; flex-direction:column; gap:9px"></div>
+  <div style="display:flex; gap:8px; align-items:stretch">
+    <input type="text" id="aiInput" maxlength="500" placeholder="打你想問嘅嘢…" style="flex:1">
+    <button type="button" class="btn" id="aiSend" style="width:84px; margin-top:0">問</button>
+  </div>
+  <button class="btn ghost" data-close>閂</button>
+</div></div>
+
 <div class="modal-bg" id="artModal"><div class="modal">
   <h3 id="artTitle" class="serif"></h3>
   <div id="artMeta" style="font-size:12.5px;color:var(--muted);margin-bottom:13px"></div>
@@ -1039,13 +1050,53 @@ function renderArticles(){
   const iconOf = a => (ICONS.find(([re])=>re.test(a.title))||[])[1] || (a.link?'🔗':'📄');
   const SHORTS = [[/計算機/,'財務計算機'],[/歡迎/,'歡迎使用'],[/MOVE/,'MOVE改制'],[/約客/,'約客格式'],[/保費提醒/,'保費提醒'],[/央積金/,'央積金'],[/開會/,'開會提醒'],[/匯率/,'當日匯率'],[/問題集/,'產品問題集']];
   const shortOf = a => (SHORTS.find(([re])=>re.test(a.title))||[])[1] || a.title.replace(/（.*?）/g,'').replace(/，.*$/,'').slice(0,6);
-  $('artList').innerHTML = list.length ? '<div class="icon-grid">' + list.map(a=>{
+  $('artList').innerHTML = '<div class="icon-grid"><button class="app-icon" onclick="openAI()"><span class="tile">🤖</span><span class="lbl">問 AI</span></button>' + list.map(a=>{
     const inner = `<span class="tile">${iconOf(a)}</span><span class="lbl">${esc(shortOf(a))}</span>`;
     return a.link ? `<a class="app-icon" href="${a.link}" target="_blank" rel="noopener">${inner}</a>`
                   : `<button class="app-icon" onclick="openArt('${a.id}')">${inner}</button>`;
-  }).join('') + '</div>'
-    : '<div class="card empty">搵唔到，換個關鍵字試下</div>';
+  }).join('') + '</div>' + (list.length?'':'<div class="card empty" style="margin-top:14px">搵唔到，換個關鍵字試下</div>');
 };
+
+let aiModel = null;
+let aiHist = [];
+window.openAI = () => { $('aiModal').classList.add('show'); setTimeout(()=>$('aiInput').focus(),50); };
+function aiBubble(text, me){
+  const d=document.createElement('div');
+  d.style.cssText = me
+    ? 'align-self:flex-end; max-width:85%; background:linear-gradient(135deg,#8a6d2f,#c9a44a); color:#14100a; padding:10px 13px; border-radius:16px 16px 4px 16px; font-size:15px; line-height:1.55; white-space:pre-wrap; word-break:break-word'
+    : 'align-self:flex-start; max-width:88%; background:rgba(255,255,255,.07); border:1px solid rgba(201,164,74,.35); color:var(--text); padding:10px 13px; border-radius:16px 16px 16px 4px; font-size:15px; line-height:1.55; white-space:pre-wrap; word-break:break-word';
+  d.textContent=text; $('aiMsgs').appendChild(d); $('aiMsgs').scrollTop=$('aiMsgs').scrollHeight; return d;
+}
+async function aiAsk(){
+  const q=$('aiInput').value.trim(); if(!q) return;
+  const day=new Date().toISOString().slice(0,10);
+  const used=JSON.parse(localStorage.getItem('tb_ai_'+teamId)||'{}');
+  if(used.day===day && used.n>=30){ aiBubble('今日問咗 30 次喇，聽日再問啦。',false); return; }
+  localStorage.setItem('tb_ai_'+teamId, JSON.stringify({day, n:(used.day===day?used.n:0)+1}));
+  $('aiInput').value=''; aiBubble(q,true);
+  const wait=aiBubble('諗緊…',false); $('aiSend').disabled=true;
+  const qa=(articles.find(a=>/問題集/.test(a.title))||{}).body||'';
+  const sys='你係澳門保險團隊「'+(team?team.name:'')+'」嘅 AI 助手，幫同事答產品、話術、點回客嘅問題。用繁體中文、廣東話口吻、簡單直接，唔好用太多專業術語。唔肯定就講明唔肯定，叫同事問領隊 Aaron 核對，唔好估數字、唔好承諾回報。團隊問題集（答嗰陣優先跟呢度）：\n'+qa;
+  aiHist.push({role:'user',parts:[{text:q}]});
+  try{
+    if(!aiModel){
+      const appMod = await import('https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js');
+      const aiMod = await import('https://www.gstatic.com/firebasejs/12.4.0/firebase-ai.js');
+      const app = appMod.initializeApp(firebaseConfig, 'teamai');
+      const ai = aiMod.getAI(app, { backend: new aiMod.GoogleAIBackend() });
+      aiModel = aiMod.getGenerativeModel(ai, { model:'gemini-3.5-flash-lite',
+        systemInstruction: sys, generationConfig:{ maxOutputTokens:1024 } });
+    }
+    const chat = aiModel.startChat({ history: aiHist.slice(0,-1).slice(-8) });
+    const res = await chat.sendMessage(q);
+    const t = res.response.text();
+    if(!t) throw new Error('empty');
+    wait.textContent=t; aiHist.push({role:'model',parts:[{text:t}]});
+  }catch(e){ wait.textContent='而家 AI 好忙或者網絡有問題，等一陣再問啦。'; aiHist.pop(); }
+  $('aiMsgs').scrollTop=$('aiMsgs').scrollHeight; $('aiSend').disabled=false;
+}
+$('aiSend').onclick=aiAsk;
+$('aiInput').addEventListener('keydown',e=>{ if(e.key==='Enter') aiAsk(); });
 
 window.openArt = id => {
   curArt = articles.find(a=>a.id===id); if(!curArt) return;
