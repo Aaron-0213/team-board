@@ -859,7 +859,9 @@ function renderBoard(){
 function fillMemberSelect(){
   if(!team) return;
   const sel = $('winMember'); const last = localStorage.getItem('tb_me_'+teamId);
-  sel.innerHTML = (team.members||[]).map(m=>`<option value="${m.id}" ${m.id===last?'selected':''}>${esc(m.name)}</option>`).join('');
+  const groups = [];
+  (team.members||[]).forEach(m=>{ const g = m.sub || '其他'; let grp = groups.find(x=>x.name===g); if(!grp){ grp = {name:g, members:[]}; groups.push(grp); } grp.members.push(m); });
+  sel.innerHTML = groups.map(g=>`<optgroup label="${esc(g.name)}">${g.members.map(m=>`<option value="${m.id}" ${m.id===last?'selected':''}>${esc(m.name)}</option>`).join('')}</optgroup>`).join('');
 }
 $('winTypes').innerHTML = TYPES.map(t=>`<button type="button" class="type ${t===winType?'on':''}" data-t="${t}">${t}</button>`).join('');
 function fillProducts(){
