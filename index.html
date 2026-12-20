@@ -141,6 +141,11 @@ nav.tabs button .ic{display:flex; justify-content:center; margin-bottom:3px; let
   background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.14); color:#e8dfc6;
   font-size:16px; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center; z-index:5; font-family:inherit}
 .x-close:active{transform:scale(.92)}
+.pick-group{font-size:12px; font-weight:900; letter-spacing:.14em; color:var(--gold2); margin:16px 0 8px}
+.pick-grid{display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px}
+.pick-grid button{padding:12px 4px; border-radius:12px; border:1px solid rgba(255,255,255,.12);
+  background:rgba(255,255,255,.05); color:#f3ecd8; font-size:14.5px; font-weight:800; cursor:pointer; font-family:inherit}
+.pick-grid button:active{transform:scale(.96); border-color:var(--gold2)}
 #glory .x-close{position:fixed; top:calc(16px + env(safe-area-inset-top)); right:16px; z-index:85;
   background:rgba(20,22,36,.72); backdrop-filter:blur(6px)}
 label.f{display:block; font-size:13px; font-weight:900; letter-spacing:.08em; color:var(--gold2); margin:16px 0 7px}
@@ -511,6 +516,13 @@ canvas#confetti{position:fixed; inset:0; pointer-events:none; z-index:90}
   <textarea id="aeBody" style="min-height:200px" placeholder="寫低重點，一行一個要點都得"></textarea>
   <label class="f"><input type="checkbox" id="aePin" style="width:auto"> 置頂</label>
   <button class="btn" id="aeSave">儲存</button>
+  <button class="btn ghost" data-close>取消</button>
+</div></div>
+
+<div class="modal-bg" id="posterPickModal"><div class="modal"><button type="button" class="x-close" data-close aria-label="關閉">✕</button>
+  <h3 class="serif">你係邊個？</h3>
+  <div class="hint">揀返自己，之後會記住，下次撳掣直接出你張海報。</div>
+  <div id="posterPickList" style="margin-top:6px"></div>
   <button class="btn ghost" data-close>取消</button>
 </div></div>
 
@@ -1064,17 +1076,25 @@ function drawPoster(figImg){
 
 
 /* 本人海報：主畫面生成，只出本人，唔出 PC */
-$('top3PosterBtn').onclick = async () => {
-  let mid = localStorage.getItem('tb_me_'+teamId);
-  let me = (team.members||[]).find(m=>m.id===mid);
-  if(!me){
-    const names=(team.members||[]).map((m,i)=>(i+1)+'. '+m.name).join('\n');
-    const pick=prompt('你係邊個？入編號：\n'+names);
-    const idx=parseInt(pick,10)-1;
-    me=(team.members||[])[idx];
-    if(!me) return;
-    mid=me.id; localStorage.setItem('tb_me_'+teamId,mid);
-  }
+function openPosterPicker(){
+  const groups = [];
+  (team.members||[]).forEach(m=>{ const g = m.sub || '其他'; let grp = groups.find(x=>x.name===g); if(!grp){ grp = {name:g, members:[]}; groups.push(grp); } grp.members.push(m); });
+  $('posterPickList').innerHTML = groups.map(g =>
+    `<div class="pick-group">${esc(g.name)}</div><div class="pick-grid">${g.members.map(m=>`<button type="button" data-pick="${m.id}">${esc(m.name)}</button>`).join('')}</div>`).join('');
+  $('posterPickList').querySelectorAll('[data-pick]').forEach(b => b.onclick = () => {
+    const me = (team.members||[]).find(m=>m.id===b.dataset.pick); if(!me) return;
+    localStorage.setItem('tb_me_'+teamId, me.id);
+    $('posterPickModal').classList.remove('show');
+    genMyPoster(me, me.id);
+  });
+  $('posterPickModal').classList.add('show');
+}
+$('top3PosterBtn').onclick = () => {
+  const mid = localStorage.getItem('tb_me_'+teamId);
+  const me = (team.members||[]).find(m=>m.id===mid);
+  if(me) genMyPoster(me, mid); else openPosterPicker();
+};
+async function genMyPoster(me, mid){
   const now=new Date();
   const periodStart=p=>{const y=now.getFullYear(),m=now.getMonth(),d=now.getDate();
     if(p==='week'){const dow=(now.getDay()+6)%7;return new Date(y,m,d-dow).getTime();}
@@ -1118,7 +1138,7 @@ $('top3PosterBtn').onclick = async () => {
   $('top3PosterWrap').scrollIntoView({behavior:'smooth'});
   confetti();
 };
-$('top3Switch').onclick = () => { localStorage.removeItem('tb_me_'+teamId); $('top3PosterBtn').click(); };
+$('top3Switch').onclick = () => openPosterPicker();
 function renderCats(){
   $('artCats').innerHTML = ['全部',...CATS].map(c=>`<button class="cat ${c===curCat?'on':''}" data-c="${c}">${c}</button>`).join('');
 }
