@@ -27,7 +27,7 @@ body{margin:0; font-family:"Noto Sans TC",-apple-system,"PingFang TC","PingFang 
   background-attachment:fixed; min-height:100vh}
 .serif{font-family:"Noto Serif TC","Songti TC",serif}
 .brush{font-family:"Noto Serif TC","Songti TC",serif; font-weight:900}
-.gold-text{background:linear-gradient(180deg,var(--gold3),var(--gold2) 45%,var(--gold) 70%,#9a7b24);
+.gold-text{background:linear-gradient(180deg,var(--gold3),var(--gold2) 45%,var(--gold) 70%,#b8912f);
   -webkit-background-clip:text; background-clip:text; color:transparent}
 .wrap{max-width:480px; margin:0 auto; padding:0 12px 118px; position:relative; z-index:6}
 header.top{text-align:center; padding:8px 14px 0; position:relative; z-index:6}
@@ -45,10 +45,10 @@ h2.sec::after{content:""; flex:1; height:1px; background:linear-gradient(90deg,v
   border-radius:var(--radius); padding:16px; margin-bottom:12px; box-shadow:0 10px 28px rgba(0,0,0,.45)}
 .win{display:flex; gap:14px; position:relative; overflow:hidden}
 .win.latest{border-color:rgba(245,214,123,.75); box-shadow:0 0 0 1px rgba(245,214,123,.35), 0 14px 36px rgba(212,175,55,.22)}
-.win.latest::before{content:"最新榮耀"; position:absolute; top:0; right:0; background:linear-gradient(90deg,#9a7b24,var(--gold2));
+.win.latest::before{content:"最新榮耀"; position:absolute; top:0; right:0; background:linear-gradient(90deg,#b8912f,var(--gold2));
   color:#231a02; font-size:11px; font-weight:900; letter-spacing:.18em; padding:4px 12px 4px 14px; border-radius:0 0 0 12px}
 .ring{flex:0 0 54px; width:54px; height:54px; border-radius:50%; padding:2.5px;
-  background:conic-gradient(from 210deg,#8a6d1f,var(--gold2),#fff3c4,var(--gold),#8a6d1f)}
+  background:conic-gradient(from 210deg,#a8842c,var(--gold2),#fff3c4,var(--gold),#a8842c)}
 .ring .avatar{width:100%; height:100%; border-radius:50%; background:radial-gradient(circle at 32% 28%,#2b3050,#141726);
   display:flex; align-items:center; justify-content:center; font-weight:900; font-size:20px; color:var(--gold3)}
 .win .body{flex:1; min-width:0}
@@ -57,18 +57,18 @@ h2.sec::after{content:""; flex:1; height:1px; background:linear-gradient(90deg,v
 .plaque{background:linear-gradient(180deg,#3a2f10,#241c06); color:var(--gold2); border:1px solid rgba(212,175,55,.55);
   font-size:12px; font-weight:900; letter-spacing:.1em; padding:3px 11px; border-radius:6px}
 .plaque.red{background:linear-gradient(180deg,#4a1210,#2b0a08); color:#ffb3ab; border-color:rgba(224,52,47,.5)}
-.mile{background:linear-gradient(90deg,#9a7b24,var(--gold2)); color:#231a02; font-size:11.5px; font-weight:900;
+.mile{background:linear-gradient(90deg,#b8912f,var(--gold2)); color:#231a02; font-size:11.5px; font-weight:900;
   letter-spacing:.08em; padding:3px 10px; border-radius:999px}
 .win .note{margin-top:6px; font-size:14.5px; line-height:1.6; color:#e8dfc6; word-break:break-word}
 .win .meta{margin-top:10px; display:flex; align-items:center; gap:14px; font-size:12.5px; color:var(--muted)}
 .clap{border:1px solid var(--line); background:rgba(212,175,55,.07); border-radius:999px; padding:5px 14px;
   font-size:13px; cursor:pointer; font-weight:900; color:var(--gold3)}
-.clap.liked{background:linear-gradient(90deg,#9a7b24,var(--gold2)); color:#231a02; border-color:transparent}
+.clap.liked{background:linear-gradient(90deg,#b8912f,var(--gold2)); color:#231a02; border-color:transparent}
 .del{margin-left:auto; color:#ff8a80; background:none; border:none; font-size:12.5px; cursor:pointer; display:none}
 body.admin .del{display:inline}
 .empty{text-align:center; color:var(--muted); padding:40px 16px; font-size:15px; line-height:1.8}
 .fab{position:fixed; right:max(16px, calc(50vw - 224px)); bottom:92px; z-index:30; border:none; cursor:pointer;
-  background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,#9a7b24); color:#231a02;
+  background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,#b8912f); color:#231a02;
   border-radius:999px; padding:16px 26px; font-size:17px; font-weight:900; letter-spacing:.08em;
   box-shadow:0 12px 32px rgba(212,175,55,.45), inset 0 1px 0 #fff8dc}
 nav.tabs{position:fixed; left:0; right:0; bottom:0; z-index:30; background:rgba(13,15,24,.94);
@@ -92,7 +92,7 @@ nav.tabs button .ic{display:block; font-size:20px; margin-bottom:2px; letter-spa
 .pod .pnum{font-size:15px; font-weight:900; color:var(--gold2); margin:3px 0 9px}
 .pedestal{border-radius:12px 12px 0 0; display:flex; align-items:flex-start; justify-content:center;
   padding-top:8px; font-family:"Noto Serif TC",serif; font-weight:900; font-size:30px; color:rgba(35,26,2,.75)}
-.pod.p1 .pedestal{height:96px; background:linear-gradient(180deg,var(--gold2),var(--gold) 60%,#8a6d1f)}
+.pod.p1 .pedestal{height:96px; background:linear-gradient(180deg,var(--gold2),var(--gold) 60%,#a8842c)}
 .pod.p2 .pedestal{height:68px; background:linear-gradient(180deg,#e6eaf2,var(--silver) 60%,#7d8496)}
 .pod.p3 .pedestal{height:52px; background:linear-gradient(180deg,#e8a96b,var(--bronze) 60%,#7c4a1a)}
 .bar-row{display:flex; align-items:center; gap:11px; padding:11px 0; border-bottom:1px dashed rgba(212,175,55,.18)}
@@ -102,7 +102,7 @@ nav.tabs button .ic{display:block; font-size:20px; margin-bottom:2px; letter-spa
 .bar-name{font-weight:900; font-size:15.5px; display:flex; gap:8px; align-items:center; flex-wrap:wrap}
 .bar-name .sub{font-size:11.5px; color:var(--muted); font-weight:700}
 .track{height:9px; background:rgba(212,175,55,.13); border-radius:999px; margin-top:6px; overflow:hidden}
-.fill{height:100%; background:linear-gradient(90deg,#9a7b24,var(--gold2)); border-radius:999px; transition:width .7s}
+.fill{height:100%; background:linear-gradient(90deg,#b8912f,var(--gold2)); border-radius:999px; transition:width .7s}
 .bar-num{flex:0 0 auto; font-weight:900; font-size:16px; color:var(--gold3)}
 .bar-num small{color:var(--muted); font-weight:700}
 .search{width:100%; padding:13px 16px; border:1.5px solid var(--line); border-radius:14px; font-size:15px;
@@ -136,7 +136,7 @@ textarea{min-height:110px; line-height:1.65; resize:vertical}
 .type.on{background:linear-gradient(180deg,var(--gold2),var(--gold)); border-color:transparent; color:#231a02}
 .btn{display:block; width:100%; margin-top:22px; border:none; cursor:pointer; border-radius:15px; padding:16px;
   font-size:16.5px; font-weight:900; letter-spacing:.1em; font-family:inherit;
-  background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,#9a7b24); color:#231a02;
+  background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,#b8912f); color:#231a02;
   box-shadow:0 10px 26px rgba(212,175,55,.35), inset 0 1px 0 #fff8dc}
 .btn.ghost{background:transparent; color:var(--muted); border:1.5px solid var(--line); box-shadow:none; margin-top:11px}
 .btn:disabled{opacity:.55}
@@ -196,13 +196,14 @@ canvas#confetti{position:fixed; inset:0; pointer-events:none; z-index:90}
   font-size:27px; line-height:1; filter:drop-shadow(0 3px 6px rgba(0,0,0,.55)); animation:bob 2.6s ease-in-out infinite alternate}
 @keyframes bob{from{transform:translateY(0)}to{transform:translateY(-4px)}}
 .star{position:fixed; z-index:1; pointer-events:none; color:#ffe9a8; animation:twinkle 1.8s ease-in-out infinite alternate}
-.icon-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:18px 10px; padding:6px 2px}
+.icon-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:24px 12px; padding:14px 2px 6px}
 .app-icon{display:flex; flex-direction:column; align-items:center; gap:6px; text-decoration:none; color:inherit; cursor:pointer; background:none; border:none; padding:0}
-.app-icon .tile{width:62px; height:62px; border-radius:16px; display:flex; align-items:center; justify-content:center;
+.app-icon .tile{width:70px; height:70px; border-radius:18px; display:flex; align-items:center; justify-content:center;
   font-size:31px; background:linear-gradient(160deg,#2b2410,#171204); border:1px solid rgba(245,214,123,.45);
   box-shadow:0 6px 16px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,240,200,.25)}
 .app-icon:active .tile{transform:scale(.93)}
-.app-icon .lbl{font-size:11.5px; font-weight:700; color:#efe6cc; text-align:center; line-height:1.25; max-width:76px}
+.app-icon .tile svg{display:block}
+.app-icon .lbl{font-size:12.5px; font-weight:700; color:#efe6cc; text-align:center; line-height:1.25; max-width:76px}
 .period-tabs{display:flex; gap:6px; justify-content:center; margin-top:8px; position:relative; z-index:6}
 .period-tabs button{background:rgba(20,16,4,.72); color:#d9cfb0; border:1px solid rgba(245,214,123,.4);
   border-radius:999px; padding:4px 13px; font-size:12px; font-weight:800; letter-spacing:.08em; cursor:pointer}
@@ -262,7 +263,7 @@ canvas#confetti{position:fixed; inset:0; pointer-events:none; z-index:90}
 .stage-figs.n1 .fig .ped{width:44%}
 .fig .ped{margin:4px auto 0; width:56%; border-radius:10px 10px 0 0; display:flex; align-items:flex-start; justify-content:center;
   padding-top:5px; font-family:"Noto Serif TC",serif; font-weight:900; font-size:21px; color:rgba(35,26,2,.78)}
-.fig .ped.p1{height:44px; background:linear-gradient(180deg,var(--gold2),var(--gold) 60%,#8a6d1f)}
+.fig .ped.p1{height:44px; background:linear-gradient(180deg,var(--gold2),var(--gold) 60%,#a8842c)}
 .fig .ped.p2{height:36px; background:linear-gradient(180deg,#e6eaf2,var(--silver) 60%,#7d8496)}
 .fig .ped.p3{height:28px; background:linear-gradient(180deg,#e8a96b,var(--bronze) 60%,#7c4a1a)}
 .fig .medal{position:absolute; top:-6px; left:14%; z-index:4;
@@ -273,11 +274,12 @@ canvas#confetti{position:fixed; inset:0; pointer-events:none; z-index:90}
   letter-spacing:.08em; padding:3px 12px; border-radius:999px; box-shadow:0 0 16px rgba(212,175,55,.45)}
 .fig .ftype{display:block; margin:4px auto 0; max-width:210px; font-size:10.5px; color:#d9cfb0; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .fig .avatar-big{width:128px; height:128px; margin:170px auto 10px; border-radius:50%; padding:3px;
-  background:conic-gradient(from 210deg,#8a6d1f,var(--gold2),#fff3c4,var(--gold),#8a6d1f)}
+  background:conic-gradient(from 210deg,#a8842c,var(--gold2),#fff3c4,var(--gold),#a8842c)}
 .fig .avatar-big div{width:100%; height:100%; border-radius:50%; background:radial-gradient(circle at 32% 28%,#2b3050,#141726);
   display:flex; align-items:center; justify-content:center; font-weight:900; font-size:36px; color:var(--gold3)}
 .stage-empty{position:relative; text-align:center; padding:158px 24px 84px; color:#d9cfb0; font-size:15px; line-height:1.9}
-.stage-empty .spot{font-size:40px; display:block; margin-bottom:6px}
+.stage-empty .spot{display:block; margin-bottom:10px; filter:drop-shadow(0 0 14px rgba(245,214,123,.55)); animation:spotPulse 2.8s ease-in-out infinite}
+@keyframes spotPulse{0%,100%{opacity:.75; transform:scale(1)}50%{opacity:1; transform:scale(1.06)}}
 .fans{position:absolute; left:0; right:0; bottom:0; height:80px; z-index:3; pointer-events:none;
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
   mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
@@ -372,10 +374,9 @@ canvas#confetti{position:fixed; inset:0; pointer-events:none; z-index:90}
       <text x="110" y="52" text-anchor="middle" font-size="34">🏆</text>
     </svg>
     <div class="team" id="teamName">團隊</div>
-    <h1 class="serif gold-text">⭐ 🎄 Vision Team 🎅 ⭐</h1>
+    <h1 class="serif gold-text">⭐ 🎄 戰報台 🎅 ⭐</h1>
     <div class="sprint-chip" id="sprintChip"></div>
   </header>
-  <div class="candy" aria-hidden="true"></div>
   <div class="wrap">
     <section id="view-wall">
       <div id="stage"></div>
@@ -399,7 +400,7 @@ canvas#confetti{position:fixed; inset:0; pointer-events:none; z-index:90}
       <div id="artList" style="margin-top:13px"><div class="loading">載入緊…</div></div>
       <button class="btn ghost" id="addArtBtn" style="display:none">＋ 新增文章（管理員）</button>
     </section>
-    <div class="foot">Vision Team 戰報台 · 喜報牆＋排行榜＋資源庫<br><button id="adminLogin">管理員登入</button></div>
+    <div class="foot"><button id="adminLogin">管理員登入</button></div>
   </div>
   <button class="fab" id="fabWin">🏆 報喜</button>
   <nav class="tabs"><div class="inner">
@@ -683,7 +684,7 @@ function renderStage(){
   })();
   let inner;
   if(!top.length){
-    inner = `<div class="stage-empty"><span class="spot">🔦</span>${pLabel}舞台，射燈已經開好<br><b style="color:var(--gold3)">等緊第一位主角上台</b></div>`;
+    inner = `<div class="stage-empty"><span class="spot"><svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#e8cf8f" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke-opacity=".45"/><path d="M12 6.2l1.7 3.6 3.9.5-2.9 2.7.8 3.9-3.5-2-3.5 2 .8-3.9-2.9-2.7 3.9-.5z" fill="rgba(232,207,143,.18)"/></svg></span>${pLabel}舞台，射燈已經開好<br><b style="color:var(--gold3)">等緊第一位主角上台</b></div>`;
   }else{
     const sig = stagePeriod+'|'+top.map(r=>r.memberId+':'+r.n+':'+r.pc).join('|');
     if(sig !== stageSig){ stageSig = sig; stageFocusId = top[0].memberId; stageTheta = 0; }
@@ -1000,7 +1001,7 @@ function drawPoster(figImg){
   x.strokeStyle = '#d4af37'; x.lineWidth = 3; x.strokeRect(36,36,W-72,H-72);
   x.strokeStyle = 'rgba(212,175,55,.45)'; x.lineWidth = 1.5; x.strokeRect(54,54,W-108,H-108);
   const gold = x.createLinearGradient(0,180,0,900);
-  gold.addColorStop(0,'#fff3c4'); gold.addColorStop(.5,'#f5d67b'); gold.addColorStop(1,'#9a7b24');
+  gold.addColorStop(0,'#fff3c4'); gold.addColorStop(.5,'#f5d67b'); gold.addColorStop(1,'#b8912f');
   x.textAlign = 'center';
   x.fillStyle = '#f5d67b'; x.font = '700 34px "Noto Sans TC", sans-serif';
   x.fillText((team.name||'團隊') + ' · 團隊戰報台', W/2, 138);
@@ -1048,11 +1049,11 @@ function renderArticles(){
   let list = articles.filter(a => (curCat==='全部' || a.category===curCat) &&
     (!q || (a.title+' '+a.body).toLowerCase().includes(q)));
   list.sort((a,b)=> (b.pinned?1:0)-(a.pinned?1:0) || (b.updatedAt||0)-(a.updatedAt||0));
-  const ICONS = [[/開會|會議/,'📣'],[/匯率/,'💱'],[/計算機|試算/,'🧮'],[/MOVE|步/,'🚶'],[/約客|檢視/,'📅'],[/央積金/,'🏦'],[/保費/,'💌'],[/歡迎|戰報台/,'🏆'],[/招募/,'🤝'],[/話術/,'💬'],[/公司優惠/,'🎁'],[/問題集/,'❓'],[/產品/,'📦']];
-  const iconOf = a => (ICONS.find(([re])=>re.test(a.title))||[])[1] || (a.link?'🔗':'📄');
+  const ICONS = [[/開會|會議/,'<svg viewBox="0 0 24 24" width="31" height="31" fill="none" stroke="#e8cf8f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>'],[/匯率/,'<svg viewBox="0 0 24 24" width="31" height="31" fill="none" stroke="#e8cf8f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l4 4-4 4"/><path d="M21 7H8"/><path d="M7 21l-4-4 4-4"/><path d="M3 17h13"/></svg>'],[/計算機|試算/,'<svg viewBox="0 0 24 24" width="31" height="31" fill="none" stroke="#e8cf8f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7h7"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg>'],[/MOVE|步/,'<svg viewBox="0 0 24 24" width="31" height="31" fill="none" stroke="#e8cf8f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h5l2.5-7 4 14 2.5-7h4"/></svg>'],[/約客|檢視/,'<svg viewBox="0 0 24 24" width="31" height="31" fill="none" stroke="#e8cf8f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>'],[/央積金/,'<svg viewBox="0 0 24 24" width="31" height="31" fill="none" stroke="#e8cf8f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 7H2z"/><path d="M5 21v-8M10 21v-8M14 21v-8M19 21v-8"/><path d="M3 21h18"/></svg>'],[/保費/,'<svg viewBox="0 0 24 24" width="31" height="31" fill="none" stroke="#e8cf8f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>'],[/歡迎|戰報台/,'<svg viewBox="0 0 24 24" width="31" height="31" fill="none" stroke="#e8cf8f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a1 1 0 0 0-1 1c0 2 1.5 3.5 4 3.5M17 6h3a1 1 0 0 1 1 1c0 2-1.5 3.5-4 3.5"/><path d="M12 14v3M8 21h8M12 17v4"/></svg>'],[/招募/,'<svg viewBox="0 0 24 24" width="31" height="31" fill="none" stroke="#e8cf8f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5 6-5s6 1.7 6 5"/><path d="M16 5a3.5 3.5 0 0 1 0 6.6M18.5 15.3c1.7.7 2.5 2.2 2.5 4.7"/></svg>'],[/話術/,'<svg viewBox="0 0 24 24" width="31" height="31" fill="none" stroke="#e8cf8f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.4 8.4c-1.3 0-2.6-.3-3.7-.9L3 21l2-5.9a8.4 8.4 0 1 1 16-3.6z"/></svg>'],[/公司優惠/,'<svg viewBox="0 0 24 24" width="31" height="31" fill="none" stroke="#e8cf8f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4"/><path d="M5 12v9h14v-9M12 8v13"/><path d="M12 8c-2.5 0-4-1.2-4-2.8C8 3.6 9.2 3 10 3.4 11.4 4 12 8 12 8zM12 8c2.5 0 4-1.2 4-2.8 0-1.6-1.2-2.2-2-1.8C12.6 4 12 8 12 8z"/></svg>'],[/問題集/,'<svg viewBox="0 0 24 24" width="31" height="31" fill="none" stroke="#e8cf8f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5A2.5 2.5 0 1 1 12 12.5V14"/><path d="M12 17.5h.01"/></svg>'],[/產品/,'<svg viewBox="0 0 24 24" width="31" height="31" fill="none" stroke="#e8cf8f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5v8l-9 5-9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>']];
+  const iconOf = a => (ICONS.find(([re])=>re.test(a.title))||[])[1] || (a.link?'<svg viewBox="0 0 24 24" width="31" height="31" fill="none" stroke="#e8cf8f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></svg>':'<svg viewBox="0 0 24 24" width="31" height="31" fill="none" stroke="#e8cf8f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5"/></svg>');
   const SHORTS = [[/計算機/,'財務計算機'],[/歡迎/,'歡迎使用'],[/MOVE/,'MOVE改制'],[/約客/,'約客格式'],[/保費提醒/,'保費提醒'],[/央積金/,'央積金'],[/開會/,'開會提醒'],[/匯率/,'當日匯率'],[/問題集/,'產品問題集'],[/公司優惠/,'公司優惠']];
   const shortOf = a => (SHORTS.find(([re])=>re.test(a.title))||[])[1] || a.title.replace(/（.*?）/g,'').replace(/，.*$/,'').slice(0,6);
-  $('artList').innerHTML = '<div class="icon-grid"><button class="app-icon" onclick="openAI()"><span class="tile">🤖</span><span class="lbl">問 AA</span></button>' + list.map(a=>{
+  $('artList').innerHTML = '<div class="icon-grid"><button class="app-icon" onclick="openAI()"><span class="tile"><svg viewBox="0 0 24 24" width="31" height="31" fill="none" stroke="#e8cf8f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4l1.6 4.4L17 10l-4.4 1.6L11 16l-1.6-4.4L5 10l4.4-1.6z"/><path d="M18.5 15l.8 2.2L21.5 18l-2.2.8-.8 2.2-.8-2.2L15.5 18l2.2-.8z"/></svg></span><span class="lbl">問 AA</span></button>' + list.map(a=>{
     const inner = `<span class="tile">${iconOf(a)}</span><span class="lbl">${esc(shortOf(a))}</span>`;
     return a.link ? `<a class="app-icon" href="${a.link}" target="_blank" rel="noopener">${inner}</a>`
                   : `<button class="app-icon" onclick="openArt('${a.id}')">${inner}</button>`;
@@ -1256,7 +1257,7 @@ init();
     f.style.animationDuration = (9+Math.random()*7)+'s';
     f.style.animationDelay = (-Math.random()*12)+'s';
     box.appendChild(f); }
-  for(let i=0;i<18;i++){ const st=document.createElement('div'); st.className='star';
+  for(let i=0;i<8;i++){ const st=document.createElement('div'); st.className='star';
     st.textContent='✦'; st.style.left=Math.random()*100+'vw'; st.style.top=(Math.random()*70)+'dvh';
     st.style.fontSize=(7+Math.random()*7)+'px'; st.style.animationDelay=(-Math.random()*2)+'s';
     box.appendChild(st); } })();
