@@ -485,6 +485,20 @@ canvas#confetti{position:fixed; inset:0; pointer-events:none; z-index:90}
   <button class="btn ghost" data-close>取消</button>
 </div></div>
 
+<div class="modal-bg" id="noticeModal"><div class="modal"><button type="button" class="x-close" data-close aria-label="關閉">✕</button>
+<h3 class="serif">📢 重要提示</h3>
+<div style="line-height:1.9;font-size:15px">
+<b>宏利澳門客戶服務中心及繳費處<br>2026 年 12 月特別服務時間</b><br><br>
+12/21（一）休息<br>
+12/22（二，冬至）11:00–15:00 特別開放支援 IFP 新生意<br>
+12/23（三）09:00–17:00 全線服務<br>
+12/24（四，聖誕前日）09:30–12:30 特別開放支援 IFP 新生意<br>
+12/25（五，聖誕）休息<br>
+12/31（四，除夕）09:00–13:00 全線服務；13:00–14:00 午膳；14:00–17:00 特別開放支援 IFP 新生意<br><br>
+<span style="color:var(--muted)">上述日子當日 15:00 前投放文件收集箱嘅 IFP 文件仍會收集及處理。趕單嘅同事留意時間！</span>
+</div>
+<button class="btn" data-close>知道</button>
+</div></div>
 <div class="modal-bg" id="storyModal"><div class="modal"><button type="button" class="x-close" data-close aria-label="關閉">✕</button>
   <h3 class="serif">🎙️ 分享成交故事</h3>
   <div class="hint">講 1–2 分鐘：個客係咩人、點約到、邊句打動佢、點處理拒絕。<b>唔好講客戶全名、保單號碼、電話。</b>AI 會整理成故事，你睇過先發布入成交合集。</div>
@@ -1434,5 +1448,15 @@ $('storyPublish').onclick=async()=>{
   }catch(e){ alert('發布失敗，請檢查網絡再試'); }
   $('storyPublish').disabled=false;
 };
+</script><script>
+/* 重要提示：到期自動唔再顯示 */
+(function(){
+  const NOTICE_EXPIRY = new Date('2026-12-31T23:59:59+08:00').getTime();
+  if(Date.now() > NOTICE_EXPIRY) return;
+  const today = new Date().toDateString();
+  if(localStorage.getItem('tb_notice_seen') === today) return;
+  setTimeout(()=>{ const m=$('noticeModal'); if(m){ m.classList.add('show');
+    m.addEventListener('click',()=>localStorage.setItem('tb_notice_seen',today),{once:true}); } }, 900);
+})();
 </script></body>
 </html>
