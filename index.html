@@ -1226,6 +1226,17 @@ window.openArt = id => {
             <div id="fxMop" style="font-size:22px;font-weight:900;color:var(--gold2)">—</div>
           </div>
         </div>
+        <div style="border-top:1px solid rgba(245,214,123,.3);margin:18px 0 0;padding-top:16px">
+          <div style="font-size:13px;color:#d9cfb0;font-weight:700">打港紙保額，即刻知要入幾多美金</div>
+          <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin:14px 0">
+            <span style="font-size:20px;font-weight:900;color:var(--gold2)">HKD</span>
+            <input id="fxHkdIn" type="number" inputmode="decimal" placeholder="0" style="width:170px;font-size:26px;font-weight:900;text-align:center;padding:10px;border-radius:14px;border:1px solid rgba(245,214,123,.5);background:rgba(20,16,4,.7);color:#fff">
+          </div>
+          <div style="background:rgba(212,175,55,.12);border:1px solid rgba(245,214,123,.4);border-radius:14px;padding:12px 6px">
+            <div style="font-size:12px;color:#d9cfb0;font-weight:700">要入美金保額 USD</div>
+            <div id="fxUsdOut" style="font-size:26px;font-weight:900;color:var(--gold2)">—</div>
+          </div>
+        </div>
         <div style="font-size:12px;color:#b8ab84;margin-top:12px">今日匯率 USD/HKD ${rh} · USD/MOP ${rm}（宏利官網，每日更新）</div>
       </div>`;
     const inp = $('fxUsd');
@@ -1233,6 +1244,11 @@ window.openArt = id => {
       const v = parseFloat(inp.value);
       $('fxHkd').textContent = isNaN(v) ? '—' : (v*rh).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
       $('fxMop').textContent = isNaN(v) ? '—' : (v*rm).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+    });
+    const inp2 = $('fxHkdIn');
+    inp2.addEventListener('input', ()=>{
+      const v = parseFloat(inp2.value);
+      $('fxUsdOut').textContent = isNaN(v) ? '—' : (v/rh).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
     });
     setTimeout(()=>inp.focus(), 350);
   }
