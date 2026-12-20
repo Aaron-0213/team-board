@@ -450,6 +450,7 @@ canvas#confetti{position:fixed; inset:0; pointer-events:none; z-index:90}
       <div class="hint" style="text-align:center">長按圖片儲存，發去朋友圈分享榮耀</div></div>
     <div class="glory-btns">
       <button class="btn" id="gloryPoster" style="margin-top:0">🎨 生成喜報海報</button>
+      <button class="btn ghost" id="gloryStory" style="margin-top:10px">🎙️ 分享成交故事（語音）</button>
       <button class="btn ghost" id="gloryClose" style="margin-top:0">返喜報牆</button>
     </div>
   </div>
@@ -481,6 +482,17 @@ canvas#confetti{position:fixed; inset:0; pointer-events:none; z-index:90}
   <input type="text" id="winNote" maxlength="80" placeholder="例：新客一家三口，傾咗兩次搞掂">
   <div class="hint">唔好寫客戶全名同保單號碼。</div>
   <button class="btn" id="winSubmit">上牆！</button>
+  <button class="btn ghost" data-close>取消</button>
+</div></div>
+
+<div class="modal-bg" id="storyModal"><div class="modal"><button type="button" class="x-close" data-close aria-label="關閉">✕</button>
+  <h3 class="serif">🎙️ 分享成交故事</h3>
+  <div class="hint">講 1–2 分鐘：個客係咩人、點約到、邊句打動佢、點處理拒絕。<b>唔好講客戶全名、保單號碼、電話。</b>AI 會整理成故事，你睇過先發布入成交合集。</div>
+  <button class="btn" id="storyRec">🔴 開始錄音</button>
+  <div id="storyStatus" style="text-align:center;color:var(--muted);font-size:13px;margin:10px 0"></div>
+  <label class="f">AI 整理好嘅故事（可改）</label>
+  <textarea id="storyText" rows="9" placeholder="錄完音，AI 整理好會出喺呢度…" style="width:100%"></textarea>
+  <button class="btn" id="storyPublish">發布入成交合集</button>
   <button class="btn ghost" data-close>取消</button>
 </div></div>
 
@@ -568,7 +580,7 @@ const firebaseConfig = {
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
 const TYPES = ['央積金轉移','危疾','醫療','儲蓄','投資相連','人壽','招募新人','其他'];
-const CATS = ['產品更新','話術','約客','招募','行政','其他'];
+const CATS = ['成交合集','產品更新','話術','約客','招募','行政','其他'];
 const RIDERS = ['宏利晉逸醫療附加保障','活亮人生醫療附加保障','晉領醫療附加保障','守護一生醫療附加保障','癌症治療附加保障','守護安心癌症附加保障','摯無憂危疾附加保障','保寶安心兒童附加保障','現金扶危附加保障','住院現金保障','「萬無一失」個人意外附加保障2','意外死亡附加保障','傷殘豁免保費附加保障','保費支付人利益附加保障','精選定期壽險附加保障'];
 const PRODUCTS = {
   '央積金轉移':['宏利央積金個人計劃'],
@@ -1378,5 +1390,49 @@ init();
     st.style.fontSize=(7+Math.random()*7)+'px'; st.style.animationDelay=(-Math.random()*2)+'s';
     box.appendChild(st); } })();
 </script>
-</body>
+<script>
+/* 成交故事：語音分享 -> AI 整理 -> 成交合集 */
+let storyRecorder=null, storyChunks=[], storyTimer=null;
+$('gloryStory').onclick=()=>{ $('glory').classList.remove('show'); $('storyText').value=''; $('storyStatus').textContent=''; $('storyModal').classList.add('show'); };
+$('storyRec').onclick=async()=>{
+  if(storyRecorder && storyRecorder.state==='recording'){ storyRecorder.stop(); return; }
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    storyChunks=[]; storyRecorder=new MediaRecorder(stream);
+    storyRecorder.ondataavailable=e=>storyChunks.push(e.data);
+    storyRecorder.onstop=async()=>{
+      stream.getTracks().forEach(t=>t.stop()); clearInterval(storyTimer);
+      $('storyRec').textContent='🔴 開始錄音'; $('storyStatus').textContent='AI 聽緊同整理緊…';
+      const blob=new Blob(storyChunks,{type:storyRecorder.mimeType||'audio/webm'});
+      const b64=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result.split(',')[1]);fr.readAsDataURL(blob);});
+      try{
+        const appMod=await import('https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js');
+        const aiMod=await import('https://www.gstatic.com/firebasejs/12.4.0/firebase-ai.js');
+        const app=appMod.initializeApp(firebaseConfig,'teamstory');
+        const ai=aiMod.getAI(app,{backend:new aiMod.GoogleAIBackend()});
+        const model=aiMod.getGenerativeModel(ai,{model:'gemini-3.5-flash-lite',generationConfig:{maxOutputTokens:1200}});
+        const who=lastWin?lastWin.memberName:'同事', prod=lastWin?(lastWin.type+' '+(lastWin.product||'')):'';
+        const prompt='以下係保險同事 '+who+' 講嘅成交過程（產品：'+prod+'）。請整理成一篇俾團隊同事睇嘅成交故事，繁體中文廣東話口吻，格式：第一行標題，第二行起分四段【背景】【點約到】【關鍵一擊】【可複製做法】。遮走任何客戶全名、保單號碼、電話，改用「個客」。唔好加冇講過嘅嘢，唔好承諾回報。';
+        const res=await model.generateContent([prompt,{inlineData:{mimeType:blob.type.split(';')[0],data:b64}}]);
+        $('storyText').value=res.response.text().trim();
+        $('storyStatus').textContent='整理好，睇一次改兩句就發布得。';
+      }catch(e){ $('storyStatus').textContent='AI 整理唔到，可以打字寫低再發布。'; }
+    };
+    storyRecorder.start(); let sec=0;
+    $('storyRec').textContent='⏹ 停（錄緊 0 秒）';
+    storyTimer=setInterval(()=>{sec++;$('storyRec').textContent='⏹ 停（錄緊 '+sec+' 秒）';if(sec>=180)storyRecorder.stop();},1000);
+  }catch(e){ $('storyStatus').textContent='開唔到咪高峰，請俾瀏覽器用咪高峰權限，或者打字寫低。'; }
+};
+$('storyPublish').onclick=async()=>{
+  const body=$('storyText').value.trim(); if(!body){alert('未有故事內容');return;}
+  const lines=body.split('\n').filter(Boolean);
+  const title='🏆 '+(lastWin?lastWin.memberName+' · ':'')+(lines[0]||'成交故事').replace(/^#+\s*/,'').slice(0,40);
+  $('storyPublish').disabled=true;
+  try{
+    await teamRef.collection('articles').add({title,category:'成交合集',body,pinned:false,updatedAt:Date.now()});
+    $('storyModal').classList.remove('show'); alert('發布咗入成交合集，全隊睇到！');
+  }catch(e){ alert('發布失敗，請檢查網絡再試'); }
+  $('storyPublish').disabled=false;
+};
+</script></body>
 </html>
