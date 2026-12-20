@@ -399,6 +399,8 @@ canvas#confetti{position:fixed; inset:0; pointer-events:none; z-index:90}
   <div class="wrap">
     <section id="view-wall">
       <div id="stage"></div>
+      <button class="btn" id="top3PosterBtn" style="margin-top:12px">🎨 生成我嘅海報</button>
+      <div id="top3PosterWrap" style="display:none; margin-top:14px"><img id="top3PosterImg" alt="冠亞季海報" style="width:100%; border-radius:14px; border:1px solid var(--line)"><div class="hint" style="text-align:center">長按圖片儲存，發去朋友圈分享榮耀</div></div>
       <h2 class="sec serif">成交喜報 <span class="sub">每一張單，都值得全隊見證</span></h2>
       <div id="wallList"><div class="loading">載入緊…</div></div>
     </section>
@@ -1060,6 +1062,62 @@ function drawPoster(figImg){
   confetti();
 }
 
+
+/* 本人海報：主畫面生成，只出本人，唔出 PC */
+$('top3PosterBtn').onclick = async () => {
+  let mid = localStorage.getItem('tb_me_'+teamId);
+  let me = (team.members||[]).find(m=>m.id===mid);
+  if(!me){
+    const names=(team.members||[]).map((m,i)=>(i+1)+'. '+m.name).join('\n');
+    const pick=prompt('你係邊個？入編號：\n'+names);
+    const idx=parseInt(pick,10)-1;
+    me=(team.members||[])[idx];
+    if(!me) return;
+    mid=me.id; localStorage.setItem('tb_me_'+teamId,mid);
+  }
+  const now=new Date();
+  const periodStart=p=>{const y=now.getFullYear(),m=now.getMonth(),d=now.getDate();
+    if(p==='week'){const dow=(now.getDay()+6)%7;return new Date(y,m,d-dow).getTime();}
+    if(p==='month')return new Date(y,m,1).getTime();
+    if(p==='quarter')return new Date(y,Math.floor(m/3)*3,1).getTime();
+    if(p==='year')return new Date(y,0,1).getTime();
+    return new Date(y,m,d).getTime();};
+  const LABELS={day:'今日',week:'本週',month:'本月',quarter:'本季',year:'本年'};
+  const ws=wins.filter(w=>(w.createdAt||0)>=periodStart(stagePeriod));
+  const by={}; ws.forEach(w=>{if(!by[w.memberId])by[w.memberId]={memberId:w.memberId,n:0,pc:0,latest:w};by[w.memberId].n++;by[w.memberId].pc+=(w.pc||0);});
+  const ranked=Object.values(by).sort((a,b)=>b.n-a.n||b.pc-a.pc);
+  const rank=ranked.findIndex(r=>r.memberId===mid)+1;
+  const rankText=rank===1?'👑 冠軍':rank===2?'🥈 亞軍':rank===3?'🥉 季軍':'';
+  const im=await new Promise(r=>{const src=figs[mid];if(!src)return r(null);const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src;});
+  const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;
+  const x=c.getContext('2d');
+  const bg=x.createRadialGradient(W/2,380,60,W/2,520,900);
+  bg.addColorStop(0,'#2a2410');bg.addColorStop(.45,'#141726');bg.addColorStop(1,'#0a0c13');
+  x.fillStyle=bg;x.fillRect(0,0,W,H);
+  for(let i=0;i<160;i++){x.fillStyle=`rgba(245,214,123,${.15+Math.random()*.6})`;x.beginPath();x.arc(Math.random()*W,Math.random()*H,Math.random()*2.4+.6,0,7);x.fill();}
+  x.strokeStyle='#d4af37';x.lineWidth=3;x.strokeRect(36,36,W-72,H-72);
+  x.strokeStyle='rgba(212,175,55,.45)';x.lineWidth=1.5;x.strokeRect(54,54,W-108,H-108);
+  const gold=x.createLinearGradient(0,180,0,900);gold.addColorStop(0,'#fff3c4');gold.addColorStop(.5,'#f5d67b');gold.addColorStop(1,'#b8912f');
+  x.textAlign='center';
+  x.fillStyle='#f5d67b';x.font='700 34px "Noto Sans TC", sans-serif';
+  x.fillText((team.name||'團隊')+' · 團隊戰報台',W/2,130);
+  x.fillStyle=gold;x.font='900 72px "Noto Serif TC", serif';
+  x.fillText(LABELS[stagePeriod]+'榮耀',W/2,226);
+  if(im){const fh=600,fw=fh*im.width/im.height;x.drawImage(im,W/2-fw/2,880-fh,fw,fh);}
+  else{x.font='220px serif';x.fillText('🏆',W/2,620);}
+  if(rankText){x.fillStyle=gold;x.font='900 58px "Noto Serif TC", serif';x.fillText(rankText,W/2,960);}
+  x.fillStyle='#ffffff';let ns=96;x.font=`900 ${ns}px "Noto Sans TC", sans-serif`;
+  while(x.measureText(me.name).width>W-220&&ns>44){ns-=6;x.font=`900 ${ns}px "Noto Sans TC", sans-serif`;}
+  x.fillText(me.name,W/2,1060);
+  x.fillStyle='#9a937e';x.font='700 34px "Noto Sans TC", sans-serif';
+  x.fillText(`${now.getFullYear()} 年 ${now.getMonth()+1} 月 ${now.getDate()} 日`,W/2,1150);
+  x.fillStyle=gold;x.font='900 40px "Noto Serif TC", serif';
+  x.fillText('— 榮 耀 時 刻 —',W/2,1246);
+  $('top3PosterImg').src=c.toDataURL('image/png');
+  $('top3PosterWrap').style.display='block';
+  $('top3PosterWrap').scrollIntoView({behavior:'smooth'});
+  confetti();
+};
 function renderCats(){
   $('artCats').innerHTML = ['全部',...CATS].map(c=>`<button class="cat ${c===curCat?'on':''}" data-c="${c}">${c}</button>`).join('');
 }
