@@ -548,7 +548,7 @@ canvas#confetti{position:fixed; inset:0; pointer-events:none; z-index:90}
 
 <div class="modal-bg" id="posterPickModal"><div class="modal"><button type="button" class="x-close" data-close aria-label="關閉">✕</button>
   <h3 class="serif">你係邊個？</h3>
-  <div class="hint">揀返自己，之後會記住，下次撳掣直接出你張海報。</div>
+  <div class="hint">只有上咗輪盤（呢個期間有單）嘅同事先生成到海報。揀返自己，之後會記住。</div>
   <div id="posterPickList" style="margin-top:6px"></div>
   <button class="btn ghost" data-close>取消</button>
 </div></div>
@@ -923,7 +923,9 @@ function fillMemberSelect(){
   if(!team) return;
   const sel = $('winMember'); const last = localStorage.getItem('tb_me_'+teamId);
   const groups = [];
-  (team.members||[]).forEach(m=>{ const g = m.sub || '其他'; let grp = groups.find(x=>x.name===g); if(!grp){ grp = {name:g, members:[]}; groups.push(grp); } grp.members.push(m); });
+  const onStage = stageRankedIds();
+  if(!onStage.length){ alert('呢個期間未有人上輪盤，簽咗單上咗榜先有海報生成。'); return; }
+  (team.members||[]).filter(m=>onStage.includes(m.id)).forEach(m=>{ const g = m.sub || '其他'; let grp = groups.find(x=>x.name===g); if(!grp){ grp = {name:g, members:[]}; groups.push(grp); } grp.members.push(m); });
   sel.innerHTML = groups.map(g=>`<optgroup label="${esc(g.name)}">${g.members.map(m=>`<option value="${m.id}" ${m.id===last?'selected':''}>${esc(m.name)}</option>`).join('')}</optgroup>`).join('');
 }
 $('winTypes').innerHTML = TYPES.map(t=>`<button type="button" class="type ${t===winType?'on':''}" data-t="${t}">${t}</button>`).join('');
@@ -1103,9 +1105,22 @@ function drawPoster(figImg){
 
 
 /* 本人海報：主畫面生成，只出本人，唔出 PC */
+
+function stageRankedIds(){
+  const now=new Date(), y=now.getFullYear(), m=now.getMonth(), d=now.getDate();
+  let start;
+  if(stagePeriod==='week'){const dow=(now.getDay()+6)%7;start=new Date(y,m,d-dow).getTime();}
+  else if(stagePeriod==='month')start=new Date(y,m,1).getTime();
+  else if(stagePeriod==='quarter')start=new Date(y,Math.floor(m/3)*3,1).getTime();
+  else if(stagePeriod==='year')start=new Date(y,0,1).getTime();
+  else start=new Date(y,m,d).getTime();
+  return [...new Set(wins.filter(w=>(w.createdAt||0)>=start).map(w=>w.memberId))];
+}
 function openPosterPicker(){
   const groups = [];
-  (team.members||[]).forEach(m=>{ const g = m.sub || '其他'; let grp = groups.find(x=>x.name===g); if(!grp){ grp = {name:g, members:[]}; groups.push(grp); } grp.members.push(m); });
+  const onStage = stageRankedIds();
+  if(!onStage.length){ alert('呢個期間未有人上輪盤，簽咗單上咗榜先有海報生成。'); return; }
+  (team.members||[]).filter(m=>onStage.includes(m.id)).forEach(m=>{ const g = m.sub || '其他'; let grp = groups.find(x=>x.name===g); if(!grp){ grp = {name:g, members:[]}; groups.push(grp); } grp.members.push(m); });
   $('posterPickList').innerHTML = groups.map(g =>
     `<div class="pick-group">${esc(g.name)}</div><div class="pick-grid">${g.members.map(m=>`<button type="button" data-pick="${m.id}">${esc(m.name)}</button>`).join('')}</div>`).join('');
   $('posterPickList').querySelectorAll('[data-pick]').forEach(b => b.onclick = () => {
@@ -1119,7 +1134,9 @@ function openPosterPicker(){
 $('top3PosterBtn').onclick = () => {
   const mid = localStorage.getItem('tb_me_'+teamId);
   const me = (team.members||[]).find(m=>m.id===mid);
-  if(me) genMyPoster(me, mid); else openPosterPicker();
+  if(me && stageRankedIds().includes(mid)) genMyPoster(me, mid);
+  else if(me){ alert('你呢個期間未上輪盤，簽咗單上咗榜先生成到海報。'); openPosterPicker(); }
+  else openPosterPicker();
 };
 async function genMyPoster(me, mid){
   const now=new Date();
