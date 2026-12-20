@@ -485,6 +485,7 @@ canvas#confetti{position:fixed; inset:0; pointer-events:none; z-index:90}
   <button class="btn ghost" data-close>取消</button>
 </div></div>
 
+<button id="noticeBtn" aria-label="重要提示" style="display:none;position:fixed;left:14px;top:50%;transform:translateY(-50%);z-index:60;width:48px;height:48px;border-radius:50%;border:2px solid #e8cf8f;background:rgba(20,17,13,.92);color:#e8cf8f;font-size:19px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.45);cursor:pointer">重</button>
 <div class="modal-bg" id="noticeModal"><div class="modal"><button type="button" class="x-close" data-close aria-label="關閉">✕</button>
 <h3 class="serif">📢 重要提示</h3>
 <div style="line-height:1.9;font-size:15px">
@@ -1454,9 +1455,11 @@ $('storyPublish').onclick=async()=>{
   const NOTICE_EXPIRY = new Date('2026-12-31T23:59:59+08:00').getTime();
   if(Date.now() > NOTICE_EXPIRY) return;
   const today = new Date().toDateString();
-  if(localStorage.getItem('tb_notice_seen') === today) return;
-  setTimeout(()=>{ const m=$('noticeModal'); if(m){ m.classList.add('show');
-    m.addEventListener('click',()=>localStorage.setItem('tb_notice_seen',today),{once:true}); } }, 900);
+  const btn=$('noticeBtn'), m=$('noticeModal');
+  if(btn) btn.onclick=()=>{ if(m) m.classList.add('show'); };
+  if(localStorage.getItem('tb_notice_seen') === today){ if(btn) btn.style.display='block'; return; }
+  setTimeout(()=>{ if(m){ m.classList.add('show');
+    m.addEventListener('click',()=>{ localStorage.setItem('tb_notice_seen',today); if(btn) btn.style.display='block'; },{once:true}); } }, 900);
 })();
 </script></body>
 </html>
