@@ -924,7 +924,7 @@ function fillMemberSelect(){
   const sel = $('winMember'); const last = localStorage.getItem('tb_me_'+teamId);
   const groups = [];
   const onStage = stageRankedIds();
-  if(!onStage.length){ alert('呢個期間未有人上輪盤，簽咗單上咗榜先有海報生成。'); return; }
+  if(!onStage.length){ return; }
   (team.members||[]).filter(m=>onStage.includes(m.id)).forEach(m=>{ const g = m.sub || '其他'; let grp = groups.find(x=>x.name===g); if(!grp){ grp = {name:g, members:[]}; groups.push(grp); } grp.members.push(m); });
   sel.innerHTML = groups.map(g=>`<optgroup label="${esc(g.name)}">${g.members.map(m=>`<option value="${m.id}" ${m.id===last?'selected':''}>${esc(m.name)}</option>`).join('')}</optgroup>`).join('');
 }
@@ -1119,7 +1119,7 @@ function stageRankedIds(){
 function openPosterPicker(){
   const groups = [];
   const onStage = stageRankedIds();
-  if(!onStage.length){ alert('呢個期間未有人上輪盤，簽咗單上咗榜先有海報生成。'); return; }
+  if(!onStage.length){ return; }
   (team.members||[]).filter(m=>onStage.includes(m.id)).forEach(m=>{ const g = m.sub || '其他'; let grp = groups.find(x=>x.name===g); if(!grp){ grp = {name:g, members:[]}; groups.push(grp); } grp.members.push(m); });
   $('posterPickList').innerHTML = groups.map(g =>
     `<div class="pick-group">${esc(g.name)}</div><div class="pick-grid">${g.members.map(m=>`<button type="button" data-pick="${m.id}">${esc(m.name)}</button>`).join('')}</div>`).join('');
@@ -1135,7 +1135,7 @@ $('top3PosterBtn').onclick = () => {
   const mid = localStorage.getItem('tb_me_'+teamId);
   const me = (team.members||[]).find(m=>m.id===mid);
   if(me && stageRankedIds().includes(mid)) genMyPoster(me, mid);
-  else if(me){ alert('你呢個期間未上輪盤，簽咗單上咗榜先生成到海報。'); openPosterPicker(); }
+  else if(me){ openPosterPicker(); }
   else openPosterPicker();
 };
 async function genMyPoster(me, mid){
