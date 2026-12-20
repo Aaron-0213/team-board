@@ -1253,7 +1253,7 @@ async function aiAsk(){
   $('aiInput').value=''; aiBubble(q,true);
   const wait=aiBubble('諗緊…',false); $('aiSend').disabled=true;
   const lib=articles.map(a=>'【'+a.title+'】\n'+(a.body||'')).join('\n\n---\n\n');
-  const sys='你係澳門保險團隊「'+(team?team.name:'')+'」網站入面嘅 AI 助手。你只可以根據下面網站資源庫嘅資料回答，唔好用你自己嘅知識補充，唔好估數字，唔好承諾回報。答嗰陣要講明出處係邊一篇（例如「出處：產品問題集」）。如果資源庫入面冇相關資料，就直講「網站入面未有呢個資料」，叫同事問領隊 Aaron，唔好自己作。用繁體中文、廣東話口吻、簡單直接。\n\n=== 網站資源庫 ===\n'+lib;
+  const sys='你係澳門保險團隊「'+(team?team.name:'')+'」網站入面嘅 AI 助手。你只可以根據下面網站資源庫嘅資料回答，唔好用你自己嘅知識補充，唔好估數字，唔好承諾回報。答嗰陣要講明出處係邊一篇（例如「出處：產品問題集」）。如果資源庫有相關資料（包括簡稱對照，例如 GS＝宏摯傳承），要綜合相關篇章答，列明邊啲適用、條件同出處；資料唔齊就答已知部分再講明邊樣要建議書／Aaron 核實，唔好一口拒絕。只有完全冇相關資料先直講「網站入面未有呢個資料」，叫同事問領隊 Aaron，唔好自己作數字。用繁體中文、廣東話口吻、簡單直接。\n\n=== 網站資源庫 ===\n'+lib;
   aiHist.push({role:'user',parts:[{text:q}]});
   try{
     aiModel=null; if(!aiModel){
