@@ -400,7 +400,7 @@ canvas#confetti{position:fixed; inset:0; pointer-events:none; z-index:90}
     <section id="view-wall">
       <div id="stage"></div>
       <button class="btn" id="top3PosterBtn" style="margin-top:12px">🎨 生成我嘅海報</button>
-      <div id="top3PosterWrap" style="display:none; margin-top:14px"><img id="top3PosterImg" alt="冠亞季海報" style="width:100%; border-radius:14px; border:1px solid var(--line)"><div class="hint" style="text-align:center">長按圖片儲存，發去朋友圈分享榮耀</div></div>
+      <div id="top3PosterWrap" style="display:none; margin-top:14px"><img id="top3PosterImg" alt="冠亞季海報" style="width:100%; border-radius:14px; border:1px solid var(--line)"><div class="hint" style="text-align:center">長按圖片儲存，發去朋友圈分享榮耀</div><button type="button" class="btn ghost" id="top3Switch" style="margin-top:8px; padding:10px; font-size:14px">唔係你？換人生成</button></div>
       <h2 class="sec serif">成交喜報 <span class="sub">每一張單，都值得全隊見證</span></h2>
       <div id="wallList"><div class="loading">載入緊…</div></div>
     </section>
@@ -1118,6 +1118,7 @@ $('top3PosterBtn').onclick = async () => {
   $('top3PosterWrap').scrollIntoView({behavior:'smooth'});
   confetti();
 };
+$('top3Switch').onclick = () => { localStorage.removeItem('tb_me_'+teamId); $('top3PosterBtn').click(); };
 function renderCats(){
   $('artCats').innerHTML = ['全部',...CATS].map(c=>`<button class="cat ${c===curCat?'on':''}" data-c="${c}">${c}</button>`).join('');
 }
