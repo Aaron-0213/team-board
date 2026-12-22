@@ -342,6 +342,33 @@ canvas#confetti{position:fixed; inset:0; pointer-events:none; z-index:90}
 .glory-btns{margin-top:30px; display:flex; flex-direction:column; gap:11px}
 #posterWrap{display:none; margin-top:18px}
 #posterWrap img{width:100%; border-radius:14px; border:1px solid var(--line); box-shadow:0 20px 50px rgba(0,0,0,.6)}
+
+/* 冬至暖笠笠主題（只限 2026-12-22，JS 控制） */
+body.solstice{background:
+ radial-gradient(700px 420px at 50% -80px, rgba(255,150,60,.34), transparent 65%),
+ radial-gradient(500px 360px at 8% 30%, rgba(224,52,47,.16), transparent 60%),
+ radial-gradient(500px 360px at 92% 30%, rgba(224,52,47,.16), transparent 60%),
+ linear-gradient(180deg,#241109,#170d08 340px,#120b07); background-attachment:fixed}
+.solstice-bar{display:flex;align-items:center;justify-content:center;gap:10px;margin:2px auto 10px;padding:8px 16px;max-width:92vw;
+ border:1px solid rgba(255,180,90,.45);border-radius:999px;color:#ffe3b3;font-weight:800;letter-spacing:.08em;font-size:14px;
+ background:linear-gradient(90deg,rgba(224,52,47,.22),rgba(255,150,60,.22),rgba(224,52,47,.22));
+ box-shadow:0 0 24px rgba(255,140,50,.28), inset 0 0 18px rgba(255,170,80,.14)}
+.solstice-bar .tangyuan{position:relative;width:30px;height:16px;border-radius:0 0 30px 30px;background:linear-gradient(180deg,#fff6e6,#f3d9ae);
+ box-shadow:0 3px 8px rgba(0,0,0,.35)}
+.solstice-bar .tangyuan:before{content:"";position:absolute;left:3px;top:-7px;width:10px;height:10px;border-radius:50%;background:#fffaf0;box-shadow:13px 1px 0 #ffe9c9}
+.solstice-bar .tangyuan:after{content:"";position:absolute;left:8px;top:-16px;width:3px;height:9px;border-radius:3px;background:rgba(255,240,220,.0);
+ box-shadow:0 0 6px 2px rgba(255,235,210,.55);animation:steam 2.2s ease-in-out infinite}
+@keyframes steam{0%{transform:translateY(3px) scaleY(.7);opacity:.25}50%{opacity:.9}100%{transform:translateY(-4px) scaleY(1.15);opacity:.15}}
+.lantern{position:fixed;top:54px;z-index:5;width:34px;height:42px;border-radius:50%/46%;pointer-events:none;
+ background:radial-gradient(circle at 50% 42%,#ffd98a,#ff8a3d 58%,#d63a2a 100%);
+ box-shadow:0 0 26px 8px rgba(255,140,50,.45);animation:sway 4.5s ease-in-out infinite alternate}
+.lantern:before{content:"";position:absolute;left:50%;top:-16px;width:2px;height:16px;background:rgba(255,210,140,.7)}
+.lantern:after{content:"";position:absolute;left:50%;bottom:-14px;width:2px;height:14px;background:#e8b34b;box-shadow:0 4px 0 #e8b34b}
+.lantern.left{left:10px}.lantern.right{right:10px;animation-delay:-2s}
+@keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.warm-dot{position:fixed;bottom:-12px;z-index:4;border-radius:50%;pointer-events:none;
+ background:radial-gradient(circle,#ffe9bb,#ffb35c 70%,transparent);opacity:.75;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-105dvh) translateX(18px);opacity:0}}
 </style>
 </head>
 <body>
@@ -398,7 +425,6 @@ canvas#confetti{position:fixed; inset:0; pointer-events:none; z-index:90}
     </svg>
     <div class="team" id="teamName">團隊</div>
     <h1 class="serif gold-text">戰報台</h1>
-    <div class="handover-badge"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#2fbf8f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2 4 2 8 0 11-2-3-2-7 0-11z"/><path d="M4 8c3 1 5.5 3 6.5 6C7.5 14 5 12 4 8z"/><path d="M20 8c-3 1-5.5 3-6.5 6 3 0 5.5-2 6.5-6z"/><path d="M3 16.5c3 2.5 15 2.5 18 0"/></svg><span>慶祝澳門回歸 27 周年 · 12.20</span></div>
     <div class="sprint-chip" id="sprintChip"></div>
   </header>
   <div class="wrap">
@@ -768,7 +794,7 @@ function renderStage(){
     <div class="stage-led">
       <div class="led-team">${esc(team.name||'團隊')}</div>
       <div class="led-title serif gold-text">${pLabel}榮耀</div>
-      <div class="led-sub">澳門回歸 27 周年 · ${top.length ? pLabel+'冠亞季 · 共 '+todayWins.length+' 張單'+(top.length>1?' · 撥一撥轉盤':'') : '邊個做'+pLabel+'第一個？'}</div>
+      <div class="led-sub">${top.length ? pLabel+'冠亞季 · 共 '+todayWins.length+' 張單'+(top.length>1?' · 撥一撥轉盤':'') : '邊個做'+pLabel+'第一個？'}</div>
       <div class="period-tabs">${PERIODS.map(p=>`<button class="${stagePeriod===p[0]?'on':''}" onclick="stagePeriod='${p[0]}';renderStage()">${p[1]}</button>`).join('')}</div>
     </div>
     <div class="stage-backdrop"></div><div class="stage-rays"></div><div class="stage-cone"></div><div class="stage-pool"></div>${sparks}
@@ -1508,5 +1534,27 @@ $('storyPublish').onclick=async()=>{
   setTimeout(()=>{ if(m){ m.classList.add('show');
     m.addEventListener('click',()=>{ localStorage.setItem('tb_notice_seen',today); if(btn) btn.style.display='block'; },{once:true}); } }, 900);
 })();
-</script></body>
+</script>
+<script>
+/* 冬至主題：2026-12-22 當日自動顯示，過咗自動消失（?solstice=1 可預覽） */
+(function(){
+  var now=new Date();
+  var isDay = now.getFullYear()===2026 && now.getMonth()===11 && now.getDate()===22;
+  if(!isDay && !/[?&]solstice=1/.test(location.search)) return;
+  document.body.classList.add('solstice');
+  var bar=document.createElement('div'); bar.className='solstice-bar';
+  bar.innerHTML='<span class="tangyuan"></span><span>冬至快樂 · 食碗湯圓 · 團團圓圓 · 暖笠笠開單</span><span class="tangyuan"></span>';
+  var anchor=document.querySelector('.handover-badge')||document.querySelector('header')||document.body.firstElementChild;
+  if(anchor && anchor.parentNode) anchor.parentNode.insertBefore(bar, anchor.nextSibling); else document.body.prepend(bar);
+  ['left','right'].forEach(function(side){ var l=document.createElement('div'); l.className='lantern '+side; document.body.appendChild(l); });
+  for(var i=0;i<16;i++){ var d=document.createElement('div'); d.className='warm-dot';
+    var sz=3+Math.random()*5; d.style.width=sz+'px'; d.style.height=sz+'px';
+    d.style.left=(Math.random()*100)+'vw';
+    d.style.animationDuration=(7+Math.random()*7)+'s';
+    d.style.animationDelay=(-Math.random()*10)+'s';
+    document.body.appendChild(d); }
+  var snow=document.getElementById('snow'); if(snow) snow.style.display='none';
+})();
+</script>
+</body>
 </html>
