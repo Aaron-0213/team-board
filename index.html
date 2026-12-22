@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache">
-<meta name="app-version" content="123">
+<meta name="app-version" content="124">
 <title>Vision Team · 戰報台</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -380,6 +380,15 @@ body.solstice{background:
 .fig .ped{font-size:17px}
 .period-tabs{position:relative; z-index:8}
 .stage-led{z-index:8}
+
+/* v124 比例再修：橫額唔壓字、冠軍唔遮標題期間掣、頒獎台唔壓底欄 */
+.solstice-bar{position:relative;z-index:9;margin-bottom:18px}
+.stage-led{height:auto;padding:8px 0 4px}
+.stage-figs{height:min(50dvh,480px);min-height:360px}
+.fig{bottom:4px}
+.fig img{height:min(340px,34dvh)}
+.stage-figs.n1 .fig img{height:min(400px,40dvh)}
+
 </style>
 </head>
 <body>
