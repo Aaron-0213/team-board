@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache">
-<meta name="app-version" content="122">
+<meta name="app-version" content="123">
 <title>Vision Team · 戰報台</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -370,6 +370,16 @@ body.solstice{background:
 .warm-dot{position:fixed;bottom:-12px;z-index:4;border-radius:50%;pointer-events:none;
  background:radial-gradient(circle,#ffe9bb,#ffb35c 70%,transparent);opacity:.75;animation:rise linear infinite}
 @keyframes rise{to{transform:translateY(-105dvh) translateX(18px);opacity:0}}
+
+/* v123 人物比例修正：冠軍唔再遮標題/期間掣，頒獎台唔壓底欄 */
+.stage-figs{height:min(57dvh,540px); min-height:400px}
+.fig{bottom:6px}
+.fig img{height:min(400px,41dvh)}
+.stage-figs.n1 .fig img{height:min(470px,47dvh)}
+.fig .ped.p1{height:34px}.fig .ped.p2{height:28px}.fig .ped.p3{height:22px}
+.fig .ped{font-size:17px}
+.period-tabs{position:relative; z-index:8}
+.stage-led{z-index:8}
 </style>
 </head>
 <body>
