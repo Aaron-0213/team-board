@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache">
-<meta name="app-version" content="124">
+<meta name="app-version" content="125">
 <title>Vision Team · 戰報台</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -388,6 +388,25 @@ body.solstice{background:
 .fig{bottom:4px}
 .fig img{height:min(340px,34dvh)}
 .stage-figs.n1 .fig img{height:min(400px,40dvh)}
+
+/* v125 平安夜／聖誕主題（2026-12-24／25，JS 控制） */
+body.xmaseve{background:
+ radial-gradient(720px 430px at 50% -80px, rgba(224,52,47,.30), transparent 65%),
+ radial-gradient(520px 380px at 6% 28%, rgba(24,120,74,.30), transparent 62%),
+ radial-gradient(520px 380px at 94% 28%, rgba(24,120,74,.30), transparent 62%),
+ radial-gradient(600px 420px at 50% 78%, rgba(212,175,55,.14), transparent 65%),
+ linear-gradient(180deg,#101a14,#0d130f 340px,#0a0f0c); background-attachment:fixed}
+.xmaseve-bar{position:relative;z-index:9;display:flex;align-items:center;justify-content:center;gap:8px;
+ margin:6px auto 18px;padding:8px 14px;max-width:94vw;white-space:nowrap;
+ border:1px solid rgba(245,214,123,.55);border-radius:999px;color:#fff3c4;font-weight:900;
+ letter-spacing:.06em;font-size:14px;
+ background:linear-gradient(90deg,rgba(146,24,24,.55),rgba(20,92,58,.55),rgba(146,24,24,.55));
+ box-shadow:0 0 26px rgba(224,52,47,.30), inset 0 0 18px rgba(245,214,123,.16)}
+.xmaseve-bar .bell{display:inline-block;animation:bellswing 2.6s ease-in-out infinite alternate;transform-origin:50% 0}
+@keyframes bellswing{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+.xmas-light{position:fixed;top:64px;z-index:4;width:9px;height:9px;border-radius:50%;pointer-events:none;
+ animation:twinkle 1.8s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.35;filter:brightness(.8)}to{opacity:1;filter:brightness(1.45)}}
 
 </style>
 </head>
@@ -1574,6 +1593,33 @@ $('storyPublish').onclick=async()=>{
     d.style.animationDelay=(-Math.random()*10)+'s';
     document.body.appendChild(d); }
   var snow=document.getElementById('snow'); if(snow) snow.style.display='none';
+})();
+</script>
+
+
+<script>
+/* 平安夜／聖誕主題：2026-12-24 平安夜、12-25 聖誕當日自動顯示，過咗自動消失（?xmaseve=1 可預覽） */
+(function(){
+  var now=new Date();
+  var isEve = now.getFullYear()===2026 && now.getMonth()===11 && now.getDate()===24;
+  var isDay = now.getFullYear()===2026 && now.getMonth()===11 && now.getDate()===25;
+  if(!isEve && !isDay && !/[?&]xmaseve=1/.test(location.search)) return;
+  document.body.classList.add('xmaseve');
+  var bar=document.createElement('div'); bar.className='xmaseve-bar';
+  bar.innerHTML = isDay
+    ? '<span class="bell">🔔</span><span>🎄 聖誕快樂 · 平平安安 · 團團圓圓</span><span class="bell">🔔</span>'
+    : '<span class="bell">🔔</span><span>🎄 平安夜快樂 · 平平安安 · 團團圓圓</span><span class="bell">🔔</span>';
+  var anchor=document.querySelector('.handover-badge')||document.querySelector('header')||document.body.firstElementChild;
+  if(anchor && anchor.parentNode) anchor.parentNode.insertBefore(bar, anchor.nextSibling); else document.body.prepend(bar);
+  var cols=['#ff5a4e','#ffd166','#3ddc84','#fff3c4'];
+  ['left','right'].forEach(function(side,si){
+    for(var i=0;i<7;i++){ var d=document.createElement('div'); d.className='xmas-light';
+      var c=cols[(i+si)%cols.length];
+      d.style.background=c; d.style.boxShadow='0 0 14px 4px '+c;
+      d.style[side]='7px'; d.style.top=(70+i*54)+'px';
+      d.style.animationDelay=(-(i*.31+si*.17))+'s';
+      document.body.appendChild(d); }
+  });
 })();
 </script>
 
