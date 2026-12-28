@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache">
-<meta name="app-version" content="136">
+<meta name="app-version" content="137">
 <title>Vision Team · 戰報台</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -896,7 +896,7 @@ function renderStage(){
   const figsEl = $('stageFigs');
   if(figsEl && top.length){
     // v136 Aaron 定：做返以前轉盤（撥動轉、撳邊個轉去中間），冠亞季仍用 PC 計；兩邊要見到唔好俾中間遮晒
-    const step = 360 / top.length;
+    const step = top.length === 2 ? 120 : 360 / top.length; // v137 兩個人時唔好180度重疊遮晒
     const layout = () => {
       figsEl.querySelectorAll('.fig').forEach(el=>{
         const i = +el.dataset.idx;
