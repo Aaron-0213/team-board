@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache">
-<meta name="app-version" content="132">
+<meta name="app-version" content="133">
 <title>Vision Team · 戰報台</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -690,8 +690,8 @@ body.xmaseve{background:
   <label class="f">隊員手辦（上台用嘅相）</label>
   <div id="figManage"></div>
   <div class="hint">上載手辦圖（黑底全身圖效果最好），隊員當日報喜，佢個手辦就會企上主頁舞台。</div>
-  <label class="f">改團隊密碼（留空唔改）</label>
-  <input type="text" id="setPass">
+  <label class="f" style="display:none">改團隊密碼（留空唔改）</label>
+  <input type="text" id="setPass" style="display:none">
   <label class="f">改管理員密碼（留空唔改）</label>
   <input type="text" id="setAdminPass">
   <button class="btn" id="setSave">儲存設定</button>
@@ -745,8 +745,7 @@ async function init(){
     }
     team = snap.data();
     $('gateTeam').textContent = team.name || '團隊戰報台';
-    if(localStorage.getItem('tb_unlock_'+teamId) === team.passcodeHash){ enterApp(); }
-    else{ $('gate').style.display='flex'; }
+    enterApp(); // v133 Aaron 定：同事免密碼直接入，唔再要團隊登入密碼
   }catch(e){
     $('gate').style.display='flex'; $('gateErr').textContent='連接唔到，請檢查網絡再重新整理';
   }
