@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache">
-<meta name="app-version" content="137">
+<meta name="app-version" content="138">
 <title>Vision Team · 戰報台</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -1702,7 +1702,7 @@ $('setSave').onclick = async () => {
 function switchView(v){
   ['wall','board','library'].forEach(x=> $('view-'+x).style.display = x===v?'block':'none');
   document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on', b.dataset.view===v));
-  $('fabWin').style.visibility = v==='library' ? 'hidden' : 'visible';
+  $('fabWin').style.visibility = 'visible'; // v138 Aaron 定：資源庫都要見到報喜掣
 }
 document.querySelector('nav.tabs').onclick = e => { const b=e.target.closest('button'); if(b) switchView(b.dataset.view); };
 document.querySelectorAll('[data-close]').forEach(b=> b.onclick=()=> b.closest('.modal-bg').classList.remove('show'));
