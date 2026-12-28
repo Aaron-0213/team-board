@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache">
-<meta name="app-version" content="131">
+<meta name="app-version" content="132">
 <title>Vision Team · 戰報台</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -565,7 +565,10 @@ body.xmaseve{background:
     <button type="button" class="type" data-pcm="manual">✍️ 人手打 PC</button>
   </div>
   <div id="pcAuto">
-    <div style="display:flex; gap:8px; margin-top:9px">
+    <div style="display:flex; gap:8px; margin-top:10px; font-size:12px; font-weight:800; color:#d9cfb0">
+      <span id="pcTermLabel" style="flex:1">供款期</span><span style="flex:1">繳付方式（年繳／半年繳／季繳／月繳）</span>
+    </div>
+    <div style="display:flex; gap:8px; margin-top:5px">
       <select id="pcTerm" style="flex:1"></select>
       <select id="pcPayMode" style="flex:1">
         <option value="annual">年繳</option><option value="semi">半年繳</option>
@@ -1182,6 +1185,9 @@ function pcFillTerms(){
   const sel = $('pcTerm');
   if(!entry){ sel.innerHTML = '<option>未有佣金數據</option>'; }
   else sel.innerHTML = entry.terms.map(t=>`<option>${esc(t.label)}</option>`).join('');
+  const singleTerm = entry && entry.terms.length===1;
+  sel.style.display = singleTerm ? 'none' : 'block';
+  $('pcTermLabel').style.display = singleTerm ? 'none' : 'block';
   pcRefresh();
 }
 function pcCollect(){
