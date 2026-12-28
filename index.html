@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache">
-<meta name="app-version" content="127">
+<meta name="app-version" content="128">
 <title>Vision Team · 戰報台</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -135,7 +135,7 @@ nav.tabs button .ic{display:flex; justify-content:center; margin-bottom:3px; let
   display:none; align-items:flex-end; justify-content:center}
 .modal-bg.show{display:flex}
 .modal{background:linear-gradient(180deg,#1e2236,#141726); border-top:1px solid var(--line); width:100%; max-width:480px;
-  max-height:92vh; overflow-y:auto; border-radius:24px 24px 0 0; padding:24px 20px calc(26px + env(safe-area-inset-bottom))}
+  max-height:92dvh; overflow-y:auto; border-radius:24px 24px 0 0; padding:24px 20px calc(26px + env(safe-area-inset-bottom))}
 .modal{position:relative}
 .modal h3{margin:0 44px 14px 0; font-size:20px; font-weight:900}
 .x-close{position:absolute; top:16px; right:16px; width:38px; height:38px; border-radius:50%;
@@ -1543,31 +1543,31 @@ window.openArt = id => {
   if(fxH && fxM){
     const rh = parseFloat(fxH[1]), rm = parseFloat(fxM[1]);
     $('artBody').innerHTML = `
-      <div style="text-align:center;padding:6px 0 2px">
+      <div style="text-align:center;padding:2px 0 0">
         <div style="font-size:13px;color:#d9cfb0;font-weight:700">打美金，即刻出港紙同 MOP</div>
-        <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin:14px 0">
+        <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin:9px 0">
           <span style="font-size:20px;font-weight:900;color:var(--gold2)">USD</span>
-          <input id="fxUsd" type="number" inputmode="decimal" placeholder="0" style="width:150px;font-size:26px;font-weight:900;text-align:center;padding:10px;border-radius:14px;border:1px solid rgba(245,214,123,.5);background:rgba(20,16,4,.7);color:#fff">
+          <input id="fxUsd" type="number" inputmode="decimal" placeholder="0" style="width:min(150px,52vw);font-size:23px;font-weight:900;text-align:center;padding:8px;border-radius:14px;border:1px solid rgba(245,214,123,.5);background:rgba(20,16,4,.7);color:#fff">
         </div>
         <div style="display:flex;gap:10px;justify-content:center">
-          <div style="flex:1;background:rgba(212,175,55,.12);border:1px solid rgba(245,214,123,.4);border-radius:14px;padding:12px 6px">
+          <div style="flex:1;background:rgba(212,175,55,.12);border:1px solid rgba(245,214,123,.4);border-radius:14px;padding:9px 6px">
             <div style="font-size:12px;color:#d9cfb0;font-weight:700">港紙 HKD</div>
             <div id="fxHkd" style="font-size:22px;font-weight:900;color:var(--gold2)">—</div>
           </div>
-          <div style="flex:1;background:rgba(212,175,55,.12);border:1px solid rgba(245,214,123,.4);border-radius:14px;padding:12px 6px">
+          <div style="flex:1;background:rgba(212,175,55,.12);border:1px solid rgba(245,214,123,.4);border-radius:14px;padding:9px 6px">
             <div style="font-size:12px;color:#d9cfb0;font-weight:700">澳門元 MOP</div>
             <div id="fxMop" style="font-size:22px;font-weight:900;color:var(--gold2)">—</div>
           </div>
         </div>
-        <div style="border-top:1px solid rgba(245,214,123,.3);margin:18px 0 0;padding-top:16px">
+        <div style="border-top:1px solid rgba(245,214,123,.3);margin:13px 0 0;padding-top:12px">
           <div style="font-size:13px;color:#d9cfb0;font-weight:700">打港紙保額，即刻知要入幾多美金</div>
-          <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin:14px 0">
+          <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin:9px 0">
             <span style="font-size:20px;font-weight:900;color:var(--gold2)">HKD</span>
-            <input id="fxHkdIn" type="number" inputmode="decimal" placeholder="0" style="width:170px;font-size:26px;font-weight:900;text-align:center;padding:10px;border-radius:14px;border:1px solid rgba(245,214,123,.5);background:rgba(20,16,4,.7);color:#fff">
+            <input id="fxHkdIn" type="number" inputmode="decimal" placeholder="0" style="width:min(170px,56vw);font-size:23px;font-weight:900;text-align:center;padding:8px;border-radius:14px;border:1px solid rgba(245,214,123,.5);background:rgba(20,16,4,.7);color:#fff">
           </div>
-          <div style="background:rgba(212,175,55,.12);border:1px solid rgba(245,214,123,.4);border-radius:14px;padding:12px 6px">
+          <div style="background:rgba(212,175,55,.12);border:1px solid rgba(245,214,123,.4);border-radius:14px;padding:9px 6px">
             <div style="font-size:12px;color:#d9cfb0;font-weight:700">要入美金保額 USD</div>
-            <div id="fxUsdOut" style="font-size:26px;font-weight:900;color:var(--gold2)">—</div>
+            <div id="fxUsdOut" style="font-size:24px;font-weight:900;color:var(--gold2)">—</div>
           </div>
         </div>
         <div style="font-size:12px;color:#b8ab84;margin-top:12px">今日匯率 USD/HKD ${rh} · USD/MOP ${rm}（宏利官網，每日更新）</div>
@@ -1583,7 +1583,6 @@ window.openArt = id => {
       const v = parseFloat(inp2.value);
       $('fxUsdOut').textContent = isNaN(v) ? '—' : (v/rh).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
     });
-    setTimeout(()=>inp.focus(), 350);
   }
   $('artAdminBtns').style.display = document.body.classList.contains('admin') ? 'block' : 'none';
   $('artModal').classList.add('show');
