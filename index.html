@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache">
-<meta name="app-version" content="126">
+<meta name="app-version" content="127">
 <title>Vision Team · 戰報台</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -315,7 +315,7 @@ canvas#confetti{position:fixed; inset:0; pointer-events:none; z-index:90}
   filter:drop-shadow(0 10px 16px rgba(0,0,0,.6))}
 .pod.p1{position:relative; z-index:2}
 .pod.p1 .figimg{height:224px}
-.glory-fig{height:min(580px,62dvh); max-width:96vw; object-fit:contain; position:relative;
+.glory-fig{height:min(430px,44dvh); max-width:92vw; object-fit:contain; position:relative;
   animation:pop .7s cubic-bezier(.2,1.6,.4,1) both; filter:drop-shadow(0 20px 36px rgba(212,175,55,.4))}
 .figrow{display:flex; align-items:center; gap:12px; padding:9px 0; border-bottom:1px dashed rgba(212,175,55,.18)}
 .figrow img{width:40px; height:56px; object-fit:cover; object-position:50% 8%; border-radius:8px; background:#000}
@@ -323,11 +323,11 @@ canvas#confetti{position:fixed; inset:0; pointer-events:none; z-index:90}
 .figrow .fn{flex:1; font-weight:900; font-size:15px}
 .figrow label{border:1.5px solid var(--line); border-radius:999px; padding:7px 15px; font-size:13px; font-weight:900; color:var(--gold3); cursor:pointer}
 /* 榮耀時刻 overlay */
-#glory{position:fixed; inset:0; z-index:80; display:none; align-items:center; justify-content:center; padding:22px;
+#glory{position:fixed; inset:0; z-index:80; display:none; align-items:flex-start; justify-content:center; overflow-y:auto; padding:calc(18px + env(safe-area-inset-top)) 22px calc(26px + env(safe-area-inset-bottom));
   background:radial-gradient(700px 420px at 50% 30%, rgba(212,175,55,.28), transparent 65%), rgba(6,7,12,.94)}
 #glory.show{display:flex}
-.glory-box{text-align:center; max-width:460px; width:100%; position:relative}
-.glory-rays{position:absolute; left:50%; top:118px; width:460px; height:460px; transform:translate(-50%,-50%);
+.glory-box{text-align:center; max-width:460px; width:100%; position:relative; margin:auto 0}
+.glory-rays{position:absolute; left:50%; top:min(215px,22dvh); width:min(460px,92vw); height:min(460px,92vw); transform:translate(-50%,-50%);
   background:repeating-conic-gradient(from 0deg, rgba(245,214,123,.13) 0 7deg, transparent 7deg 16deg);
   border-radius:50%; animation:spin 26s linear infinite; pointer-events:none;
   -webkit-mask-image:radial-gradient(circle,#000 0 42%,transparent 68%); mask-image:radial-gradient(circle,#000 0 42%,transparent 68%)}
@@ -335,12 +335,12 @@ canvas#confetti{position:fixed; inset:0; pointer-events:none; z-index:90}
 .glory-trophy{font-size:104px; line-height:1; position:relative; animation:pop .7s cubic-bezier(.2,1.6,.4,1) both;
   filter:drop-shadow(0 18px 34px rgba(212,175,55,.55))}
 @keyframes pop{0%{transform:scale(.3) translateY(40px); opacity:0}100%{transform:scale(1) translateY(0); opacity:1}}
-.glory-congrats{letter-spacing:.5em; text-indent:.5em; color:var(--gold2); font-weight:900; font-size:15px; margin-top:16px}
-.glory-name{font-size:52px; font-weight:900; letter-spacing:.06em; margin:6px 0 4px; line-height:1.15}
-.glory-type{display:inline-block; margin-top:10px}
-.glory-mile{margin-top:16px; font-size:17px; font-weight:900; color:var(--gold3); letter-spacing:.06em}
-.glory-note{margin-top:9px; color:#d9cfb0; font-size:14.5px; line-height:1.7}
-.glory-btns{margin-top:30px; display:flex; flex-direction:column; gap:11px}
+.glory-congrats{letter-spacing:.5em; text-indent:.5em; color:var(--gold2); font-weight:900; font-size:15px; margin-top:10px}
+.glory-name{font-size:46px; font-weight:900; letter-spacing:.06em; margin:4px 0 2px; line-height:1.12}
+.glory-type{display:inline-block; margin-top:8px}
+.glory-mile{margin-top:12px; font-size:17px; font-weight:900; color:var(--gold3); letter-spacing:.06em}
+.glory-note{margin-top:7px; color:#d9cfb0; font-size:14.5px; line-height:1.6}
+.glory-btns{margin-top:20px; display:flex; flex-direction:column; gap:10px}
 #posterWrap{display:none; margin-top:18px}
 #posterWrap img{width:100%; border-radius:14px; border:1px solid var(--line); box-shadow:0 20px 50px rgba(0,0,0,.6)}
 
