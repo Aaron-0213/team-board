@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache">
-<meta name="app-version" content="125">
+<meta name="app-version" content="126">
 <title>Vision Team · 戰報台</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -542,7 +542,37 @@ body.xmaseve{background:
   <div id="winRiders" style="display:none; margin-top:9px"></div>
   <button type="button" class="btn ghost" id="addRider" style="display:none; margin-top:9px; padding:11px; font-size:15px">＋ 加多個附加</button>
   <label class="f">呢張單幾多 PC？</label>
-  <input type="number" id="winPC" min="0" step="any" inputmode="decimal" placeholder="例：350">
+  <div class="types" id="pcModeToggle">
+    <button type="button" class="type on" data-pcm="auto">🤖 自動計 PC</button>
+    <button type="button" class="type" data-pcm="manual">✍️ 人手打 PC</button>
+  </div>
+  <div id="pcAuto">
+    <div style="display:flex; gap:8px; margin-top:9px">
+      <select id="pcTerm" style="flex:1"></select>
+      <select id="pcPayMode" style="flex:1">
+        <option value="annual">年繳</option><option value="semi">半年繳</option>
+        <option value="quarter">季繳</option><option value="monthly">月繳</option>
+        <option value="prepay">預繳</option><option value="single">躉繳（整付）</option>
+      </select>
+    </div>
+    <div style="display:flex; gap:8px; margin-top:9px">
+      <select id="pcCurrency" style="width:110px">
+        <option value="USD">美金 USD</option><option value="HKD">港紙 HKD</option><option value="MOP">澳門幣 MOP</option>
+      </select>
+      <input type="number" id="pcPaid" min="0" step="any" inputmode="decimal" placeholder="客戶今次實交金額（折扣後）" style="flex:1">
+    </div>
+    <div id="pcPrepayWrap" style="display:none; margin-top:9px">
+      <label class="f" style="margin-top:0">預繳總年期（連首年）</label>
+      <select id="pcPrepayYears"><option>2</option><option>3</option><option>4</option><option selected>5</option></select>
+    </div>
+    <label class="f" style="display:flex; align-items:center; gap:8px; margin-top:12px">
+      <input type="checkbox" id="pcAge66" style="width:20px; height:20px"> 受保人 66 歲或以上
+    </label>
+    <input type="number" id="pcAge" min="66" max="99" inputmode="numeric" placeholder="受保人實際年齡" style="display:none; margin-top:9px">
+    <div id="pcDetail" class="hint" style="display:none; margin-top:10px; line-height:1.8; white-space:pre-line"></div>
+    <div class="hint">折扣按當期優惠（至 2026-12-31）自動計，唔使自己打折扣 %；附加產品如有填實交金額會一齊計埋。</div>
+  </div>
+  <input type="number" id="winPC" min="0" step="any" inputmode="decimal" placeholder="例：350" style="display:none; margin-top:9px">
   <label class="f">一句話（可選）</label>
   <input type="text" id="winNote" maxlength="80" placeholder="例：新客一家三口，傾咗兩次搞掂">
   <div class="hint">唔好寫客戶全名同保單號碼。</div>
@@ -984,13 +1014,101 @@ function renderBoard(){
     </div>`).join('');
 }
 
+const COMMISSION = {"products": {"守護無間危疾保": {"terms": [{"label": "6年", "pct": 15}, {"label": "7-9年", "pct": 20}, {"label": "10年", "pct": 25}, {"label": "11-13年", "pct": 30}, {"label": "14-16年", "pct": 35}, {"label": "17-19年", "pct": 40}, {"label": "20-24年", "pct": 40}, {"label": "25年或以上", "pct": 45}], "source_file": "守護無間危疾 _ 守護無間危疾保（保寶未來）- 報酬計算及營業積分文件.txt", "plan_name": "守護無間危疾保 / 守護無間危疾保（保寶未來）", "version": "2026 年 1 月版", "note": null}, "活耀人生危疾保PRO": {"terms": [{"label": "6年", "pct": 15}, {"label": "7-9年", "pct": 20}, {"label": "10年", "pct": 25}, {"label": "11-13年", "pct": 30}, {"label": "14-16年", "pct": 35}, {"label": "17-19年", "pct": 40}, {"label": "20-24年", "pct": 40}, {"label": "25年或以上", "pct": 45}], "source_file": "活耀人生危疾保PRO 報酬計算及營業積分文件.txt", "plan_name": "活耀人生危疾保 PRO (Manulife Bright Care PRO)", "version": "2026 年 1 月版", "note": null}, "活耀人生危疾保 2（加強版）": {"terms": [{"label": "6年", "pct": 15}, {"label": "7-9年", "pct": 20}, {"label": "10年", "pct": 25}, {"label": "11-13年", "pct": 30}, {"label": "14-16年", "pct": 35}, {"label": "17-19年", "pct": 40}, {"label": "20-24年", "pct": 40}, {"label": "25年或以上", "pct": 45}], "source_file": "活耀人生危疾保 2 (加強版) 報酬計算及營業積分文件.txt", "plan_name": "活耀人生危疾保 2 / 活耀人生危疾保 2（加強版）(ManuBright Care 2 / ManuBright Care 2 Plus)", "version": "2026 年 1 月版", "note": "普通版同加強版同表"}, "悠然危疾保": {"terms": [{"label": "6年", "pct": 15}, {"label": "7-9年", "pct": 20}, {"label": "10年", "pct": 25}, {"label": "11-13年", "pct": 30}, {"label": "14-16年", "pct": 35}, {"label": "17-19年", "pct": 40}, {"label": "20-24年", "pct": 40}, {"label": "25年或以上", "pct": 45}], "source_file": "悠然危疾保 報酬計算及營業積分文件.txt", "plan_name": "悠然危疾保 (ManuVital Care)", "version": "2026 年 1 月版", "note": null}, "心愛一家保": {"terms": [{"label": "6年", "pct": 15}, {"label": "7-9年", "pct": 20}, {"label": "10年", "pct": 25}, {"label": "11-13年", "pct": 30}, {"label": "14-16年", "pct": 35}, {"label": "17-19年", "pct": 40}, {"label": "20-24年", "pct": 40}, {"label": "25年或以上", "pct": 45}], "source_file": "心愛一家保 報酬計算及營業積分文件.txt", "plan_name": "心愛一家保", "version": "2026 年 1 月版", "note": null}, "宏健守護危疾入息保障": {"terms": [{"label": "6年", "pct": 15}, {"label": "7-9年", "pct": 20}, {"label": "10年", "pct": 25}, {"label": "11-13年", "pct": 30}, {"label": "14-16年", "pct": 35}, {"label": "17-19年", "pct": 40}, {"label": "20-24年", "pct": 40}, {"label": "25年或以上", "pct": 45}], "source_file": "宏健守護危疾入息保障 - 經銷報酬.txt", "plan_name": "宏健守護危疾入息保障", "version": "2026 年 1 月版", "note": null}, "宏伴護航危疾入息保障": {"terms": [{"label": "6年", "pct": 15}, {"label": "7-9年", "pct": 20}, {"label": "10年", "pct": 25}, {"label": "11-13年", "pct": 30}, {"label": "14-16年", "pct": 35}, {"label": "17-19年", "pct": 40}, {"label": "20-24年", "pct": 40}, {"label": "25年或以上", "pct": 45}], "source_file": "宏伴護航危疾入息保障 - 經銷報酬.txt", "plan_name": "宏伴護航危疾入息保障", "version": "2026 年 1 月版", "note": null}, "宏利晉悅醫療保障計劃": {"terms": [{"label": "不分供款期", "pct": 25}], "source_file": "宏利晉悅醫療保障計劃 - 經銷報酬.txt", "plan_name": "宏利晉悅醫療保障計劃", "version": "2026 年 1 月版", "note": "71歲起佣金%逐歲下降", "age66plus": {"無保費繳付期分段；簽發年齡66-70歲屬原文0-70歲分段": {"66": 25.0, "67": 25.0, "68": 25.0, "69": 25.0, "70": 25.0, "71": 23.5, "72": 22.0, "73": 20.5, "74": 19.0, "75": 17.5, "76": 16.0, "77": 14.5, "78": 13.0, "79": 11.5, "80": 10.0, "81": 10.0}}}, "宏利晉逸醫療附加保障": {"terms": [{"label": "不分供款期", "pct": 25}], "source_file": "宏利晉逸醫療附加保障 - 經銷報酬.txt", "plan_name": "宏利晉逸醫療附加保障", "version": "2026 年 1 月版", "note": "71歲起佣金%逐歲下降", "age66plus": {"無保費繳付期分段；簽發年齡66-70歲屬原文0-70歲分段": {"66": 25.0, "67": 25.0, "68": 25.0, "69": 25.0, "70": 25.0, "71": 23.5, "72": 22.0, "73": 20.5, "74": 19.0, "75": 17.5, "76": 16.0, "77": 14.5, "78": 13.0, "79": 11.5, "80": 10.0, "81": 10.0}}}, "活亮人生醫療保障系列": {"terms": [{"label": "不分供款期", "pct": 25}], "source_file": "活亮人生醫療附加保障 - 經銷報酬.txt", "plan_name": "活亮人生醫療保障系列/附加保障", "version": "2026 年 1 月版本", "note": null}, "晉領醫療保障系列": {"terms": [{"label": "不分供款期", "pct": 25}], "source_file": "晉領醫療保障系列 - 經銷報酬.txt", "plan_name": "晉領醫療保障系列∕附加保障", "version": "2026 年 1 月版本", "note": null}, "守護一生醫療保障計劃": {"terms": [{"label": "不分供款期", "pct": 45}], "source_file": "守護一生醫療附加保障 - 經銷報酬.txt", "plan_name": "守護一生醫療保障計劃／附加保障", "version": "2026 年 1 月版本", "note": "文件以 MPRE 為基礎，45% 為 MPRE 百分比；MPRE 點計文件未定義，PC 可能唔準"}, "住院現金保障": {"terms": [{"label": "不分供款期", "pct": 40}], "source_file": "住院現金保障_報酬計算及營業積分文件.txt", "plan_name": "住院現金保障 (Hospital Income Benefit)", "version": "March, 2025 (Version Date)", "note": null}, "倍康醫療加保計劃": {"terms": [{"label": "不分供款期", "pct": 25}], "source_file": "倍康醫療加保計劃 - 經銷報酬.txt", "plan_name": "倍康醫療加保計劃 (ManuEnrich Medical Top-up Plan)", "version": "2026 年 1 月版", "note": null}, "宏摯傳承保障計劃": {"terms": [{"label": "整付", "pct": 3}, {"label": "2年", "pct": 5}, {"label": "3年", "pct": 9.5}, {"label": "5年", "pct": 25}, {"label": "10年", "pct": 38}, {"label": "15年", "pct": 38}], "source_file": "宏摯傳承報酬計算及營業積分文件.txt", "plan_name": "宏摯傳承保障計劃", "version": "2026 年 1 月版", "note": "15年只限簽發年齡0-60歲；2/3/5年含附帶條件佣金", "age66plus": {"整付保費": {"66": 2.9, "67": 2.8, "68": 2.7, "69": 2.6, "70": 2.5, "71": 2.4, "72": 2.3, "73": 2.2, "74": 2.1, "75": 2, "76": 1.9, "77": 1.8, "78": 1.7, "79": 1.6, "80": 1.5}, "2年": {"66": 4.8, "67": 4.6, "68": 4.4, "69": 4.2, "70": 4, "71": 3.8, "72": 3.6, "73": 3.4, "74": 3.2, "75": 3}, "3年": {"66": 9.1, "67": 8.7, "68": 8.3, "69": 7.9, "70": 7.5, "71": 6, "72": 4.5, "73": 3, "74": 1.5, "75": 1.5}, "5年": {"66": 24, "67": 23, "68": 22, "69": 21, "70": 20, "71": 18.25, "72": 16.5, "73": 14.75, "74": 13, "75": 11.25}, "10年": {"66": 35.5, "67": 33, "68": 30.5, "69": 28, "70": 25.5}}}, "宏摯家傳承保險計劃": {"terms": [{"label": "整付", "pct": 3}, {"label": "2年", "pct": 5}, {"label": "3年", "pct": 9.5}, {"label": "5年", "pct": 25}], "source_file": "宏摯家傳承保險計劃 (GC)報酬計算及營業積分文件.txt", "plan_name": "宏摯家傳承保險計劃", "version": "2026 年 1 月版", "note": "2/5年含附帶條件佣金", "age66plus": {"整付保費": {"66": 2.9, "67": 2.8, "68": 2.7, "69": 2.6, "70": 2.5, "71": 2.4, "72": 2.3, "73": 2.2, "74": 2.1, "75": 2, "76": 1.9, "77": 1.8, "78": 1.7, "79": 1.6, "80": 1.5}, "2年": {"66": 4.8, "67": 4.6, "68": 4.4, "69": 4.2, "70": 4, "71": 3.8, "72": 3.6, "73": 3.4, "74": 3.2, "75": 3}, "3年": {"66": 9.1, "67": 8.7, "68": 8.3, "69": 7.9, "70": 7.5, "71": 6.78, "72": 6.07, "73": 5.35, "74": 4.63, "75": 3.92}, "5年": {"66": 24, "67": 23, "68": 22, "69": 21, "70": 20, "71": 18.25, "72": 16.5, "73": 14.75, "74": 13, "75": 11.25}}}, "財摯傳承保障計劃": {"terms": [{"label": "整付", "pct": 3}, {"label": "3年", "pct": 9.5}], "source_file": "財摯傳承保障計劃 (PS)報酬計算及營業積分文件.txt", "plan_name": "財摯傳承保障計劃 (Prestige Saver)", "version": "2026 年 1 月版", "note": null, "age66plus": {"整付保費": {"66": 2.9, "67": 2.8, "68": 2.7, "69": 2.6, "70": 2.5, "71": 2.4, "72": 2.3, "73": 2.2, "74": 2.1, "75": 2.0, "76": 1.9, "77": 1.8, "78": 1.7, "79": 1.6, "80": 1.5}, "3年": {"66": 9.1, "67": 8.7, "68": 8.3, "69": 7.9, "70": 7.5, "71": 7.1, "72": 6.7, "73": 6.3, "74": 5.9, "75": 5.5}}}, "財摯宏耀保險計劃": {"terms": [{"label": "整付", "pct": 3}], "source_file": "財摯宏耀保險計劃報酬計算及營業積分文件.txt", "plan_name": "財摯宏耀保險計劃 (Prestige Achiever)", "version": "2026 年 1 月版", "note": "0-75歲3%，76-80歲逐歲下降", "age66plus": {"整付保費": {"76": 2.9, "77": 2.8, "78": 2.7, "79": 2.6, "80": 2.5}}}, "宏浚傳承保障計劃": {"terms": [{"label": "整付", "pct": 3}, {"label": "2年", "pct": 5}, {"label": "5年", "pct": 22}], "source_file": "宏浚傳承保障計劃 (FA)報酬計算及營業積分文件.txt", "plan_name": "宏浚傳承保障計劃", "version": "2026 年 1 月版", "note": null}, "世紀傳承保障計劃": {"terms": [{"label": "5年", "pct": 20}, {"label": "8年", "pct": 30}, {"label": "12年", "pct": 35}, {"label": "15年", "pct": 40}], "source_file": "世紀傳承保障計劃 (MCY)報酬計算及營業積分文件.txt", "plan_name": "世紀傳承保障計劃 (ManuCentury, MCY)", "version": "2026 年 1 月版", "note": "8/12年只限0-65歲，15年只限0-60歲，5年71-75歲逐歲下降", "age66plus": {"保費繳付期5年": {"66": 20, "67": 20, "68": 20, "69": 20, "70": 20, "71": 18.2, "72": 16.4, "73": 14.6, "74": 12.8, "75": 11}}}, "宏利環球貨幣保障計劃": {"terms": [{"label": "整付", "pct": 3}, {"label": "3年", "pct": 9.5}, {"label": "5年", "pct": 25}, {"label": "10年", "pct": 38}], "source_file": "宏利環球貨幣保障計劃 (MGL)報酬計算及營業積分文件.txt", "plan_name": "宏利環球貨幣保障計劃", "version": "2026 年 1 月版", "note": null, "age66plus": {"整付保費": {"66": 2.9, "67": 2.8, "68": 2.7, "69": 2.6, "70": 2.5, "71": 2.4, "72": 2.3, "73": 2.2, "74": 2.1, "75": 2, "76": 1.9, "77": 1.8, "78": 1.7, "79": 1.6, "80": 1.5}, "3年": {"66": 9.1, "67": 8.7, "68": 8.3, "69": 7.9, "70": 7.5, "71": 6, "72": 4.5, "73": 3, "74": 1.5, "75": 1.5}, "5年": {"66": 24, "67": 23, "68": 22, "69": 21, "70": 20, "71": 18.25, "72": 16.5, "73": 14.75, "74": 13, "75": 11.25}, "10年": {"66": 35.5, "67": 33, "68": 30.5, "69": 28, "70": 25.5}}}, "富足自主年金計劃": {"terms": [{"label": "整付", "pct": 3}, {"label": "3年", "pct": 9.5}, {"label": "5年", "pct": 20}, {"label": "10年", "pct": 35}], "source_file": "富足自主年金報酬計算及營業積分文件.txt", "plan_name": "富足自主年金計劃", "version": "2026 年 1 月版", "note": null, "age66plus": {"整付保費": {"66": 2.9, "67": 2.8, "68": 2.7, "69": 2.6, "70": 2.5, "71": 2.4, "72": 2.3, "73": 2.2, "74": 2.1, "75": 2, "76": 1.9, "77": 1.8, "78": 1.7, "79": 1.6, "80": 1.5}, "3年": {"66": 9.1, "67": 8.7, "68": 8.3, "69": 7.9, "70": 7.5, "71": 7.1, "72": 6.7, "73": 6.3, "74": 5.9, "75": 5.5}, "5年": {"66": 19.5, "67": 19, "68": 18.5, "69": 18, "70": 17.5}}}, "赤霞珠終身壽險計劃": {"terms": [{"label": "5年", "pct": 20}, {"label": "8年", "pct": 30}, {"label": "12年", "pct": 35}, {"label": "15年", "pct": 40}], "source_file": "赤霞珠終身壽險計劃2 (LV2)報酬計算及營業積分文件.txt", "plan_name": "赤霞珠終身壽險計劃 2 (La Vie 2)", "version": "2026 年 1 月版", "note": "文件為赤霞珠2；年齡適用範圍標題抽字缺失"}, "傲峰定期投資計劃": {"terms": [{"label": "10年", "pct": 10}, {"label": "20年", "pct": 24}, {"label": "25年", "pct": 30}, {"label": "30年", "pct": 38}], "source_file": "傲峰定期投資計劃 - 經銷報酬.txt", "plan_name": "傲峰定期投資計劃 (Alpha Regular Investor, ARI)", "version": "2026 年 1 月版本", "note": null}, "宏利投資計劃": {"terms": [{"label": "認購金額", "pct": 3}], "source_file": "宏利投資計劃 - 經銷報酬.txt", "plan_name": "宏利投資計劃", "version": "2026 年 1 月版本", "note": "每次認購金額3%"}, "盈傳創富保障計劃 3": {"terms": [{"label": "整付", "pct": 4}, {"label": "5年", "pct": 25}, {"label": "10年", "pct": 38.5}], "source_file": "盈傳創富保障計劃 3 (WIOP3)報酬計算及營業積分文件.txt", "plan_name": "盈傳創富保障計劃 3 (Whole-in-One Prime 3)", "version": "2026 年 1 月版", "note": "優選版同率"}, "卓越終身保": {"terms": [{"label": "整付", "pct": 3}, {"label": "5年", "pct": 20}, {"label": "6年", "pct": 20}, {"label": "7年", "pct": 25}, {"label": "8-9年", "pct": 30}, {"label": "10年", "pct": 35}, {"label": "11-13年", "pct": 35}, {"label": "14-16年", "pct": 35}, {"label": "17-19年", "pct": 40}, {"label": "20-24年", "pct": 40}, {"label": "25年", "pct": 45}], "source_file": "優越終身保 (MPP)報酬計算及營業積分文件.txt", "plan_name": "優越終身保 / 卓越終身保 (ManuPremier Protector / ManuElite Protector, MPP/MEP)", "version": "2026 年 1 月版本", "note": null}, "優越終身保": {"terms": [{"label": "整付", "pct": 3}, {"label": "5年", "pct": 20}, {"label": "6年", "pct": 20}, {"label": "7年", "pct": 25}, {"label": "8-9年", "pct": 30}, {"label": "10年", "pct": 35}, {"label": "11-13年", "pct": 35}, {"label": "14-16年", "pct": 35}, {"label": "17-19年", "pct": 40}, {"label": "20-24年", "pct": 40}, {"label": "25年", "pct": 45}], "source_file": "優越終身保 (MPP)報酬計算及營業積分文件.txt", "plan_name": "優越終身保 / 卓越終身保 (ManuPremier Protector / ManuElite Protector, MPP/MEP)", "version": "2026 年 1 月版本", "note": null}, "精選定期壽險": {"terms": [{"label": "10年", "pct": 40}, {"label": "20年", "pct": 40}], "source_file": "精選定期壽險 (ManuTerm)報酬計算及營業積分.txt", "plan_name": "精選定期壽險 (ManuTerm)", "version": "2026 年 1 月版本", "note": null}, "萬用壽險": {"terms": [{"label": "目標保費", "pct": 55}], "source_file": "萬用壽險 (UN501) - 經銷報酬.txt", "plan_name": "萬用壽險 (Universal Life)", "version": "2026 年 1 月", "note": "額外保費1%唔計入；PC用55%"}, "相伴無憂個人意外保險計劃": {"terms": [{"label": "不分供款期", "pct": 40}], "source_file": "相伴無憂個人意外保險計劃報酬計算及營業積分文件.txt", "plan_name": "相伴無憂個人意外保險計劃 (Thankful Care Personal Accident Insurance Plan)", "version": "2026 年 4 月版", "note": null}, "「萬無一失」個人意外保障計劃2": {"terms": [{"label": "不分供款期", "pct": 30}], "source_file": "萬無一失報酬計算及營業積分文件.txt", "plan_name": "「萬無一失」個人意外保障計劃 2 (Take Care Personal Accident Plan 2)", "version": "2026 年 1 月版", "note": null}}, "riders": {"宏利晉逸醫療附加保障": {"terms": [{"label": "不分供款期", "pct": 25}], "source_file": "宏利晉逸醫療附加保障 - 經銷報酬.txt", "plan_name": "宏利晉逸醫療附加保障", "version": "2026 年 1 月版", "note": "71歲起逐歲下降", "age66plus": {"無保費繳付期分段；簽發年齡66-70歲屬原文0-70歲分段": {"66": 25.0, "67": 25.0, "68": 25.0, "69": 25.0, "70": 25.0, "71": 23.5, "72": 22.0, "73": 20.5, "74": 19.0, "75": 17.5, "76": 16.0, "77": 14.5, "78": 13.0, "79": 11.5, "80": 10.0, "81": 10.0}}}, "活亮人生醫療附加保障": {"terms": [{"label": "不分供款期", "pct": 25}], "source_file": "活亮人生醫療附加保障 - 經銷報酬.txt", "plan_name": "活亮人生醫療保障系列/附加保障", "version": "2026 年 1 月版本", "note": null}, "晉領醫療附加保障": {"terms": [{"label": "不分供款期", "pct": 25}], "source_file": "晉領醫療保障系列 - 經銷報酬.txt", "plan_name": "晉領醫療保障系列∕附加保障", "version": "2026 年 1 月版本", "note": null}, "守護一生醫療附加保障": {"terms": [{"label": "不分供款期", "pct": 45}], "source_file": "守護一生醫療附加保障 - 經銷報酬.txt", "plan_name": "守護一生醫療保障計劃／附加保障", "version": "2026 年 1 月版本", "note": "MPRE基礎，見產品備註"}, "癌症治療附加保障": {"terms": [{"label": "不分供款期", "pct": 45}], "source_file": "癌症治療報酬計算及營業積分文件.txt", "plan_name": "癌症治療附加保障", "version": "2026 年 1 月版本", "note": "附加於已停售MIP除外"}, "守護安心癌症附加保障": {"terms": [{"label": "不分供款期", "pct": 45}], "source_file": "守護安心癌症附加保障 報酬計算及營業積分文件.txt", "plan_name": "守護安心癌症附加保障", "version": "2026 年 1 月版", "note": null}, "摯無憂危疾附加保障": {"terms": [{"label": "保費不變期5年", "pct": 35}, {"label": "保費不變期10年", "pct": 45}], "source_file": "摯無憂危疾附加報酬計算及營業積分文件.txt", "plan_name": "摯無憂危疾附加保障 (基本版) / 摯無憂危疾附加保障 (加強版) (CareGuard Critical Illness Benefit (Core) / (Enhanced))", "version": "2026 年 1 月版", "note": null}, "住院現金保障": {"terms": [{"label": "不分供款期", "pct": 40}], "source_file": "住院現金保障_報酬計算及營業積分文件.txt", "plan_name": "住院現金保障 (Hospital Income Benefit)", "version": "March, 2025 (Version Date)", "note": null}, "「萬無一失」個人意外附加保障2": {"terms": [{"label": "不分供款期", "pct": 30}], "source_file": "_萬無一失_報酬計算及營業積分文件.txt", "plan_name": "「萬無一失」個人意外附加保障 2 (Take Care Personal Accident Benefit 2)", "version": "2026 年 1 月版", "note": "附加於傳統保單；附加於傲峰為36%"}, "精選定期壽險附加保障": {"terms": [{"label": "10年", "pct": 45}, {"label": "20年", "pct": 45}], "source_file": "精選定期壽險附加保障(ManuTerm Benefit)報酬計算及營業積分文件.txt", "plan_name": "精選定期壽險附加保障 (ManuTerm Benefit)", "version": "2026 年 1 月版本", "note": null}}, "no_data": {"豐譽傳承保障計劃2": "Drive 50份報酬文件入面冇呢隻", "宏利央積金個人計劃": "央積金維持人手打", "團體醫療／人壽": "團體維持人手打", "保寶安心兒童附加保障": "跟基本計劃佣金率，冇獨立%", "現金扶危附加保障": "行使GIO前跟基本計劃；GIO後增額45%", "意外死亡附加保障": "跟基本計劃佣金率，冇獨立%", "傷殘豁免保費附加保障": "跟基本計劃佣金率，冇獨立%", "保費支付人利益附加保障": "跟基本計劃佣金率，冇獨立%"}};
+const DISCOUNTS = {"_meta": {"valid_from": "2026-10-27", "valid_to": "2026-12-31", "source": "宏利澳門官網推廣單張（savings-retirement / critical-illness / medical / life PDF，2026-12-27查）+ 戰報台資源庫「公司優惠」文章", "notes": "只計首年折扣（次年/組合額外折扣唔影響首期實交，唔計）；折扣只計基本計劃保費，附加/預繳保費唔計；金額分級以年度化保費（整付以保費金額）計，USD分級，HKD/MOP以÷8換算；心傳心券、MOVE折扣唔計（因人而異）"}, "products": {"宏摯傳承保障計劃": {"整付": [[3000000, 4], [1000000, 3.5], [0, 3]], "2年": [[250000, 3], [100000, 2], [5000, 1], [0, 0]], "3年": [[250000, 4], [100000, 3], [0, 0]], "5年": [[30000, 8], [10000, 5], [5000, 3], [0, 0]], "10年": [[10000, 15], [5000, 10], [0, 0]], "15年": [[10000, 15], [5000, 10], [0, 0]]}, "宏摯家傳承保險計劃": {"整付": [[3000000, 4], [1000000, 3.5], [0, 3]], "2年": [[250000, 3], [100000, 2], [5000, 1], [0, 0]], "3年": [[250000, 4], [100000, 3], [0, 0]], "5年": [[30000, 8], [10000, 5], [5000, 3], [0, 0]]}, "財摯宏耀保險計劃": {"整付": [[500000, 5.5], [300000, 4], [100000, 3], [0, 2]]}, "宏浚傳承保障計劃": {"整付": [[1000000, 5.5], [300000, 4], [100000, 3], [0, 2]], "2年": [[0, 4.8]], "5年": [[0, 12]]}, "守護無間危疾保": {"10年": [[0, 4]], "11-13年": [[0, 4]], "14-16年": [[0, 4]], "17-19年": [[0, 4]], "20-24年": [[0, 8]], "25年或以上": [[0, 10]]}, "活耀人生危疾保 2（加強版）": {"10年": [[0, 4]], "11-13年": [[0, 4]], "14-16年": [[0, 4]], "17-19年": [[0, 4]], "20-24年": [[0, 8]], "25年或以上": [[0, 10]]}, "活耀人生危疾保PRO": {"10年": [[0, 3]], "11-13年": [[0, 3]], "14-16年": [[0, 3]], "17-19年": [[0, 3]], "20-24年": [[0, 5]], "25年或以上": [[0, 6]]}, "宏健守護危疾入息保障": {"10年": [[0, 6]], "11-13年": [[0, 6]], "14-16年": [[0, 6]], "17-19年": [[0, 6]], "20-24年": [[0, 6]], "25年或以上": [[0, 6]]}, "宏伴護航危疾入息保障": {"10年": [[0, 6]], "20-24年": [[0, 12]], "25年或以上": [[0, 15]]}, "宏利晉悅醫療保障計劃": {"不分供款期": [[0, 20]]}, "倍康醫療加保計劃": {"不分供款期": [[0, 20]]}, "盈傳創富保障計劃 3": {"整付": [[500000, 2], [0, 1]]}}, "riders": {}, "prepay_interest": {"note": "儲蓄5年供預繳第2-5年：年化保費USD8萬以下4.0%、8萬或以上4.5%（連指定計劃+1%最高5.5%，系統唔計+1%）；2/3年供預繳：USD15萬以下4.0%、15萬或以上4.5%", "rate_bands": {"5年": [[80000, 4.5], [0, 4.0]], "2年": [[150000, 4.5], [0, 4.0]], "3年": [[150000, 4.5], [0, 4.0]]}}};
+
+/* ===== 自動計 PC（v126）PC = 首年年度化保費（折扣前）× 首年佣金% ===== */
+function pcCommissionPct(entry, termLabel, age){
+  if(!entry) return null;
+  if(age && age>=66 && entry.age66plus){
+    const rows = entry.age66plus;
+    const key = Object.keys(rows).find(k=>k===termLabel) || (Object.keys(rows).length===1 ? Object.keys(rows)[0] : null);
+    if(key){
+      if(rows[key][String(age)]!=null) return rows[key][String(age)];
+      return null; // 有逐歲表但冇呢歲，唔估
+    }
+    // 有逐歲表但冇呢個供款期行（如儲蓄10年71歲+）→ 唔估
+    if(Object.keys(rows).some(k=>/整付|年/.test(k))) return null;
+  }
+  const t = (entry.terms||[]).find(x=>x.label===termLabel) || (entry.terms||[])[0];
+  return t ? t.pct : null;
+}
+function pcDiscountBands(product, termLabel){
+  const d = DISCOUNTS.products[product];
+  if(!d) return [[0,0]];
+  return d[termLabel] || [[0,0]];
+}
+function pcBandPct(bands, usdAmt){
+  for(const [min,pct] of bands){ if(usdAmt>=min) return pct; }
+  return 0;
+}
+function pcAnnualized(paid, payMode, discPct, prepayYears, ratePct){
+  const gross = paid/(1-discPct/100);
+  if(payMode==='annual'||payMode==='single') return gross;
+  if(payMode==='semi') return gross*2;
+  if(payMode==='quarter') return gross*4;
+  if(payMode==='monthly') return gross*12;
+  if(payMode==='prepay'){
+    const r=(ratePct||4)/100; let ann=0;
+    for(let k=1;k<prepayYears;k++) ann += Math.pow(1+r,-k);
+    return paid/((1-discPct/100)+ann);
+  }
+  return gross;
+}
+function pcCalc(o){
+  const entry = COMMISSION.products[o.product];
+  if(!entry) return {ok:false, error:'「'+o.product+'」未有佣金數據，請用人手打 PC'};
+  if(!(o.paid>0)) return {ok:false, error:'打客戶今次實交金額，系統即刻計 PC'};
+  const pct = pcCommissionPct(entry, o.term, o.age);
+  if(pct==null) return {ok:false, error:'呢個年齡／供款期組合文件冇列佣金 %，請用人手打 PC'};
+  const fx = o.currency==='USD' ? 1 : 8; // HKD/MOP 分級以 ÷8 換算（單張分級 USD×8=HKD）
+  const bands = pcDiscountBands(o.product, o.term);
+  const rateBands = (DISCOUNTS.prepay_interest.rate_bands||{})[o.term] || [[0,4]];
+  let best=null;
+  for(const [,disc] of bands){
+    for(const [,rate] of (o.payMode==='prepay'?rateBands:[[0,4]])){
+      const ann = pcAnnualized(o.paid, o.payMode, disc, o.prepayYears, rate);
+      const usd = ann/fx;
+      const discOk = pcBandPct(bands, usd)===disc;
+      const rateOk = o.payMode!=='prepay' || pcBandPct(rateBands, usd)===rate;
+      const cand = {disc, rate, ann, consistent:discOk&&rateOk};
+      if(cand.consistent){ best=cand; break; }
+      if(!best) best=cand;
+    }
+    if(best && best.consistent) break;
+  }
+  const pc = best.ann * pct/100;
+  const lines = [];
+  lines.push('實交 '+o.currency+' '+fmtNum(o.paid)+'（折扣後）');
+  lines.push('當期首年折扣 '+best.disc+'% → 折扣前 '+o.currency+' '+fmtNum(o.payMode==='prepay'?best.ann:o.paid/(1-best.disc/100)));
+  if(o.payMode==='prepay') lines.push('預繳 '+o.prepayYears+' 年（保證利息 '+best.rate+'% 攤分）→ 年度化保費 '+o.currency+' '+fmtNum(best.ann));
+  else if(o.payMode!=='annual'&&o.payMode!=='single') lines.push('年度化保費 '+o.currency+' '+fmtNum(best.ann));
+  lines.push('首年佣金 '+pct+'%（'+o.term+(o.age&&o.age>=66?'，'+o.age+'歲':'')+'）→ PC '+fmtNum(pc));
+  let total = pc;
+  (o.riders||[]).forEach(r=>{
+    if(!(r.paid>0)) return;
+    const re = COMMISSION.riders[r.name];
+    if(!re){ lines.push('附加「'+r.name+'」跟基本計劃計，冇獨立 %，未計入'); return; }
+    const rpct = pcCommissionPct(re, r.term, o.age);
+    if(rpct==null){ lines.push('附加「'+r.name+'」呢個年齡冇佣金 %，未計入'); return; }
+    const rann = pcAnnualized(r.paid, o.payMode==='prepay'||o.payMode==='single'?'annual':o.payMode, 0, 1, 4);
+    const rpc = rann*rpct/100; total += rpc;
+    lines.push('附加「'+r.name+'」實交 '+fmtNum(r.paid)+' × '+rpct+'% → PC '+fmtNum(rpc));
+  });
+  if(total!==pc) lines.push('總 PC '+fmtNum(total));
+  if(['monthly','semi','quarter'].includes(o.payMode)) lines.push('⚠️ 分期繳付如有附加費，年度化保費會略為高估，PC 以公司系統為準');
+  const usdAnn = best.ann/fx;
+  if(bands.some(([min])=>min>0 && Math.abs(usdAnn-min)/min<0.01)) lines.push('⚠️ 年度化保費接近折扣分級邊界，請核對建議書折扣');
+  lines.push('（自動計 PC 僅供團隊內部參考，以宏利官方系統為準）');
+  return {ok:true, pc:Math.round(total*100)/100, lines};
+}
+function fmtNum(n){ return Math.round(n).toLocaleString('en-US'); }
+
 function fillMemberSelect(){
   if(!team) return;
   const sel = $('winMember'); const last = localStorage.getItem('tb_me_'+teamId);
   const groups = [];
-  const onStage = stageRankedIds();
-  if(!onStage.length){ return; }
-  (team.members||[]).filter(m=>onStage.includes(m.id)).forEach(m=>{ const g = m.sub || '其他'; let grp = groups.find(x=>x.name===g); if(!grp){ grp = {name:g, members:[]}; groups.push(grp); } grp.members.push(m); });
+  (team.members||[]).forEach(m=>{ const g = m.sub || '其他'; let grp = groups.find(x=>x.name===g); if(!grp){ grp = {name:g, members:[]}; groups.push(grp); } grp.members.push(m); });
   sel.innerHTML = groups.map(g=>`<optgroup label="${esc(g.name)}">${g.members.map(m=>`<option value="${m.id}" ${m.id===last?'selected':''}>${esc(m.name)}</option>`).join('')}</optgroup>`).join('');
 }
 $('winTypes').innerHTML = TYPES.map(t=>`<button type="button" class="type ${t===winType?'on':''}" data-t="${t}">${t}</button>`).join('');
@@ -1008,7 +1126,15 @@ function riderRow(){
   const row = document.createElement('div');
   row.style.cssText = 'display:flex; gap:8px; margin-top:9px; align-items:stretch';
   row.innerHTML = `<select class="riderSel" style="flex:1"><option value="">揀附加產品…</option>${RIDERS.map(r=>`<option value="${esc(r)}">${esc(r)}</option>`).join('')}</select>
-    <button type="button" class="btn ghost riderDel" style="width:52px; padding:0; font-size:19px">✕</button>`;
+    <select class="riderTerm" style="display:none; width:118px"></select>
+    <input type="number" class="riderPaid" min="0" step="any" inputmode="decimal" placeholder="實交（可選）" style="width:104px">
+    <button type="button" class="btn ghost riderDel" style="width:44px; padding:0; font-size:19px">✕</button>`;
+  const termSel = row.querySelector('.riderTerm');
+  const syncRiderTerm = () => { const e = COMMISSION.riders[row.querySelector('.riderSel').value];
+    const terms = e ? e.terms : [];
+    termSel.style.display = terms.length>1 ? 'block' : 'none';
+    termSel.innerHTML = terms.map(t=>`<option>${esc(t.label)}</option>`).join(''); };
+  row.querySelector('.riderSel').addEventListener('change', syncRiderTerm);
   const sel = row.querySelector('select');
   sel.onchange = () => { sel.dataset.val = sel.value; };
   sel.onclick = e => e.stopPropagation();
@@ -1023,11 +1149,65 @@ $('winRiderToggle').onclick = e => { const b=e.target.closest('.type'); if(!b) r
   $('winRiders').style.display = hasRider?'block':'none';
   $('addRider').style.display = hasRider?'block':'none'; };
 fillProducts();
+
+/* ===== 自動計 PC 介面（v126） ===== */
+let pcMode = 'auto';
+function pcCurrentProduct(){
+  if(!(PRODUCTS[winType]||[]).length) return '';
+  return $('winProduct').value==='其他產品' ? '' : $('winProduct').value;
+}
+function pcFillTerms(){
+  const prod = pcCurrentProduct();
+  const entry = COMMISSION.products[prod];
+  const sel = $('pcTerm');
+  if(!entry){ sel.innerHTML = '<option>未有佣金數據</option>'; }
+  else sel.innerHTML = entry.terms.map(t=>`<option>${esc(t.label)}</option>`).join('');
+  pcRefresh();
+}
+function pcCollect(){
+  return { product:pcCurrentProduct(), term:$('pcTerm').value, payMode:$('pcPayMode').value,
+    currency:$('pcCurrency').value, paid:parseFloat($('pcPaid').value)||0,
+    prepayYears:parseInt($('pcPrepayYears').value)||5,
+    age:$('pcAge66').checked ? (parseInt($('pcAge').value)||66) : null,
+    riders:[...document.querySelectorAll('#winRiders > div')].map(row=>({
+      name:row.querySelector('.riderSel').value,
+      term:row.querySelector('.riderTerm') ? row.querySelector('.riderTerm').value : '',
+      paid:parseFloat(row.querySelector('.riderPaid') ? row.querySelector('.riderPaid').value : '')||0
+    })).filter(r=>r.name) };
+}
+function pcRefresh(){
+  $('pcPrepayWrap').style.display = $('pcPayMode').value==='prepay' ? 'block' : 'none';
+  $('pcAge').style.display = $('pcAge66').checked ? 'block' : 'none';
+  const box = $('pcDetail');
+  if(pcMode!=='auto'){ box.style.display='none'; return null; }
+  const r = pcCalc(pcCollect());
+  box.style.display='block';
+  box.textContent = r.ok ? r.lines.join('\n') : r.error;
+  return r;
+}
+$('pcModeToggle').onclick = e => { const b=e.target.closest('.type'); if(!b) return;
+  pcMode = b.dataset.pcm;
+  document.querySelectorAll('#pcModeToggle .type').forEach(x=>x.classList.toggle('on', x===b));
+  $('pcAuto').style.display = pcMode==='auto' ? 'block' : 'none';
+  $('winPC').style.display = pcMode==='manual' ? 'block' : 'none';
+  pcRefresh(); saveDraft(); };
+['pcTerm','pcPayMode','pcCurrency','pcPaid','pcPrepayYears','pcAge66','pcAge'].forEach(id=>{
+  $(id).addEventListener('input', pcRefresh); $(id).addEventListener('change', pcRefresh); });
+$('winRiders').addEventListener('input', pcRefresh);
+$('winRiders').addEventListener('change', pcRefresh);
+const _fillProducts = fillProducts;
+fillProducts = function(){ _fillProducts(); pcFillTerms(); };
+$('winProduct').addEventListener('change', pcFillTerms);
+
 function collectDraft(){
   return { member:$('winMember').value, type:winType, product:$('winProduct').value,
     productText:$('winProductText').value, hasRider,
     riders:[...document.querySelectorAll('.riderSel')].map(x=>x.dataset.val||x.value).filter(Boolean),
-    pc:$('winPC').value, note:$('winNote').value };
+    pc:$('winPC').value, note:$('winNote').value, pcMode,
+    pcTerm:$('pcTerm').value, pcPayMode:$('pcPayMode').value, pcCurrency:$('pcCurrency').value,
+    pcPaid:$('pcPaid').value, pcPrepayYears:$('pcPrepayYears').value,
+    pcAge66:$('pcAge66').checked, pcAge:$('pcAge').value,
+    riderPaid:[...document.querySelectorAll('.riderPaid')].map(x=>x.value) };
 }
 function applyDraft(d){
   if(!d) return;
@@ -1045,6 +1225,15 @@ function applyDraft(d){
   const rs = (d.riders&&d.riders.length)?d.riders:[''];
   rs.forEach(r=>{ const row=riderRow(); const sel=row.querySelector('select'); sel.value=r; sel.dataset.val=r; $('winRiders').appendChild(row); });
   $('winPC').value = d.pc||''; $('winNote').value = d.note||'';
+  pcFillTerms();
+  if(d.pcTerm && [...$('pcTerm').options].some(o=>o.value===d.pcTerm)) $('pcTerm').value=d.pcTerm;
+  if(d.pcPayMode) $('pcPayMode').value=d.pcPayMode;
+  if(d.pcCurrency) $('pcCurrency').value=d.pcCurrency;
+  $('pcPaid').value=d.pcPaid||''; if(d.pcPrepayYears) $('pcPrepayYears').value=d.pcPrepayYears;
+  $('pcAge66').checked=!!d.pcAge66; $('pcAge').value=d.pcAge||'';
+  (d.riderPaid||[]).forEach((v,i)=>{ const el=document.querySelectorAll('.riderPaid')[i]; if(el) el.value=v; });
+  if(d.pcMode && d.pcMode!==pcMode){ const b=document.querySelector('#pcModeToggle [data-pcm="'+d.pcMode+'"]'); if(b) b.click(); }
+  pcRefresh();
 }
 function saveDraft(){ try{ localStorage.setItem('tb_draft_'+teamId, JSON.stringify(collectDraft())); $('draftHint').style.display='block'; }catch(e){} }
 $('winModal').addEventListener('input', saveDraft);
@@ -1071,7 +1260,12 @@ $('winSubmit').onclick = async () => {
     if((PRODUCTS[winType]||[]).length){
       product = $('winProduct').value === '其他產品' ? $('winProductText').value.trim() : $('winProduct').value;
     }
-    const pc = parseFloat($('winPC').value) || 0;
+    let pc = parseFloat($('winPC').value) || 0;
+    if(pcMode==='auto' && (PRODUCTS[winType]||[]).length){
+      const r = pcRefresh();
+      if(!r || !r.ok){ alert((r&&r.error)||'計唔到 PC，請檢查或改用人手打 PC'); $('winSubmit').disabled=false; return; }
+      pc = r.pc;
+    }
     const w = { memberId:mid, memberName:m.name, type:winType, product, pc,
       riders: hasRider ? [...document.querySelectorAll('.riderSel')].map(x=>x.dataset.val||x.value).filter(Boolean) : [],
       note:$('winNote').value.trim(), likes:0, createdAt:Date.now() };
@@ -1085,7 +1279,7 @@ $('winSubmit').onclick = async () => {
       await teamRef.collection('wins').add(w);
       localStorage.removeItem('tb_draft_'+teamId);
       localStorage.setItem('tb_lastwin_'+teamId, JSON.stringify(w));
-      $('winNote').value=''; $('winPC').value='';
+      $('winNote').value=''; $('winPC').value=''; $('pcPaid').value=''; pcRefresh();
     }catch(e2){
       wins = wins.filter(x=>x.id!==temp.id); renderWall(); renderBoard();
       alert('上牆失敗，請檢查網絡再撳多次「上牆」');
