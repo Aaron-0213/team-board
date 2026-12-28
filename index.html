@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache">
-<meta name="app-version" content="134">
+<meta name="app-version" content="135">
 <title>Vision Team · 戰報台</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -904,7 +904,7 @@ function renderStage(){
         if(top.length === 2) slot = (i === focus) ? 0 : (focus === 0 ? 1 : -1);
         else if(top.length === 3){ const off = (i - focus + 3) % 3; slot = off === 0 ? 0 : (off === 1 ? 1 : -1); }
         const center = slot === 0;
-        el.style.transform = `translateX(${slot*118}px) translateY(${center?-10:14}px) scale(${center?1.02:.82})`;
+        el.style.transform = `translateX(${slot*118}px) translateY(${center?-14:0}px) scale(${center?1.02:.82})`;
         el.style.zIndex = center ? 10 : 5;
         el.style.filter = `brightness(${center?1.06:.82})`;
         el.style.opacity = 1;
@@ -933,8 +933,9 @@ function renderStage(){
         dragX = null;
         figsEl.classList.add('snapping');
         let focus = top.findIndex(r=>r.memberId===stageFocusId);
-        if(!wasMoved && e.target.closest('.fig')){
-          focus = +e.target.closest('.fig').dataset.idx;
+        const hit = document.elementFromPoint(e.clientX, e.clientY);
+        if(!wasMoved && hit && hit.closest('.fig')){
+          focus = +hit.closest('.fig').dataset.idx;
         }else if(Math.abs(dx) > 30){
           focus = (focus + (dx < 0 ? 1 : -1) + top.length) % top.length;
         }
