@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache">
-<meta name="app-version" content="129">
+<meta name="app-version" content="130">
 <title>Vision Team · 戰報台</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -397,6 +397,14 @@ body.solstice{background:
 .fans{height:54px;z-index:2}
 .fig .fname{margin-top:5px}
 .fig .ftype{margin-top:3px}
+
+/* v130 舞台比例定版：連轉盤放大都唔入期間掣，PC 一行唔截斷 */
+.stage-figs{height:min(47dvh,440px);min-height:360px}
+.fig{transform-origin:50% 100%}
+.fig img{height:min(262px,28dvh)}
+.stage-figs.n1 .fig img{height:min(288px,31dvh)}
+.fig .ftype{max-width:min(330px,88vw);font-size:11.5px}
+.fans{height:46px;opacity:.85}
 
 /* v125 平安夜／聖誕主題（2026-12-24／25，JS 控制） */
 body.xmaseve{background:
@@ -890,8 +898,8 @@ function renderStage(){
         const rad = (stageTheta + i*step) * Math.PI/180;
         const depth = (Math.cos(rad)+1)/2;
         const x = Math.sin(rad) * 128;
-        const scale = .72 + .38*depth;
-        const y = 30 - 48*depth;
+        const scale = .68 + .34*depth;
+        const y = 24 - 34*depth;
         el.style.transform = `translateX(${x}px) translateY(${y}px) scale(${scale})`;
         el.style.zIndex = Math.round(depth*10);
         el.style.filter = `brightness(${.74+.32*depth})`;
