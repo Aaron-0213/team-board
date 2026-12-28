@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache">
-<meta name="app-version" content="130">
+<meta name="app-version" content="131">
 <title>Vision Team · 戰報台</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -551,6 +551,7 @@ body.xmaseve{background:
     <select id="winProduct"></select>
     <input type="text" id="winProductText" maxlength="40" placeholder="寫低產品名" style="display:none; margin-top:9px">
   </div>
+  <div id="winDealWrap">
   <label class="f">有冇附加產品？</label>
   <div class="types" id="winRiderToggle">
     <button type="button" class="type on" data-r="0">無附加</button>
@@ -590,6 +591,7 @@ body.xmaseve{background:
     <div class="hint">折扣按當期優惠（至 2026-12-31）自動計，唔使自己打折扣 %；附加產品如有填實交金額會一齊計埋。</div>
   </div>
   <input type="number" id="winPC" min="0" step="any" inputmode="decimal" placeholder="例：350" style="display:none; margin-top:9px">
+  </div>
   <label class="f">一句話（可選）</label>
   <input type="text" id="winNote" maxlength="80" placeholder="例：新客一家三口，傾咗兩次搞掂">
   <div class="hint">唔好寫客戶全名同保單號碼。</div>
@@ -1132,6 +1134,7 @@ $('winTypes').innerHTML = TYPES.map(t=>`<button type="button" class="type ${t===
 function fillProducts(){
   const list = PRODUCTS[winType] || [];
   $('winProductWrap').style.display = list.length ? 'block' : 'none';
+  $('winDealWrap').style.display = winType==='招募新人' ? 'none' : 'block';
   $('winProduct').innerHTML = list.map(p=>`<option>${esc(p)}</option>`).join('') + '<option>其他產品</option>';
   $('winProductText').style.display = 'none'; $('winProductText').value='';
 }
@@ -1277,14 +1280,14 @@ $('winSubmit').onclick = async () => {
     if((PRODUCTS[winType]||[]).length){
       product = $('winProduct').value === '其他產品' ? $('winProductText').value.trim() : $('winProduct').value;
     }
-    let pc = parseFloat($('winPC').value) || 0;
+    let pc = winType==='招募新人' ? 0 : (parseFloat($('winPC').value) || 0);
     if(pcMode==='auto' && (PRODUCTS[winType]||[]).length){
       const r = pcRefresh();
       if(!r || !r.ok){ alert((r&&r.error)||'計唔到 PC，請檢查或改用人手打 PC'); $('winSubmit').disabled=false; return; }
       pc = r.pc;
     }
     const w = { memberId:mid, memberName:m.name, type:winType, product, pc,
-      riders: hasRider ? [...document.querySelectorAll('.riderSel')].map(x=>x.dataset.val||x.value).filter(Boolean) : [],
+      riders: (winType!=='招募新人' && hasRider) ? [...document.querySelectorAll('.riderSel')].map(x=>x.dataset.val||x.value).filter(Boolean) : [],
       note:$('winNote').value.trim(), likes:0, createdAt:Date.now() };
     const temp = {id:'temp'+Date.now(), ...w};
     wins.unshift(temp); renderWall(); renderBoard();
