@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache">
-<meta name="app-version" content="133">
+<meta name="app-version" content="134">
 <title>Vision Team · 戰報台</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -837,7 +837,7 @@ function renderStage(){
     byMember[w.memberId].n++; byMember[w.memberId].pc += (w.pc||0);
   });
   const ranked = Object.values(byMember).sort((a,b)=>
-    b.n - a.n || b.pc - a.pc ||
+    b.pc - a.pc || b.n - a.n ||
     sprintCount(memberById(b.memberId)||{sprintBase:0}) - sprintCount(memberById(a.memberId)||{sprintBase:0}) ||
     (b.latest.createdAt||0) - (a.latest.createdAt||0));
   const top = ranked.slice(0,3);
@@ -895,59 +895,50 @@ function renderStage(){
   </div>`;
   const figsEl = $('stageFigs');
   if(figsEl && top.length){
-    const step = 360 / top.length;
+    // v134 Aaron 定：冠亞季用 PC 計；舞台左中右平排，唔好前後遮住
     const layout = () => {
+      const focus = top.findIndex(r=>r.memberId===stageFocusId);
       figsEl.querySelectorAll('.fig').forEach(el=>{
         const i = +el.dataset.idx;
-        const rad = (stageTheta + i*step) * Math.PI/180;
-        const depth = (Math.cos(rad)+1)/2;
-        const x = Math.sin(rad) * 128;
-        const scale = .68 + .34*depth;
-        const y = 24 - 34*depth;
-        el.style.transform = `translateX(${x}px) translateY(${y}px) scale(${scale})`;
-        el.style.zIndex = Math.round(depth*10);
-        el.style.filter = `brightness(${.74+.32*depth})`;
-        el.style.opacity = .88 + .12*depth;
+        let slot = 0;
+        if(top.length === 2) slot = (i === focus) ? 0 : (focus === 0 ? 1 : -1);
+        else if(top.length === 3){ const off = (i - focus + 3) % 3; slot = off === 0 ? 0 : (off === 1 ? 1 : -1); }
+        const center = slot === 0;
+        el.style.transform = `translateX(${slot*118}px) translateY(${center?-10:14}px) scale(${center?1.02:.82})`;
+        el.style.zIndex = center ? 10 : 5;
+        el.style.filter = `brightness(${center?1.06:.82})`;
+        el.style.opacity = 1;
         const ft = el.querySelector('.ftype');
-        if(ft) ft.style.opacity = depth > .82 ? 1 : 0;
+        if(ft) ft.style.opacity = center ? 1 : 0;
         const jl = el.querySelector('.jealous');
-        if(jl) jl.style.opacity = depth < .6 ? 1 : 0;
+        if(jl) jl.style.opacity = center ? 0 : 1;
         const bs = el.querySelector('.base');
-        if(bs && jl) bs.style.opacity = depth < .6 ? 0 : 1;
+        if(bs && jl) bs.style.opacity = center ? 1 : 0;
       });
     };
-    if(top.length === 1){ stageTheta = 0; }
     layout();
     if(top.length > 1){
-      let dragX = null, dragTheta = 0, moved = false;
+      let dragX = null, moved = false;
       figsEl.addEventListener('pointerdown', e=>{ e.preventDefault();
-        dragX = e.clientX; dragTheta = stageTheta; moved = false;
+        dragX = e.clientX; moved = false;
         figsEl.classList.remove('snapping');
         figsEl.setPointerCapture(e.pointerId);
       });
       figsEl.addEventListener('pointermove', e=>{
-        if(dragX === null) return;
-        const dx = e.clientX - dragX;
-        if(Math.abs(dx) > 6) moved = true;
-        stageTheta = dragTheta + dx * .6;
-        layout();
+        if(dragX !== null && Math.abs(e.clientX - dragX) > 6) moved = true;
       });
       const release = e=>{
         if(dragX === null) return;
-        const wasMoved = moved;
+        const dx = e.clientX - dragX; const wasMoved = moved;
         dragX = null;
         figsEl.classList.add('snapping');
+        let focus = top.findIndex(r=>r.memberId===stageFocusId);
         if(!wasMoved && e.target.closest('.fig')){
-          const idx = +e.target.closest('.fig').dataset.idx;
-          let target = -idx*step;
-          while(target - stageTheta > 180) target -= 360;
-          while(target - stageTheta < -180) target += 360;
-          stageTheta = target;
-        }else{
-          stageTheta = Math.round(stageTheta/step)*step;
+          focus = +e.target.closest('.fig').dataset.idx;
+        }else if(Math.abs(dx) > 30){
+          focus = (focus + (dx < 0 ? 1 : -1) + top.length) % top.length;
         }
-        const focusIdx2 = ((-Math.round(stageTheta/step)) % top.length + top.length) % top.length;
-        stageFocusId = top[focusIdx2].memberId;
+        stageFocusId = top[focus].memberId;
         layout();
       };
       figsEl.addEventListener('pointerup', release);
@@ -1022,7 +1013,7 @@ function renderBoard(){
   const now = new Date(); const mStart = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
   const mRows = (team.members||[]).map(m=>{ const mw=wins.filter(w=>w.memberId===m.id && (w.createdAt||0)>=mStart);
       return {m, n:mw.length, pc:mw.reduce((s,w)=>s+(w.pc||0),0)}; })
-    .sort((a,b)=>b.n-a.n || b.pc-a.pc);
+    .sort((a,b)=>b.pc-a.pc || b.n-a.n);
   const mMax = Math.max(1, ...mRows.map(r=>r.n));
   $('monthBoard').innerHTML = mRows.map((r,i)=>`
     <div class="bar-row">
@@ -1433,7 +1424,7 @@ async function genMyPoster(me, mid){
   const LABELS={day:'今日',week:'本週',month:'本月',quarter:'本季',year:'本年'};
   const ws=wins.filter(w=>(w.createdAt||0)>=periodStart(stagePeriod));
   const by={}; ws.forEach(w=>{if(!by[w.memberId])by[w.memberId]={memberId:w.memberId,n:0,pc:0,latest:w};by[w.memberId].n++;by[w.memberId].pc+=(w.pc||0);});
-  const ranked=Object.values(by).sort((a,b)=>b.n-a.n||b.pc-a.pc);
+  const ranked=Object.values(by).sort((a,b)=>b.pc-a.pc||b.n-a.n);
   const rank=ranked.findIndex(r=>r.memberId===mid)+1;
   const rankText=rank===1?'👑 冠軍':rank===2?'🥈 亞軍':rank===3?'🥉 季軍':'';
   const im=await new Promise(r=>{const src=figs[mid];if(!src)return r(null);const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src;});
