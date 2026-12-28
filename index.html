@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache">
-<meta name="app-version" content="128">
+<meta name="app-version" content="129">
 <title>Vision Team · 戰報台</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -388,6 +388,15 @@ body.solstice{background:
 .fig{bottom:4px}
 .fig img{height:min(340px,34dvh)}
 .stage-figs.n1 .fig img{height:min(400px,40dvh)}
+
+/* v129 舞台比例再修：手辦唔再頂入標題/期間掣，名同產品唔俾觀眾遮 */
+.stage-figs{height:min(46dvh,430px);min-height:350px;z-index:4}
+.fig{bottom:2px}
+.fig img{height:min(300px,32dvh)}
+.stage-figs.n1 .fig img{height:min(330px,35dvh)}
+.fans{height:54px;z-index:2}
+.fig .fname{margin-top:5px}
+.fig .ftype{margin-top:3px}
 
 /* v125 平安夜／聖誕主題（2026-12-24／25，JS 控制） */
 body.xmaseve{background:
